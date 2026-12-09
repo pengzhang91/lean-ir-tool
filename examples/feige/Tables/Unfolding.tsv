@@ -1,0 +1,4 @@
+page	constant	decision	paper page	evidence (TeX, verbatim from the paper)	reason
+Feige	PalomarFeige.FixedDimensionalFeigeLowerBound	keep	main.tex §1, Theorem 1.1, lines 109–119	Let $n\ge1$, let $X_1,\ldots,X_n$ be independent nonnegative random variables with $\E X_i\le1$, and put $S=\sum_iX_i$. … Then $\Pp\left(S<\E S+\delta\right)\ge b_{n,\delta}$.	the paper's own notion (the lower bound of its main theorem), and its body is long
+Feige	PalomarFeige.IsOptimalFixedDimensionalFeigeBound	keep	main.tex §1, Theorem 1.1, line 121	For every $n$ and every $\delta\ge1$, the bound is optimal.	the paper names the notion (optimal; sharp in the abstract)
+Feige	PalomarFeige.sharpConstant	unfold	main.tex §1, Theorem 1.1, eq. (1.1), lines 110–116	$b_{n,\delta}= … \left(1-\frac1{n+\delta}\right)^n,\ \delta\ge1$	the paper has no name for this constant, only the expression b_{n,δ}; the body is one clause, (n / (n + 1))^n, so the reading shows it

@@ -1,0 +1,636 @@
+{
+ "grammar_sha256": "2e138d197d7302e07a1db38bea9c02f7c4c702a15cda8a18089414534de22232",
+ "texts": [
+  {
+   "paper": "Feige",
+   "heading": "glossary *optimal unit-slack Feige lower bound*",
+   "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+   "part": "glossary",
+   "rules": [
+    "AllHold",
+    "ByDefinitionThen",
+    "Claim",
+    "Finally",
+    "Le",
+    "LetTy",
+    "MoreItems",
+    "OneItem",
+    "Reading",
+    "Suppose",
+    "TNat",
+    "TReal",
+    "Then",
+    "V"
+   ]
+  },
+  {
+   "paper": "Feige",
+   "heading": "glossary *unit-slack Feige lower bound*",
+   "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+   "part": "glossary",
+   "rules": [
+    "Add",
+    "ByDefinitionThen",
+    "Call",
+    "FinSumAll",
+    "Finally",
+    "ForallOne",
+    "IsLbl",
+    "Lam",
+    "LblApp",
+    "Le",
+    "LetTy",
+    "Lt",
+    "MoreArgs",
+    "NumT",
+    "OneArg",
+    "Reading",
+    "SetOfTy",
+    "Suppose",
+    "TFin",
+    "TFunMany",
+    "TLblOver",
+    "TNat",
+    "TReal",
+    "TType",
+    "TVar",
+    "Then",
+    "TwoDoms",
+    "V"
+   ]
+  }
+ ],
+ "examples": {
+  "LetTy": [
+   {
+    "size": 4,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(LetTy v_18ac3e7343f0 TReal SO)",
+    "eng": "Let d ∈ ℝ. …",
+    "lean": "∀ ( d : ℝ ) , …"
+   },
+   {
+    "size": 4,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(LetTy v_1b16b1df538b TNat SO)",
+    "eng": "Let n ∈ ℕ. …",
+    "lean": "∀ ( n : ℕ ) , …"
+   }
+  ],
+  "TNat": [
+   {
+    "size": 4,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(LetTy v_1b16b1df538b TNat SO)",
+    "eng": "Let n ∈ ℕ. …",
+    "lean": "∀ ( n : ℕ ) , …"
+   }
+  ],
+  "TReal": [
+   {
+    "size": 4,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(LetTy v_18ac3e7343f0 TReal SO)",
+    "eng": "Let d ∈ ℝ. …",
+    "lean": "∀ ( d : ℝ ) , …"
+   },
+   {
+    "size": 4,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(LetTy v_2e7d2c03a950 TReal SO)",
+    "eng": "Let c ∈ ℝ. …",
+    "lean": "∀ ( c : ℝ ) , …"
+   }
+  ],
+  "ByDefinitionThen": [
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(ByDefinitionThen (s_e8162d6119eb (V v_1b16b1df538b) (V v_2e7d2c03a950)) SO)",
+    "eng": "By definition, c is the *optimal unit-slack Feige lower bound* for n variables if and only if the following holds. ¶ …",
+    "lean": "( ( PalomarFeige.IsOptimalFixedDimensionalFeigeBound n c ) ) ↔ ( … )"
+   },
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(ByDefinitionThen (s_9797b56ea212 (V v_1b16b1df538b) (V v_2e7d2c03a950)) SO)",
+    "eng": "By definition, c is a *unit-slack Feige lower bound* for n variables if and only if the following holds. ¶ …",
+    "lean": "( ( PalomarFeige.FixedDimensionalFeigeLowerBound n c ) ) ↔ ( … )"
+   }
+  ],
+  "V": [
+   {
+    "size": 6,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(Claim (s_9797b56ea212 (V v_1b16b1df538b) (V v_2e7d2c03a950)))",
+    "eng": "c is a *unit-slack Feige lower bound* for n variables.",
+    "lean": "( PalomarFeige.FixedDimensionalFeigeLowerBound n c )"
+   },
+   {
+    "size": 6,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (IsLbl (V v_e8ff125404d9) l_fdc50a606f9a) SO)",
+    "eng": "Suppose that ℙ *is a probability measure*. ¶ …",
+    "lean": "∀ ( _ : ( MeasureTheory.IsProbabilityMeasure «ℙ» ) ) , …"
+   }
+  ],
+  "AllHold": [
+   {
+    "size": 25,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(AllHold (MoreItems (Claim (s_9797b56ea212 (V v_1b16b1df538b) (V v_2e7d2c03a950))) (OneItem (LetTy v_18ac3e7343f0 TReal (Suppose (s_9797b56ea212 (V v_1b16b1df538b) (V v_18ac3e7343f0)) (Then (Finally (Le (V v_18ac3e7343f0) (V v_2e7d2c03a950)))))))))",
+    "eng": "All of the following hold: [– c is a *unit-slack Feige lower bound* for n variables. – Let d ∈ ℝ. Suppose that d is a *unit-slack Feige lower bound* for n variables. Then d ≤ c. ]",
+    "lean": "( ( PalomarFeige.FixedDimensionalFeigeLowerBound n c ) ) ∧ ( ∀ ( d : ℝ ) , ∀ ( _ : ( PalomarFeige.FixedDimensionalFeigeLowerBound n d ) ) , ( d ≤ c ) )"
+   }
+  ],
+  "MoreItems": [
+   {
+    "size": 25,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(AllHold (MoreItems (Claim (s_9797b56ea212 (V v_1b16b1df538b) (V v_2e7d2c03a950))) (OneItem (LetTy v_18ac3e7343f0 TReal (Suppose (s_9797b56ea212 (V v_1b16b1df538b) (V v_18ac3e7343f0)) (Then (Finally (Le (V v_18ac3e7343f0) (V v_2e7d2c03a950)))))))))",
+    "eng": "All of the following hold: [– c is a *unit-slack Feige lower bound* for n variables. – Let d ∈ ℝ. Suppose that d is a *unit-slack Feige lower bound* for n variables. Then d ≤ c. ]",
+    "lean": "( ( PalomarFeige.FixedDimensionalFeigeLowerBound n c ) ) ∧ ( ∀ ( d : ℝ ) , ∀ ( _ : ( PalomarFeige.FixedDimensionalFeigeLowerBound n d ) ) , ( d ≤ c ) )"
+   }
+  ],
+  "Claim": [
+   {
+    "size": 6,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(Claim (s_9797b56ea212 (V v_1b16b1df538b) (V v_2e7d2c03a950)))",
+    "eng": "c is a *unit-slack Feige lower bound* for n variables.",
+    "lean": "( PalomarFeige.FixedDimensionalFeigeLowerBound n c )"
+   }
+  ],
+  "OneItem": [
+   {
+    "size": 25,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(AllHold (MoreItems (Claim (s_9797b56ea212 (V v_1b16b1df538b) (V v_2e7d2c03a950))) (OneItem (LetTy v_18ac3e7343f0 TReal (Suppose (s_9797b56ea212 (V v_1b16b1df538b) (V v_18ac3e7343f0)) (Then (Finally (Le (V v_18ac3e7343f0) (V v_2e7d2c03a950)))))))))",
+    "eng": "All of the following hold: [– c is a *unit-slack Feige lower bound* for n variables. – Let d ∈ ℝ. Suppose that d is a *unit-slack Feige lower bound* for n variables. Then d ≤ c. ]",
+    "lean": "( ( PalomarFeige.FixedDimensionalFeigeLowerBound n c ) ) ∧ ( ∀ ( d : ℝ ) , ∀ ( _ : ( PalomarFeige.FixedDimensionalFeigeLowerBound n d ) ) , ( d ≤ c ) )"
+   }
+  ],
+  "Suppose": [
+   {
+    "size": 6,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (IsLbl (V v_e8ff125404d9) l_fdc50a606f9a) SO)",
+    "eng": "Suppose that ℙ *is a probability measure*. ¶ …",
+    "lean": "∀ ( _ : ( MeasureTheory.IsProbabilityMeasure «ℙ» ) ) , …"
+   },
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(Suppose (s_9797b56ea212 (V v_1b16b1df538b) (V v_18ac3e7343f0)) SO)",
+    "eng": "Suppose that d is a *unit-slack Feige lower bound* for n variables. ¶ …",
+    "lean": "∀ ( _ : ( PalomarFeige.FixedDimensionalFeigeLowerBound n d ) ) , …"
+   }
+  ],
+  "Then": [
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(Then (Finally (Le (V v_18ac3e7343f0) (V v_2e7d2c03a950))))",
+    "eng": "Then d ≤ c.",
+    "lean": "( d ≤ c )"
+   },
+   {
+    "size": 53,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Then (Finally (Le (V v_2e7d2c03a950) (LblApp l_3c8cea640e0f (MoreArgs (V v_e8ff125404d9) (OneArg (SetOfTy v_faed5da5f84f (TVar v_e3c622e5fd53) (Lt (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))) (Add (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_0e3fedb5126a (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_0e3fedb5126a))))))))) (NumT n_6b86b273ff34))))))))))",
+    "eng": "Then c ≤ *probability*(ℙ, (the set of elements ω of Ω such that (the sum of X(i, ω) over all i ∈ {0, …, n − 1}) < *expectation*(ℙ, (ω' ↦ the sum of X(i, ω') over all i ∈ {0, …, n − 1})) + 1)).",
+    "lean": "( c ≤ ( MeasureTheory.Measure.real «ℙ» { ω : Ω \\| ( ( ∑ ( i : ( Fin n ) ) , ( X i ω ) ) < ( ( MeasureTheory.integral «ℙ» ( fun ω' => ( ∑ ( i : ( Fin n ) ) , ( X i ω' ) ) ) ) + 1 ) ) } ) )"
+   }
+  ],
+  "Finally": [
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(Then (Finally (Le (V v_18ac3e7343f0) (V v_2e7d2c03a950))))",
+    "eng": "Then d ≤ c.",
+    "lean": "( d ≤ c )"
+   },
+   {
+    "size": 53,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Then (Finally (Le (V v_2e7d2c03a950) (LblApp l_3c8cea640e0f (MoreArgs (V v_e8ff125404d9) (OneArg (SetOfTy v_faed5da5f84f (TVar v_e3c622e5fd53) (Lt (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))) (Add (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_0e3fedb5126a (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_0e3fedb5126a))))))))) (NumT n_6b86b273ff34))))))))))",
+    "eng": "Then c ≤ *probability*(ℙ, (the set of elements ω of Ω such that (the sum of X(i, ω) over all i ∈ {0, …, n − 1}) < *expectation*(ℙ, (ω' ↦ the sum of X(i, ω') over all i ∈ {0, …, n − 1})) + 1)).",
+    "lean": "( c ≤ ( MeasureTheory.Measure.real «ℙ» { ω : Ω \\| ( ( ∑ ( i : ( Fin n ) ) , ( X i ω ) ) < ( ( MeasureTheory.integral «ℙ» ( fun ω' => ( ∑ ( i : ( Fin n ) ) , ( X i ω' ) ) ) ) + 1 ) ) } ) )"
+   }
+  ],
+  "Le": [
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *optimal unit-slack Feige lower bound*",
+    "name": "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+    "tree": "(Then (Finally (Le (V v_18ac3e7343f0) (V v_2e7d2c03a950))))",
+    "eng": "Then d ≤ c.",
+    "lean": "( d ≤ c )"
+   },
+   {
+    "size": 22,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (ForallOne v_faed5da5f84f (TVar v_e3c622e5fd53) (Le (NumT n_5feceb66ffc8) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))))) SO)",
+    "eng": "Suppose that for every i ∈ {0, …, n − 1}, 0 ≤ X(i, ω) for every element ω of Ω. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( ∀ ω : Ω , ( 0 ≤ ( X i ω ) ) ) ) ) , …"
+   }
+  ],
+  "TType": [
+   {
+    "size": 4,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(LetTy v_e3c622e5fd53 TType SO)",
+    "eng": "Let Ω be a type. …",
+    "lean": "∀ ( Ω : Type _ ) , …"
+   }
+  ],
+  "TLblOver": [
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(LetTy v_62c66a7a5dd7 (TLblOver l_d7f9596c1378 (TVar v_e3c622e5fd53)) SO)",
+    "eng": "Let m be a *σ-algebra* over Ω. …",
+    "lean": "∀ ( m : ( MeasurableSpace Ω ) ) , …"
+   },
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(LetTy v_e8ff125404d9 (TLblOver l_d214d4417d21 (TVar v_e3c622e5fd53)) SO)",
+    "eng": "Let ℙ be a *measure* over Ω. …",
+    "lean": "∀ ( «ℙ» : ( MeasureTheory.Measure Ω ) ) , …"
+   }
+  ],
+  "TVar": [
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(LetTy v_62c66a7a5dd7 (TLblOver l_d7f9596c1378 (TVar v_e3c622e5fd53)) SO)",
+    "eng": "Let m be a *σ-algebra* over Ω. …",
+    "lean": "∀ ( m : ( MeasurableSpace Ω ) ) , …"
+   },
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(LetTy v_e8ff125404d9 (TLblOver l_d214d4417d21 (TVar v_e3c622e5fd53)) SO)",
+    "eng": "Let ℙ be a *measure* over Ω. …",
+    "lean": "∀ ( «ℙ» : ( MeasureTheory.Measure Ω ) ) , …"
+   }
+  ],
+  "IsLbl": [
+   {
+    "size": 6,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (IsLbl (V v_e8ff125404d9) l_fdc50a606f9a) SO)",
+    "eng": "Suppose that ℙ *is a probability measure*. ¶ …",
+    "lean": "∀ ( _ : ( MeasureTheory.IsProbabilityMeasure «ℙ» ) ) , …"
+   },
+   {
+    "size": 14,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (IsLbl (Call v_4b68ab3847fe (OneArg (V v_de7d1b721a1e))) l_bf62dfd914be)) SO)",
+    "eng": "Suppose that X(i) is *measurable* for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( Measurable ( X i ) ) ) ) , …"
+   }
+  ],
+  "TFunMany": [
+   {
+    "size": 11,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(LetTy v_4b68ab3847fe (TFunMany (TwoDoms (TFin (V v_1b16b1df538b)) (TVar v_e3c622e5fd53)) TReal) SO)",
+    "eng": "Let X be a function from {0, …, n − 1} and Ω to ℝ. …",
+    "lean": "∀ ( X : ( ( Fin n ) → Ω → ℝ ) ) , …"
+   }
+  ],
+  "TwoDoms": [
+   {
+    "size": 11,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(LetTy v_4b68ab3847fe (TFunMany (TwoDoms (TFin (V v_1b16b1df538b)) (TVar v_e3c622e5fd53)) TReal) SO)",
+    "eng": "Let X be a function from {0, …, n − 1} and Ω to ℝ. …",
+    "lean": "∀ ( X : ( ( Fin n ) → Ω → ℝ ) ) , …"
+   }
+  ],
+  "TFin": [
+   {
+    "size": 11,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(LetTy v_4b68ab3847fe (TFunMany (TwoDoms (TFin (V v_1b16b1df538b)) (TVar v_e3c622e5fd53)) TReal) SO)",
+    "eng": "Let X be a function from {0, …, n − 1} and Ω to ℝ. …",
+    "lean": "∀ ( X : ( ( Fin n ) → Ω → ℝ ) ) , …"
+   },
+   {
+    "size": 14,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (IsLbl (Call v_4b68ab3847fe (OneArg (V v_de7d1b721a1e))) l_bf62dfd914be)) SO)",
+    "eng": "Suppose that X(i) is *measurable* for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( Measurable ( X i ) ) ) ) , …"
+   }
+  ],
+  "ForallOne": [
+   {
+    "size": 14,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (IsLbl (Call v_4b68ab3847fe (OneArg (V v_de7d1b721a1e))) l_bf62dfd914be)) SO)",
+    "eng": "Suppose that X(i) is *measurable* for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( Measurable ( X i ) ) ) ) , …"
+   },
+   {
+    "size": 15,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (s_abae5ff12c4f (Call v_4b68ab3847fe (OneArg (V v_de7d1b721a1e))) (V v_e8ff125404d9))) SO)",
+    "eng": "Suppose that X(i) is *integrable* with respect to ℙ for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( MeasureTheory.Integrable ( X i ) «ℙ» ) ) ) , …"
+   }
+  ],
+  "Call": [
+   {
+    "size": 14,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (IsLbl (Call v_4b68ab3847fe (OneArg (V v_de7d1b721a1e))) l_bf62dfd914be)) SO)",
+    "eng": "Suppose that X(i) is *measurable* for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( Measurable ( X i ) ) ) ) , …"
+   },
+   {
+    "size": 15,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (s_abae5ff12c4f (Call v_4b68ab3847fe (OneArg (V v_de7d1b721a1e))) (V v_e8ff125404d9))) SO)",
+    "eng": "Suppose that X(i) is *integrable* with respect to ℙ for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( MeasureTheory.Integrable ( X i ) «ℙ» ) ) ) , …"
+   }
+  ],
+  "OneArg": [
+   {
+    "size": 14,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (IsLbl (Call v_4b68ab3847fe (OneArg (V v_de7d1b721a1e))) l_bf62dfd914be)) SO)",
+    "eng": "Suppose that X(i) is *measurable* for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( Measurable ( X i ) ) ) ) , …"
+   },
+   {
+    "size": 15,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (s_abae5ff12c4f (Call v_4b68ab3847fe (OneArg (V v_de7d1b721a1e))) (V v_e8ff125404d9))) SO)",
+    "eng": "Suppose that X(i) is *integrable* with respect to ℙ for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( MeasureTheory.Integrable ( X i ) «ℙ» ) ) ) , …"
+   }
+  ],
+  "NumT": [
+   {
+    "size": 22,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (ForallOne v_faed5da5f84f (TVar v_e3c622e5fd53) (Le (NumT n_5feceb66ffc8) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))))) SO)",
+    "eng": "Suppose that for every i ∈ {0, …, n − 1}, 0 ≤ X(i, ω) for every element ω of Ω. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( ∀ ω : Ω , ( 0 ≤ ( X i ω ) ) ) ) ) , …"
+   },
+   {
+    "size": 26,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Le (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_faed5da5f84f (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f)))))))) (NumT n_6b86b273ff34))) SO)",
+    "eng": "Suppose that *expectation*(ℙ, (ω ↦ X(i, ω))) ≤ 1 for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( ( MeasureTheory.integral «ℙ» ( fun ω => ( X i ω ) ) ) ≤ 1 ) ) ) , …"
+   }
+  ],
+  "MoreArgs": [
+   {
+    "size": 22,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (ForallOne v_faed5da5f84f (TVar v_e3c622e5fd53) (Le (NumT n_5feceb66ffc8) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))))) SO)",
+    "eng": "Suppose that for every i ∈ {0, …, n − 1}, 0 ≤ X(i, ω) for every element ω of Ω. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( ∀ ω : Ω , ( 0 ≤ ( X i ω ) ) ) ) ) , …"
+   },
+   {
+    "size": 26,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Le (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_faed5da5f84f (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f)))))))) (NumT n_6b86b273ff34))) SO)",
+    "eng": "Suppose that *expectation*(ℙ, (ω ↦ X(i, ω))) ≤ 1 for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( ( MeasureTheory.integral «ℙ» ( fun ω => ( X i ω ) ) ) ≤ 1 ) ) ) , …"
+   }
+  ],
+  "LblApp": [
+   {
+    "size": 26,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Le (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_faed5da5f84f (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f)))))))) (NumT n_6b86b273ff34))) SO)",
+    "eng": "Suppose that *expectation*(ℙ, (ω ↦ X(i, ω))) ≤ 1 for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( ( MeasureTheory.integral «ℙ» ( fun ω => ( X i ω ) ) ) ≤ 1 ) ) ) , …"
+   },
+   {
+    "size": 53,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Then (Finally (Le (V v_2e7d2c03a950) (LblApp l_3c8cea640e0f (MoreArgs (V v_e8ff125404d9) (OneArg (SetOfTy v_faed5da5f84f (TVar v_e3c622e5fd53) (Lt (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))) (Add (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_0e3fedb5126a (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_0e3fedb5126a))))))))) (NumT n_6b86b273ff34))))))))))",
+    "eng": "Then c ≤ *probability*(ℙ, (the set of elements ω of Ω such that (the sum of X(i, ω) over all i ∈ {0, …, n − 1}) < *expectation*(ℙ, (ω' ↦ the sum of X(i, ω') over all i ∈ {0, …, n − 1})) + 1)).",
+    "lean": "( c ≤ ( MeasureTheory.Measure.real «ℙ» { ω : Ω \\| ( ( ∑ ( i : ( Fin n ) ) , ( X i ω ) ) < ( ( MeasureTheory.integral «ℙ» ( fun ω' => ( ∑ ( i : ( Fin n ) ) , ( X i ω' ) ) ) ) + 1 ) ) } ) )"
+   }
+  ],
+  "Lam": [
+   {
+    "size": 26,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Suppose (ForallOne v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Le (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_faed5da5f84f (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f)))))))) (NumT n_6b86b273ff34))) SO)",
+    "eng": "Suppose that *expectation*(ℙ, (ω ↦ X(i, ω))) ≤ 1 for every i ∈ {0, …, n − 1}. ¶ …",
+    "lean": "∀ ( _ : ( ∀ i : ( Fin n ) , ( ( MeasureTheory.integral «ℙ» ( fun ω => ( X i ω ) ) ) ≤ 1 ) ) ) , …"
+   },
+   {
+    "size": 53,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Then (Finally (Le (V v_2e7d2c03a950) (LblApp l_3c8cea640e0f (MoreArgs (V v_e8ff125404d9) (OneArg (SetOfTy v_faed5da5f84f (TVar v_e3c622e5fd53) (Lt (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))) (Add (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_0e3fedb5126a (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_0e3fedb5126a))))))))) (NumT n_6b86b273ff34))))))))))",
+    "eng": "Then c ≤ *probability*(ℙ, (the set of elements ω of Ω such that (the sum of X(i, ω) over all i ∈ {0, …, n − 1}) < *expectation*(ℙ, (ω' ↦ the sum of X(i, ω') over all i ∈ {0, …, n − 1})) + 1)).",
+    "lean": "( c ≤ ( MeasureTheory.Measure.real «ℙ» { ω : Ω \\| ( ( ∑ ( i : ( Fin n ) ) , ( X i ω ) ) < ( ( MeasureTheory.integral «ℙ» ( fun ω' => ( ∑ ( i : ( Fin n ) ) , ( X i ω' ) ) ) ) + 1 ) ) } ) )"
+   }
+  ],
+  "SetOfTy": [
+   {
+    "size": 53,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Then (Finally (Le (V v_2e7d2c03a950) (LblApp l_3c8cea640e0f (MoreArgs (V v_e8ff125404d9) (OneArg (SetOfTy v_faed5da5f84f (TVar v_e3c622e5fd53) (Lt (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))) (Add (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_0e3fedb5126a (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_0e3fedb5126a))))))))) (NumT n_6b86b273ff34))))))))))",
+    "eng": "Then c ≤ *probability*(ℙ, (the set of elements ω of Ω such that (the sum of X(i, ω) over all i ∈ {0, …, n − 1}) < *expectation*(ℙ, (ω' ↦ the sum of X(i, ω') over all i ∈ {0, …, n − 1})) + 1)).",
+    "lean": "( c ≤ ( MeasureTheory.Measure.real «ℙ» { ω : Ω \\| ( ( ∑ ( i : ( Fin n ) ) , ( X i ω ) ) < ( ( MeasureTheory.integral «ℙ» ( fun ω' => ( ∑ ( i : ( Fin n ) ) , ( X i ω' ) ) ) ) + 1 ) ) } ) )"
+   }
+  ],
+  "Lt": [
+   {
+    "size": 53,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Then (Finally (Le (V v_2e7d2c03a950) (LblApp l_3c8cea640e0f (MoreArgs (V v_e8ff125404d9) (OneArg (SetOfTy v_faed5da5f84f (TVar v_e3c622e5fd53) (Lt (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))) (Add (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_0e3fedb5126a (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_0e3fedb5126a))))))))) (NumT n_6b86b273ff34))))))))))",
+    "eng": "Then c ≤ *probability*(ℙ, (the set of elements ω of Ω such that (the sum of X(i, ω) over all i ∈ {0, …, n − 1}) < *expectation*(ℙ, (ω' ↦ the sum of X(i, ω') over all i ∈ {0, …, n − 1})) + 1)).",
+    "lean": "( c ≤ ( MeasureTheory.Measure.real «ℙ» { ω : Ω \\| ( ( ∑ ( i : ( Fin n ) ) , ( X i ω ) ) < ( ( MeasureTheory.integral «ℙ» ( fun ω' => ( ∑ ( i : ( Fin n ) ) , ( X i ω' ) ) ) ) + 1 ) ) } ) )"
+   }
+  ],
+  "FinSumAll": [
+   {
+    "size": 53,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Then (Finally (Le (V v_2e7d2c03a950) (LblApp l_3c8cea640e0f (MoreArgs (V v_e8ff125404d9) (OneArg (SetOfTy v_faed5da5f84f (TVar v_e3c622e5fd53) (Lt (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))) (Add (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_0e3fedb5126a (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_0e3fedb5126a))))))))) (NumT n_6b86b273ff34))))))))))",
+    "eng": "Then c ≤ *probability*(ℙ, (the set of elements ω of Ω such that (the sum of X(i, ω) over all i ∈ {0, …, n − 1}) < *expectation*(ℙ, (ω' ↦ the sum of X(i, ω') over all i ∈ {0, …, n − 1})) + 1)).",
+    "lean": "( c ≤ ( MeasureTheory.Measure.real «ℙ» { ω : Ω \\| ( ( ∑ ( i : ( Fin n ) ) , ( X i ω ) ) < ( ( MeasureTheory.integral «ℙ» ( fun ω' => ( ∑ ( i : ( Fin n ) ) , ( X i ω' ) ) ) ) + 1 ) ) } ) )"
+   }
+  ],
+  "Add": [
+   {
+    "size": 53,
+    "paper": "Feige",
+    "part": "glossary",
+    "heading": "glossary *unit-slack Feige lower bound*",
+    "name": "PalomarFeige.FixedDimensionalFeigeLowerBound",
+    "tree": "(Then (Finally (Le (V v_2e7d2c03a950) (LblApp l_3c8cea640e0f (MoreArgs (V v_e8ff125404d9) (OneArg (SetOfTy v_faed5da5f84f (TVar v_e3c622e5fd53) (Lt (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_faed5da5f84f))))) (Add (LblApp l_1788bdf598e1 (MoreArgs (V v_e8ff125404d9) (OneArg (Lam v_0e3fedb5126a (FinSumAll v_de7d1b721a1e (TFin (V v_1b16b1df538b)) (Call v_4b68ab3847fe (MoreArgs (V v_de7d1b721a1e) (OneArg (V v_0e3fedb5126a))))))))) (NumT n_6b86b273ff34))))))))))",
+    "eng": "Then c ≤ *probability*(ℙ, (the set of elements ω of Ω such that (the sum of X(i, ω) over all i ∈ {0, …, n − 1}) < *expectation*(ℙ, (ω' ↦ the sum of X(i, ω') over all i ∈ {0, …, n − 1})) + 1)).",
+    "lean": "( c ≤ ( MeasureTheory.Measure.real «ℙ» { ω : Ω \\| ( ( ∑ ( i : ( Fin n ) ) , ( X i ω ) ) < ( ( MeasureTheory.integral «ℙ» ( fun ω' => ( ∑ ( i : ( Fin n ) ) , ( X i ω' ) ) ) ) + 1 ) ) } ) )"
+   }
+  ]
+ },
+ "frames": {
+  "used": [
+   "MeasureTheory.Integrable",
+   "PalomarFeige.FixedDimensionalFeigeLowerBound",
+   "PalomarFeige.IsOptimalFixedDimensionalFeigeBound",
+   "ProbabilityTheory.iIndepFun"
+  ],
+  "missed": {}
+ }
+}

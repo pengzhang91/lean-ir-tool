@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sensitivity proof in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">Sensitivity proof in IR</a>
+    <nav aria-label="Project"><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="../RULE-CARDS.md">Rule cards</a><a href="../Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">openai/math at 3344da5 &nbsp; / &nbsp; 268 statements on 49 pages</p>
+      <h1>The Lean proof of a superquadratic separation of sensitivity and block sensitivity: its lemmas in Lean and IR, side by side</h1>
+      <p class="lede">An IR (intermediate representation) statement reads a Lean theorem in short controlled English. The Lean kernel checks that the English, parsed back, is definitionally equal to the theorem's whole type, or equivalent to it by a kernel-checked <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions. Each page shows the statements as openai/math describes them, as IR statements and in Lean. <a href="about.html">How it works</a>. The main theorems are on the page <a href="Separation.html">Separation</a>.</p>
+    </header>
+    <table class="papers">
+      <thead><tr><th scope="col">Page</th><th scope="col">What it reads</th><th scope="col" class="num">Checked by Lean</th></tr></thead>
+      <tbody>
+<tr><th scope="row"><a href="Basic.html">Basic</a></th>
+  <td><a href="Basic.html">Finite Boolean flips and the exact maximum/witness interfaces for sensitivity (Basic.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Basic.lean</span></td>
+  <td class="num">23 / 23</td></tr>
+<tr><th scope="row"><a href="ScalarBounds.html">ScalarBounds</a></th>
+  <td><a href="ScalarBounds.html">Scalar bounds for the two coupled sensitivity profiles (ScalarBounds.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/ScalarBounds.lean</span></td>
+  <td class="num">2 / 2</td></tr>
+<tr><th scope="row"><a href="ComparisonSequences.html">ComparisonSequences</a></th>
+  <td><a href="ComparisonSequences.html">Comparison sequences, a telescoping sum, and geometric estimates (ComparisonSequences.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/ComparisonSequences.lean</span></td>
+  <td class="num">13 / 13</td></tr>
+<tr><th scope="row"><a href="Composition.html">Composition</a></th>
+  <td><a href="Composition.html">Disjoint Boolean composition, with each child retaining its own raw coordinates (Composition.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Composition.lean</span></td>
+  <td class="num">6 / 6</td></tr>
+<tr><th scope="row"><a href="CompositionFamilies.html">CompositionFamilies</a></th>
+  <td><a href="CompositionFamilies.html">The Cartesian block construction works for arbitrary sensitive families (CompositionFamilies.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/CompositionFamilies.lean</span></td>
+  <td class="num">2 / 2</td></tr>
+<tr><th scope="row"><a href="HammingBase.html">HammingBase</a></th>
+  <td><a href="HammingBase.html">Hamming balls used by the initial nested predicates (HammingBase.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/HammingBase.lean</span></td>
+  <td class="num">13 / 13</td></tr>
+<tr><th scope="row"><a href="RecursiveProfiles.html">RecursiveProfiles</a></th>
+  <td><a href="RecursiveProfiles.html">The side and joint profiles count literal flips of the same raw input (RecursiveProfiles.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean</span></td>
+  <td class="num">8 / 8</td></tr>
+<tr><th scope="row"><a href="InitialPredicates.html">InitialPredicates</a></th>
+  <td><a href="InitialPredicates.html">The separated Hamming-ball predicates and their explicit sensitive blocks (InitialPredicates.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/InitialPredicates.lean</span></td>
+  <td class="num">14 / 14</td></tr>
+<tr><th scope="row"><a href="Tournament.html">Tournament</a></th>
+  <td><a href="Tournament.html">Finite tournaments and the target-constant labeling condition (Tournament.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Tournament.lean</span></td>
+  <td class="num">5 / 5</td></tr>
+<tr><th scope="row"><a href="RecursiveDefinitions.html">RecursiveDefinitions</a></th>
+  <td><a href="RecursiveDefinitions.html">The literal target-row and labeled-gate construction (RecursiveDefinitions.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean</span></td>
+  <td class="num">10 / 10</td></tr>
+<tr><th scope="row"><a href="RecursiveBlocks.html">RecursiveBlocks</a></th>
+  <td><a href="RecursiveBlocks.html">Disjoint zero-input blocks lift to every column of a chosen row (RecursiveBlocks.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean</span></td>
+  <td class="num">9 / 9</td></tr>
+<tr><th scope="row"><a href="RecursiveFlips.html">RecursiveFlips</a></th>
+  <td><a href="RecursiveFlips.html">A raw bit belongs to one child and changes at most one condition of a clause (RecursiveFlips.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveFlips.lean</span></td>
+  <td class="num">5 / 5</td></tr>
+<tr><th scope="row"><a href="RecursiveSets.html">RecursiveSets</a></th>
+  <td><a href="RecursiveSets.html">Finite sets of changing raw coordinates inside an individual child (RecursiveSets.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveSets.lean</span></td>
+  <td class="num">6 / 6</td></tr>
+<tr><th scope="row"><a href="RecursiveOne.html">RecursiveOne</a></th>
+  <td><a href="RecursiveOne.html">The two recurrences for inputs at which the parent predicates accept (RecursiveOne.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveOne.lean</span></td>
+  <td class="num">4 / 4</td></tr>
+<tr><th scope="row"><a href="TournamentCounts.html">TournamentCounts</a></th>
+  <td><a href="TournamentCounts.html">The exact internal edge count and the small gate-candidate bound (TournamentCounts.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/TournamentCounts.lean</span></td>
+  <td class="num">3 / 3</td></tr>
+<tr><th scope="row"><a href="RecursiveFailures.html">RecursiveFailures</a></th>
+  <td><a href="RecursiveFailures.html">Fixed initial-input lists of clauses with exactly one failed condition (RecursiveFailures.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveFailures.lean</span></td>
+  <td class="num">7 / 7</td></tr>
+<tr><th scope="row"><a href="RecursiveRepair.html">RecursiveRepair</a></th>
+  <td><a href="RecursiveRepair.html">A successful raw-bit flip repairs the unique initial failed condition (RecursiveRepair.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveRepair.lean</span></td>
+  <td class="num">3 / 3</td></tr>
+<tr><th scope="row"><a href="RecursiveCandidates.html">RecursiveCandidates</a></th>
+  <td><a href="RecursiveCandidates.html">Unique failed children and the unique possible sink of the gate-clause list (RecursiveCandidates.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean</span></td>
+  <td class="num">6 / 6</td></tr>
+<tr><th scope="row"><a href="RecursiveZero.html">RecursiveZero</a></th>
+  <td><a href="RecursiveZero.html">The zero-side recurrence separates the unique possible gate-list sink (RecursiveZero.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveZero.lean</span></td>
+  <td class="num">2 / 2</td></tr>
+<tr><th scope="row"><a href="RecursiveJointZero.html">RecursiveJointZero</a></th>
+  <td><a href="RecursiveJointZero.html">The joint zero recurrence uses the fixed weaker-threshold failure lists (RecursiveJointZero.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveJointZero.lean</span></td>
+  <td class="num">2 / 2</td></tr>
+<tr><th scope="row"><a href="Recursive.html">Recursive</a></th>
+  <td><a href="Recursive.html">Four sensitivity recurrences for a regular tournament and a good labeling (Recursive.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Recursive.lean</span></td>
+  <td class="num">1 / 1</td></tr>
+<tr><th scope="row"><a href="Tower.html">Tower</a></th>
+  <td><a href="Tower.html">An indexed tower of the literal recursive construction and its common blocks (Tower.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Tower.lean</span></td>
+  <td class="num">9 / 9</td></tr>
+<tr><th scope="row"><a href="RecursiveChildren.html">RecursiveChildren</a></th>
+  <td><a href="RecursiveChildren.html">Each row clause uses exactly the stated number of distinct child blocks (RecursiveChildren.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/RecursiveChildren.lean</span></td>
+  <td class="num">3 / 3</td></tr>
+<tr><th scope="row"><a href="TowerProfiles.html">TowerProfiles</a></th>
+  <td><a href="TowerProfiles.html">The fixed-initial-height profiles and their exact four recurrences (TowerProfiles.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/TowerProfiles.lean</span></td>
+  <td class="num">4 / 4</td></tr>
+<tr><th scope="row"><a href="ProfileArithmetic.html">ProfileArithmetic</a></th>
+  <td><a href="ProfileArithmetic.html">The four raw recurrences imply the two normalized scalar recurrences (ProfileArithmetic.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean</span></td>
+  <td class="num">6 / 6</td></tr>
+<tr><th scope="row"><a href="QuantitativeProfiles.html">QuantitativeProfiles</a></th>
+  <td><a href="QuantitativeProfiles.html">Quantitative bounds for any literal profiles satisfying the four recurrences (QuantitativeProfiles.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/QuantitativeProfiles.lean</span></td>
+  <td class="num">1 / 1</td></tr>
+<tr><th scope="row"><a href="Or.html">Or</a></th>
+  <td><a href="Or.html">Balancing the zero and one sensitivities by an OR of disjoint copies (Or.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Or.lean</span></td>
+  <td class="num">8 / 8</td></tr>
+<tr><th scope="row"><a href="Reindex.html">Reindex</a></th>
+  <td><a href="Reindex.html">Coordinate equivalences preserve the two literal Boolean complexity measures (Reindex.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Reindex.lean</span></td>
+  <td class="num">8 / 8</td></tr>
+<tr><th scope="row"><a href="Construction.html">Construction</a></th>
+  <td><a href="Construction.html">The initial family, recursively constructed predicates, and final OR (Construction.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Construction.lean</span></td>
+  <td class="num">16 / 16</td></tr>
+<tr><th scope="row"><a href="LabelingConstraints.html">LabelingConstraints</a></th>
+  <td><a href="LabelingConstraints.html">The labeling constraints are exactly fixed values on the internal edges (LabelingConstraints.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/LabelingConstraints.lean</span></td>
+  <td class="num">2 / 2</td></tr>
+<tr><th scope="row"><a href="FixedCoordinates.html">FixedCoordinates</a></th>
+  <td><a href="FixedCoordinates.html">Exact finite counting when a specified set of coordinates is fixed (FixedCoordinates.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/FixedCoordinates.lean</span></td>
+  <td class="num">1 / 1</td></tr>
+<tr><th scope="row"><a href="LabelingEvents.html">LabelingEvents</a></th>
+  <td><a href="LabelingEvents.html">Exact counts of target-constant label constraints on sixteen vertices (LabelingEvents.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/LabelingEvents.lean</span></td>
+  <td class="num">6 / 6</td></tr>
+<tr><th scope="row"><a href="LabelingBounds.html">LabelingBounds</a></th>
+  <td><a href="LabelingBounds.html">Symbolic estimates for the sixteen-vertex labeling union bound (LabelingBounds.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/LabelingBounds.lean</span></td>
+  <td class="num">2 / 2</td></tr>
+<tr><th scope="row"><a href="LabelingEstimate.html">LabelingEstimate</a></th>
+  <td><a href="LabelingEstimate.html">An explicit numerical union-bound estimate (LabelingEstimate.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/LabelingEstimate.lean</span></td>
+  <td class="num">6 / 6</td></tr>
+<tr><th scope="row"><a href="TournamentCyclic.html">TournamentCyclic</a></th>
+  <td><a href="TournamentCyclic.html">The literal regular tournament on an odd cyclic set (TournamentCyclic.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/TournamentCyclic.lean</span></td>
+  <td class="num">1 / 1</td></tr>
+<tr><th scope="row"><a href="Labeling.html">Labeling</a></th>
+  <td><a href="Labeling.html">A finite union bound supplies a good edge labeling (Labeling.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Labeling.lean</span></td>
+  <td class="num">4 / 4</td></tr>
+<tr><th scope="row"><a href="ParameterBounds.html">ParameterBounds</a></th>
+  <td><a href="ParameterBounds.html">Uniform numerical estimates for the size parameter (ParameterBounds.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/ParameterBounds.lean</span></td>
+  <td class="num">6 / 6</td></tr>
+<tr><th scope="row"><a href="Iterates.html">Iterates</a></th>
+  <td><a href="Iterates.html">Repeated disjoint composition with explicit finite raw-coordinate types (Iterates.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Iterates.lean</span></td>
+  <td class="num">10 / 10</td></tr>
+<tr><th scope="row"><a href="ConstructedSeed.html">ConstructedSeed</a></th>
+  <td><a href="ConstructedSeed.html">All construction parameters and labels are supplied unconditionally (ConstructedSeed.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/ConstructedSeed.lean</span></td>
+  <td class="num">2 / 2</td></tr>
+<tr><th scope="row"><a href="DividedProfiles.html">DividedProfiles</a></th>
+  <td><a href="DividedProfiles.html">The four individual inequalities before taking the normalized maxima (DividedProfiles.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/DividedProfiles.lean</span></td>
+  <td class="num">1 / 1</td></tr>
+<tr><th scope="row"><a href="FiniteDepthError.html">FiniteDepthError</a></th>
+  <td><a href="FiniteDepthError.html">The explicit finite-depth error fraction (FiniteDepthError.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/FiniteDepthError.lean</span></td>
+  <td class="num">3 / 3</td></tr>
+<tr><th scope="row"><a href="HammingSource.html">HammingSource</a></th>
+  <td><a href="HammingSource.html">The two-sided distance change under one raw-bit flip (HammingSource.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/HammingSource.lean</span></td>
+  <td class="num">2 / 2</td></tr>
+<tr><th scope="row"><a href="UniformCoordinates.html">UniformCoordinates</a></th>
+  <td><a href="UniformCoordinates.html">The exact probability of prescribed values under uniform independent labels (UniformCoordinates.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/UniformCoordinates.lean</span></td>
+  <td class="num">1 / 1</td></tr>
+<tr><th scope="row"><a href="LabelingProbability.html">LabelingProbability</a></th>
+  <td><a href="LabelingProbability.html">The uniform-label probability calculation and the numerical union bound (LabelingProbability.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/LabelingProbability.lean</span></td>
+  <td class="num">4 / 4</td></tr>
+<tr><th scope="row"><a href="PowerAmplification.html">PowerAmplification</a></th>
+  <td><a href="PowerAmplification.html">A fixed seed with a strict quadratic gap gives a fixed power separation (PowerAmplification.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/PowerAmplification.lean</span></td>
+  <td class="num">3 / 3</td></tr>
+<tr><th scope="row"><a href="SeparationArithmetic.html">SeparationArithmetic</a></th>
+  <td><a href="SeparationArithmetic.html">The exact final ratio, the depth-nine seed gap, and exponential divergence (SeparationArithmetic.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/SeparationArithmetic.lean</span></td>
+  <td class="num">9 / 9</td></tr>
+<tr><th scope="row"><a href="SeedAmplification.html">SeedAmplification</a></th>
+  <td><a href="SeedAmplification.html">The depth-nine seed gives a fixed exponent and explicit ratios (SeedAmplification.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/SeedAmplification.lean</span></td>
+  <td class="num">1 / 1</td></tr>
+<tr><th scope="row"><a href="Separation.html">Separation</a></th>
+  <td><a href="Separation.html">Quantitative, unbounded quadratic, and fixed-power separations of sensitivity (Separation.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/Separation.lean</span></td>
+  <td class="num">3 / 3</td></tr>
+<tr><th scope="row"><a href="OrSource.html">OrSource</a></th>
+  <td><a href="OrSource.html">The two explicit accepting-input cases for an OR of disjoint copies (OrSource.lean)</a><span class="by">OAI/Combinatorics/Sensitivity/OrSource.lean</span></td>
+  <td class="num">2 / 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

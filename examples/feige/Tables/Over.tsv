@@ -1,0 +1,3 @@
+constant	why	reviewed by
+MeasurableSpace	an element of MeasurableSpace Ω is a σ-algebra on Ω (the measurable sets), so the label names what the element is: "a σ-algebra over Ω"	PZ 78c3d0a1
+MeasureTheory.Measure	an element of Measure Ω is a measure on the σ-algebra of Ω, so the label names what the element is: "a measure over Ω"	PZ f7c210fb

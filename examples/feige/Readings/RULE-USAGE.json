@@ -1,0 +1,185 @@
+{
+ "grammar_sha256": "2e138d197d7302e07a1db38bea9c02f7c4c702a15cda8a18089414534de22232",
+ "texts": [
+  {
+   "paper": "Feige",
+   "heading": "`sharp_unit_slack_feige_complete`",
+   "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+   "part": "reading",
+   "rules": [
+    "Add",
+    "Div",
+    "Finally",
+    "LetTy",
+    "Lt",
+    "NumT",
+    "Pow",
+    "Reading",
+    "Suppose",
+    "TNat",
+    "Then",
+    "V"
+   ]
+  }
+ ],
+ "examples": {
+  "LetTy": [
+   {
+    "size": 4,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(LetTy v_1b16b1df538b TNat SO)",
+    "eng": "Let n ∈ ℕ. …",
+    "lean": "∀ ( n : ℕ ) , …"
+   }
+  ],
+  "TNat": [
+   {
+    "size": 4,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(LetTy v_1b16b1df538b TNat SO)",
+    "eng": "Let n ∈ ℕ. …",
+    "lean": "∀ ( n : ℕ ) , …"
+   }
+  ],
+  "Suppose": [
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Suppose (Lt (NumT n_5feceb66ffc8) (V v_1b16b1df538b)) SO)",
+    "eng": "Suppose that 0 < n. ¶ …",
+    "lean": "∀ ( _ : ( 0 < n ) ) , …"
+   }
+  ],
+  "Lt": [
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Suppose (Lt (NumT n_5feceb66ffc8) (V v_1b16b1df538b)) SO)",
+    "eng": "Suppose that 0 < n. ¶ …",
+    "lean": "∀ ( _ : ( 0 < n ) ) , …"
+   }
+  ],
+  "NumT": [
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Suppose (Lt (NumT n_5feceb66ffc8) (V v_1b16b1df538b)) SO)",
+    "eng": "Suppose that 0 < n. ¶ …",
+    "lean": "∀ ( _ : ( 0 < n ) ) , …"
+   },
+   {
+    "size": 16,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Then (Finally (s_e8162d6119eb (V v_1b16b1df538b) (Pow (Div (V v_1b16b1df538b) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34))) (V v_1b16b1df538b)))))",
+    "eng": "Then (n / (n + 1))<sup>n</sup> is the *optimal unit-slack Feige lower bound* for n variables.",
+    "lean": "( PalomarFeige.IsOptimalFixedDimensionalFeigeBound n ( ( n / ( n + 1 ) ) ^ n ) )"
+   }
+  ],
+  "V": [
+   {
+    "size": 7,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Suppose (Lt (NumT n_5feceb66ffc8) (V v_1b16b1df538b)) SO)",
+    "eng": "Suppose that 0 < n. ¶ …",
+    "lean": "∀ ( _ : ( 0 < n ) ) , …"
+   },
+   {
+    "size": 16,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Then (Finally (s_e8162d6119eb (V v_1b16b1df538b) (Pow (Div (V v_1b16b1df538b) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34))) (V v_1b16b1df538b)))))",
+    "eng": "Then (n / (n + 1))<sup>n</sup> is the *optimal unit-slack Feige lower bound* for n variables.",
+    "lean": "( PalomarFeige.IsOptimalFixedDimensionalFeigeBound n ( ( n / ( n + 1 ) ) ^ n ) )"
+   }
+  ],
+  "Then": [
+   {
+    "size": 16,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Then (Finally (s_e8162d6119eb (V v_1b16b1df538b) (Pow (Div (V v_1b16b1df538b) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34))) (V v_1b16b1df538b)))))",
+    "eng": "Then (n / (n + 1))<sup>n</sup> is the *optimal unit-slack Feige lower bound* for n variables.",
+    "lean": "( PalomarFeige.IsOptimalFixedDimensionalFeigeBound n ( ( n / ( n + 1 ) ) ^ n ) )"
+   }
+  ],
+  "Finally": [
+   {
+    "size": 16,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Then (Finally (s_e8162d6119eb (V v_1b16b1df538b) (Pow (Div (V v_1b16b1df538b) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34))) (V v_1b16b1df538b)))))",
+    "eng": "Then (n / (n + 1))<sup>n</sup> is the *optimal unit-slack Feige lower bound* for n variables.",
+    "lean": "( PalomarFeige.IsOptimalFixedDimensionalFeigeBound n ( ( n / ( n + 1 ) ) ^ n ) )"
+   }
+  ],
+  "Pow": [
+   {
+    "size": 16,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Then (Finally (s_e8162d6119eb (V v_1b16b1df538b) (Pow (Div (V v_1b16b1df538b) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34))) (V v_1b16b1df538b)))))",
+    "eng": "Then (n / (n + 1))<sup>n</sup> is the *optimal unit-slack Feige lower bound* for n variables.",
+    "lean": "( PalomarFeige.IsOptimalFixedDimensionalFeigeBound n ( ( n / ( n + 1 ) ) ^ n ) )"
+   }
+  ],
+  "Div": [
+   {
+    "size": 16,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Then (Finally (s_e8162d6119eb (V v_1b16b1df538b) (Pow (Div (V v_1b16b1df538b) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34))) (V v_1b16b1df538b)))))",
+    "eng": "Then (n / (n + 1))<sup>n</sup> is the *optimal unit-slack Feige lower bound* for n variables.",
+    "lean": "( PalomarFeige.IsOptimalFixedDimensionalFeigeBound n ( ( n / ( n + 1 ) ) ^ n ) )"
+   }
+  ],
+  "Add": [
+   {
+    "size": 16,
+    "paper": "Feige",
+    "part": "reading",
+    "heading": "`sharp_unit_slack_feige_complete`",
+    "name": "PalomarFeige.sharp_unit_slack_feige_complete",
+    "tree": "(Then (Finally (s_e8162d6119eb (V v_1b16b1df538b) (Pow (Div (V v_1b16b1df538b) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34))) (V v_1b16b1df538b)))))",
+    "eng": "Then (n / (n + 1))<sup>n</sup> is the *optimal unit-slack Feige lower bound* for n variables.",
+    "lean": "( PalomarFeige.IsOptimalFixedDimensionalFeigeBound n ( ( n / ( n + 1 ) ) ^ n ) )"
+   }
+  ]
+ },
+ "frames": {
+  "used": [
+   "PalomarFeige.IsOptimalFixedDimensionalFeigeBound"
+  ],
+  "missed": {}
+ }
+}

@@ -1,0 +1,268 @@
+page	constant	decision	paper page	evidence (TeX, verbatim from the paper)	reason
+Construction	OAI.Paper320.ballPredicate	unfold	none	the paper has no such term	a Lean-only helper with a one-clause body
+Construction	OAI.Paper320.baseBlock	unfold	none	the paper has no such term	a Lean-only helper with a one-clause body
+Construction	OAI.Paper320.baseExtension	unfold	none	the paper has no such term	a Lean-only helper with a one-clause body
+Construction	OAI.Paper320.blockCenter	unfold	none	the paper has no such term	a Lean-only helper with a one-clause body
+Construction	OAI.Paper320.blockSensitivityAt	keep	none	the paper has no such term	the field's notion bs(f, x); the body is long
+Construction	OAI.Paper320.compose	keep	none	the paper has no such term	the field's composition of Boolean functions f ∘ g, the subject of the page
+Construction	OAI.Paper320.constructionBase	keep	none	the paper has no such term	kept: unfolded, four statements of the page no longer elaborate in Lean (typeclass instance problem is stuck)
+Construction	OAI.Paper320.constructionDimension	unfold	none	the paper has no such term	a Lean-only abbreviation of one formula
+Construction	OAI.Paper320.finalWitness	keep	none	the paper has no such term	the body shows a proof-built bijection (chosen numbering of a cardinality lemma), which reads worse than the name
+Construction	OAI.Paper320.flip	keep	none	the paper has no such term	the field's notion x^B (flipping the bits of a block), used in every sensitivity statement; unfolding writes a case analysis inside each argument
+Construction	OAI.Paper320.gateIndex	keep	none	the paper has no such term	the body is two index coercions (inclusion of the reversal), which read worse than the name
+Construction	OAI.Paper320.initialFamily	unfold	none	the paper has no such term	a Lean-only helper with a one-clause body
+Construction	OAI.Paper320.NestedFamily	unfold	none	the paper has no such term	a Lean-only predicate with a one-clause body
+Construction	OAI.Paper320.orBits	keep	none	the paper has no such term	the field's OR function
+Construction	OAI.Paper320.orCopies	keep	none	the paper has no such term	the field's OR of disjoint copies, the subject of the page Or
+Construction	OAI.Paper320.recursiveChild	unfold	none	the paper has no such term	a Lean-only helper with a one-clause body
+Construction	OAI.Paper320.recursiveFamily	keep	none	the paper has no such term	the construction's recursion step; its body names the row clause
+Construction	OAI.Paper320.reindex	unfold	none	the paper has no such term	a Lean-only helper with a one-clause body
+Construction	OAI.Paper320.rowClause	keep	none	the paper has no such term	a body of several clauses with two quantifiers
+Construction	OAI.Paper320.sensitivity	keep	none	the paper has no such term	the field's notion s(f)
+Construction	OAI.Paper320.sensitivityAt	keep	none	the paper has no such term	the field's notion s(f, x)
+Construction	OAI.Paper320.sideSensitivity	keep	none	the paper has no such term	a nested maximum over the members and inputs: a long body
+Construction	OAI.Paper320.terminalPredicate	keep	none	the paper has no such term	the named object K of six statements; unfolding gives a six-argument recursion with the numbers 1 and 0
+Construction	OAI.Paper320.TowerBlockIndex	keep	none	the paper has no such term	defined by recursion: no body to unfold
+Construction	OAI.Paper320.towerBlocks	keep	none	the paper has no such term	defined by recursion: no body to unfold
+Construction	OAI.Paper320.towerFamily	keep	none	the paper has no such term	defined by recursion: no body to unfold
+Construction	OAI.Paper320.towerSide	unfold	none	the paper has no such term	a Lean-only abbreviation with a one-clause body
+RecursiveOne	OAI.Paper320.flip	keep	none	the paper has no such term	the field's notion x^B (flipping the bits of a block), used in every sensitivity statement; unfolding writes a case analysis inside each argument
+RecursiveOne	OAI.Paper320.gateIndex	keep	none	the paper has no such term	the body is two index coercions (inclusion of the reversal), which read worse than the name
+RecursiveOne	OAI.Paper320.jointSensitivity	keep	none	the paper has no such term	a triply nested maximum: a long body
+RecursiveOne	OAI.Paper320.NestedFamily	unfold	none	the paper has no such term	a Lean-only predicate with a one-clause body
+RecursiveOne	OAI.Paper320.recursiveChild	unfold	none	the paper has no such term	a Lean-only helper with a one-clause body
+RecursiveOne	OAI.Paper320.recursiveFamily	keep	none	the paper has no such term	the construction's recursion step; its body names the row clause
+RecursiveOne	OAI.Paper320.rowClause	keep	none	the paper has no such term	a body of several clauses with two quantifiers
+RecursiveOne	OAI.Paper320.sensitivityAt	keep	none	the paper has no such term	the field's notion s(f, x)
+RecursiveOne	OAI.Paper320.sideSensitivity	keep	none	the paper has no such term	a nested maximum over the members and inputs: a long body
+Or	OAI.Paper320.blockSensitivityAt	keep	none	the paper has no such term	the field's notion bs(f, x); the body is long
+Or	OAI.Paper320.compose	keep	none	the paper has no such term	the field's composition of Boolean functions f ∘ g, the subject of the page
+Or	OAI.Paper320.flip	keep	none	the paper has no such term	the field's notion x^B (flipping the bits of a block), used in every sensitivity statement; unfolding writes a case analysis inside each argument
+Or	OAI.Paper320.orBits	keep	none	the paper has no such term	the field's OR function
+Or	OAI.Paper320.orCopies	keep	none	the paper has no such term	the field's OR of disjoint copies, the subject of the page Or
+Or	OAI.Paper320.sensitivity	keep	none	the paper has no such term	the field's notion s(f)
+Or	OAI.Paper320.sensitivityAt	keep	none	the paper has no such term	the field's notion s(f, x)
+Composition	OAI.Paper320.blockSensitivityAt	keep	none	the paper has no such term	the field's notion bs(f, x); the body is long
+Composition	OAI.Paper320.compose	keep	none	the paper has no such term	the field's composition of Boolean functions f ∘ g, the subject of the page
+Composition	OAI.Paper320.flip	keep	none	the paper has no such term	the field's notion x^B (flipping the bits of a block), used in every sensitivity statement; unfolding writes a case analysis inside each argument
+Composition	OAI.Paper320.sensitivity	keep	none	the paper has no such term	the field's notion s(f)
+Composition	OAI.Paper320.sensitivityAt	keep	none	the paper has no such term	the field's notion s(f, x)
+TournamentCounts	OAI.Paper320.Tournament.internalEdges	keep	none	the paper has no such term	the edge set of the induced subtournament, the subject of the page TournamentCounts
+HammingSource	OAI.Paper320.flip	keep	none	the paper has no such term	the field's notion x^B (flipping the bits of a block), used in every sensitivity statement; unfolding writes a case analysis inside each argument
+HammingSource	OAI.Paper320.nearestDistance	keep	none	the paper has no such term	the field's distance from x to a set of centers; the body is a minimum over the full set written with Lean's inf'
+Basic	OAI.Paper320.blockSensitivity	keep		the paper has no such term	the field's notion bs(f), the subject of the proof
+Basic	OAI.Paper320.blockSensitivityAt	keep		the paper has no such term	the field's notion bs(f, x); its body is a maximum over families of blocks
+Basic	OAI.Paper320.flip	keep		the paper has no such term	the field's x with the block B flipped; always applied to two of its three arguments, so unfolding writes a function i ↦ … at each use
+Basic	OAI.Paper320.sensitivity	keep		the paper has no such term	the field's notion s(f), the subject of the proof
+Basic	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the field's notion s(f, x)
+Separation	OAI.Paper320.blockSensitivity	keep		the paper has no such term	the field's notion bs(f), the subject of the proof
+Separation	OAI.Paper320.blockSensitivityAt	keep		the paper has no such term	the field's notion bs(f, x); its body is a maximum over families of blocks
+Separation	OAI.Paper320.flip	keep		the paper has no such term	the field's x with the block B flipped; always applied to two of its three arguments, so unfolding writes a function i ↦ … at each use
+Separation	OAI.Paper320.sensitivity	keep		the paper has no such term	the field's notion s(f), the subject of the proof
+Separation	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the field's notion s(f, x)
+SeedAmplification	OAI.Paper320.blockSensitivity	keep		the paper has no such term	the field's notion bs(f), the subject of the proof
+SeedAmplification	OAI.Paper320.blockSensitivityAt	keep		the paper has no such term	the field's notion bs(f, x); its body is a maximum over families of blocks
+SeedAmplification	OAI.Paper320.flip	keep		the paper has no such term	the field's x with the block B flipped; always applied to two of its three arguments, so unfolding writes a function i ↦ … at each use
+SeedAmplification	OAI.Paper320.sensitivity	keep		the paper has no such term	the field's notion s(f), the subject of the proof
+SeedAmplification	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the field's notion s(f, x)
+ConstructedSeed	OAI.Paper320.blockSensitivityAt	keep		the paper has no such term	the field's notion bs(f, x); its body is a maximum over families of blocks
+ConstructedSeed	OAI.Paper320.constructionDimension	unfold		the paper has no such term	Lean-only, a one-line product formula; unfolded the number of coordinates is seen
+ConstructedSeed	OAI.Paper320.flip	keep		the paper has no such term	the field's x with the block B flipped; always applied to two of its three arguments, so unfolding writes a function i ↦ … at each use
+ConstructedSeed	OAI.Paper320.sensitivity	keep		the paper has no such term	the field's notion s(f), the subject of the proof
+ConstructedSeed	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the field's notion s(f, x)
+RecursiveCandidates	OAI.Paper320.NestedFamily	unfold		the paper has no such term	Lean-only, one clause
+RecursiveCandidates	OAI.Paper320.gateCandidates	keep		the paper has no such term	Lean-only, but its body combines two other sets; unfolded every membership hypothesis becomes a nested set comprehension
+RecursiveCandidates	OAI.Paper320.gateFailures	unfold		the paper has no such term	Lean-only, one clause
+RecursiveCandidates	OAI.Paper320.gateIndex	keep		the paper has no such term	Lean-only, but its body is index arithmetic of the library (inclusion of a reversal); the name says its role
+RecursiveCandidates	OAI.Paper320.gateSinks	unfold		the paper has no such term	Lean-only, one clause
+RecursiveCandidates	OAI.Paper320.gateWitness	keep		the paper has no such term	its body is a choice with a default value; unfolded it shows a bare choice
+RecursiveCandidates	OAI.Paper320.recursiveChild	keep		the paper has no such term	Lean-only, but always applied to three of its four arguments, so unfolding writes a function a ↦ x(((j, c), a)) at each of many uses
+RecursiveCandidates	OAI.Paper320.targetCandidates	keep		the paper has no such term	Lean-only, but its body combines two other sets; unfolded every membership hypothesis becomes a nested set comprehension
+RecursiveCandidates	OAI.Paper320.targetFailures	unfold		the paper has no such term	Lean-only, one clause
+RecursiveCandidates	OAI.Paper320.targetWitness	keep		the paper has no such term	its body is a choice with a default value; unfolded it shows a bare choice
+RecursiveSets	OAI.Paper320.childChanges	keep		the paper has no such term	its body is a long set comprehension
+RecursiveSets	OAI.Paper320.childJointChanges	keep		the paper has no such term	its body is a long set comprehension
+RecursiveSets	OAI.Paper320.childLift	keep		the paper has no such term	its body is a library image under an embedding with a proof; unfolded it shows that proof
+RecursiveSets	OAI.Paper320.flip	keep		the paper has no such term	the field's x with the block B flipped; always applied to two of its three arguments, so unfolding writes a function i ↦ … at each use
+RecursiveSets	OAI.Paper320.gateIndex	keep		the paper has no such term	Lean-only, but its body is index arithmetic of the library (inclusion of a reversal); the name says its role
+RecursiveSets	OAI.Paper320.recursiveChild	keep		the paper has no such term	Lean-only, but always applied to three of its four arguments, so unfolding writes a function a ↦ x(((j, c), a)) at each of many uses
+RecursiveSets	OAI.Paper320.rowClause	keep		the paper has no such term	its body is a Boolean of two quantified clauses, compared as a value in the statements
+RecursiveSets	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the field's notion s(f, x)
+Recursive	OAI.Paper320.NestedFamily	unfold		the paper has no such term	Lean-only, one clause
+Recursive	OAI.Paper320.flip	keep		the paper has no such term	the field's x with the block B flipped; always applied to two of its three arguments, so unfolding writes a function i ↦ … at each use
+Recursive	OAI.Paper320.gateIndex	keep		the paper has no such term	Lean-only, but its body is index arithmetic of the library (inclusion of a reversal); the name says its role
+Recursive	OAI.Paper320.jointSensitivity	keep		the paper has no such term	its body is three nested maxima of a case expression
+Recursive	OAI.Paper320.recursiveChild	keep		the paper has no such term	Lean-only, but always applied to three of its four arguments, so unfolding writes a function a ↦ x(((j, c), a)) at each of many uses
+Recursive	OAI.Paper320.recursiveFamily	keep		the paper has no such term	applied without its last two arguments; unfolding writes a function at its use
+Recursive	OAI.Paper320.rowClause	keep		the paper has no such term	its body is a Boolean of two quantified clauses, compared as a value in the statements
+Recursive	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the field's notion s(f, x)
+Recursive	OAI.Paper320.sideSensitivity	keep		the paper has no such term	its body is two nested maxima of a case expression
+RecursiveRepair	OAI.Paper320.flip	keep		the paper has no such term	the field's x with the block B flipped; always applied to two of its three arguments, so unfolding writes a function i ↦ … at each use
+RecursiveRepair	OAI.Paper320.gateCandidates	keep		the paper has no such term	Lean-only, but its body combines two other sets; unfolded every membership hypothesis becomes a nested set comprehension
+RecursiveRepair	OAI.Paper320.gateFailures	unfold		the paper has no such term	Lean-only, one clause
+RecursiveRepair	OAI.Paper320.gateIndex	keep		the paper has no such term	Lean-only, but its body is index arithmetic of the library (inclusion of a reversal); the name says its role
+RecursiveRepair	OAI.Paper320.recursiveChild	keep		the paper has no such term	Lean-only, but always applied to three of its four arguments, so unfolding writes a function a ↦ x(((j, c), a)) at each of many uses
+RecursiveRepair	OAI.Paper320.rowClause	keep		the paper has no such term	its body is a Boolean of two quantified clauses, compared as a value in the statements
+RecursiveRepair	OAI.Paper320.targetCandidates	keep		the paper has no such term	Lean-only, but its body combines two other sets; unfolded every membership hypothesis becomes a nested set comprehension
+RecursiveRepair	OAI.Paper320.targetFailures	unfold		the paper has no such term	Lean-only, one clause
+TournamentCyclic	OAI.Paper320.cyclicTournament	keep		the paper has no such term	its body is a structure with two proofs
+InitialPredicates	OAI.Paper320.baseBlock	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+InitialPredicates	OAI.Paper320.blockCenter	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+InitialPredicates	OAI.Paper320.flip	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+InitialPredicates	OAI.Paper320.initialFamily	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+InitialPredicates	OAI.Paper320.jointSensitivity	keep		the paper has no such term	a long body; its definition is on the page
+InitialPredicates	OAI.Paper320.nearestDistance	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+InitialPredicates	OAI.Paper320.NestedFamily	unfold		the paper has no such term	a Lean-only definition with a short body (one clause): unfolded
+InitialPredicates	OAI.Paper320.sideSensitivity	keep		the paper has no such term	a long body; its definition is on the page
+InitialPredicates	OAI.Paper320.ballPredicate	keep		the paper has no such term	the Hamming ball, a notion of the field; it carries the definition of the initial family
+InitialPredicates	OAI.Paper320.sensitivityAt	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+HammingBase	OAI.Paper320.ballPredicate	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+HammingBase	OAI.Paper320.flip	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+HammingBase	OAI.Paper320.nearestDistance	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+HammingBase	OAI.Paper320.sensitivityAt	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+RecursiveDefinitions	OAI.Paper320.gateIndex	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+RecursiveDefinitions	OAI.Paper320.NestedFamily	unfold		the paper has no such term	a Lean-only definition with a short body (one clause): unfolded
+RecursiveDefinitions	OAI.Paper320.recursiveChild	unfold		the paper has no such term	a Lean-only definition with a short body (one clause): unfolded
+RecursiveDefinitions	OAI.Paper320.recursiveFamily	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+RecursiveDefinitions	OAI.Paper320.rowClause	keep		the paper has no such term	a long body; its definition is on the page
+RecursiveDefinitions	OAI.Paper320.Tournament	keep		the paper has no such term	a structure or its field, not a definition with a body to unfold
+RecursiveZero	OAI.Paper320.GoodLabeling	keep		the paper has no such term	a structure or its field, not a definition with a body to unfold
+RecursiveZero	OAI.Paper320.GoodLabeling.label	keep		the paper has no such term	a structure or its field, not a definition with a body to unfold
+RecursiveZero	OAI.Paper320.jointSensitivity	keep		the paper has no such term	a long body; its definition is on the page
+RecursiveZero	OAI.Paper320.NestedFamily	unfold		the paper has no such term	a Lean-only definition with a short body (one clause): unfolded
+RecursiveZero	OAI.Paper320.recursiveFamily	keep		the paper has no such term	the main construction, whose sensitivity the page bounds
+RecursiveZero	OAI.Paper320.sensitivityAt	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+RecursiveZero	OAI.Paper320.sideSensitivity	keep		the paper has no such term	a long body; its definition is on the page
+RecursiveZero	OAI.Paper320.Tournament	keep		the paper has no such term	a structure or its field, not a definition with a body to unfold
+RecursiveZero	OAI.Paper320.flip	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+RecursiveZero	OAI.Paper320.rowClause	keep		the paper has no such term	a long body; its definition is on the page
+RecursiveZero	OAI.Paper320.gateIndex	keep		the paper has no such term	Lean-only, but unfolded it shows two Lean index operations (inclusion of the reversal); the label names h − 1 − q, as on the other pages
+RecursiveZero	OAI.Paper320.recursiveChild	unfold		the paper has no such term	a Lean-only definition with a short body (one clause): unfolded
+PowerAmplification	OAI.Paper320.blockSensitivity	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+PowerAmplification	OAI.Paper320.blockSensitivityAt	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+PowerAmplification	OAI.Paper320.iterateFin	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+PowerAmplification	OAI.Paper320.sensitivity	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+PowerAmplification	OAI.Paper320.flip	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+PowerAmplification	OAI.Paper320.iterateCompose	keep		the paper has no such term	a recursive definition: it has no single body to unfold
+PowerAmplification	OAI.Paper320.reindex	unfold		the paper has no such term	a Lean-only definition with a short body (one clause): unfolded
+PowerAmplification	OAI.Paper320.sensitivityAt	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+PowerAmplification	OAI.Paper320.IterateCoord	keep		the paper has no such term	a recursive definition of a type: it has no single body to unfold
+PowerAmplification	OAI.Paper320.compose	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+LabelingEvents	OAI.Paper320.labelingEvent	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+LabelingEvents	OAI.Paper320.Tournament	keep		the paper has no such term	a structure or its field, not a definition with a body to unfold
+LabelingEvents	OAI.Paper320.Tournament.toDigraph	keep		the paper has no such term	a structure or its field, not a definition with a body to unfold
+RecursiveChildren	OAI.Paper320.RegularTournament	keep		the paper has no such term	a structure or its field, not a definition with a body to unfold
+RecursiveChildren	OAI.Paper320.rowChildren	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+RecursiveChildren	OAI.Paper320.Tournament	keep		the paper has no such term	a structure or its field, not a definition with a body to unfold
+RecursiveChildren	OAI.Paper320.RegularTournament.toTournament	keep		the paper has no such term	a structure or its field, not a definition with a body to unfold
+RecursiveChildren	OAI.Paper320.Tournament.toDigraph	keep		the paper has no such term	a structure or its field, not a definition with a body to unfold
+OrSource	OAI.Paper320.sensitivityAt	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+OrSource	OAI.Paper320.compose	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+OrSource	OAI.Paper320.flip	keep		the paper has no such term	a notion of the field (Boolean function complexity), whose name readers know
+OrSource	OAI.Paper320.orBits	keep		the paper has no such term	the OR function, a notion of the field
+OrSource	OAI.Paper320.orCopies	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+DividedProfiles	OAI.Paper320.normalizedMax	unfold		the paper has no such term	a Lean-only definition with a short body (one clause): unfolded
+TowerProfiles	OAI.Paper320.jointSensitivity	keep		the paper has no such term	long body: three nested maxima with a case split
+TowerProfiles	OAI.Paper320.NestedFamily	unfold		the paper has no such term	Lean-only predicate with a body of one clause (q ≤ q' and F(q') true give F(q) true)
+TowerProfiles	OAI.Paper320.sideSensitivity	keep		the paper has no such term	long body: two nested maxima with a case split
+TowerProfiles	OAI.Paper320.TowerBlockIndex	keep		the paper has no such term	recursive definition
+TowerProfiles	OAI.Paper320.towerBlocks	keep		the paper has no such term	recursive definition
+TowerProfiles	OAI.Paper320.towerJoint	unfold		the paper has no such term	Lean-only wrapper of one clause: the one-sided joint sensitivity of a tower family
+TowerProfiles	OAI.Paper320.towerSide	unfold		the paper has no such term	Lean-only wrapper of one clause: the one-sided sensitivity of a tower family
+TowerProfiles	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the standard local sensitivity s(f, x) of the field
+TowerProfiles	OAI.Paper320.towerFamily	keep		the paper has no such term	recursive definition
+TowerProfiles	OAI.Paper320.flip	keep		the paper has no such term	the field's flipped input x^B; it is used without its last argument, so unfolding would need a function expression
+TowerProfiles	OAI.Paper320.recursiveFamily	keep		the paper has no such term	used without its last arguments, so unfolding would need a function expression
+TowerProfiles	OAI.Paper320.rowClause	keep		the paper has no such term	body of three clauses with two quantifiers; the page's statements are about its value
+TowerProfiles	OAI.Paper320.gateIndex	keep		the paper has no such term	unfolding shows two Lean index operations (inclusion of the reversal) instead of one name
+TowerProfiles	OAI.Paper320.recursiveChild	keep		the paper has no such term	used without its last argument, so unfolding would need a function expression
+RecursiveFailures	OAI.Paper320.gateCandidates	keep		the paper has no such term	the page's statements are about this set; its body uses two other kept sets
+RecursiveFailures	OAI.Paper320.gateFailures	keep		the paper has no such term	the page's statements are about this set; the candidates and the witness are defined from it
+RecursiveFailures	OAI.Paper320.gateIndex	keep		the paper has no such term	unfolding shows two Lean index operations (inclusion of the reversal) instead of one name
+RecursiveFailures	OAI.Paper320.gateWitness	keep		the paper has no such term	a choice from a set; unfolding shows the chosen element without the set it comes from
+RecursiveFailures	OAI.Paper320.NestedFamily	unfold		the paper has no such term	Lean-only predicate with a body of one clause (q ≤ q' and F(q') true give F(q) true)
+RecursiveFailures	OAI.Paper320.recursiveChild	keep		the paper has no such term	used without its last argument, so unfolding would need a function expression
+RecursiveFailures	OAI.Paper320.targetCandidates	keep		the paper has no such term	the page's statements are about this set; its body uses two other kept sets
+RecursiveFailures	OAI.Paper320.targetFailures	keep		the paper has no such term	the page's statements are about this set; the candidates and the witness are defined from it
+RecursiveFailures	OAI.Paper320.targetWitness	keep		the paper has no such term	a choice from a set; unfolding shows the chosen element without the set it comes from
+ComparisonSequences	OAI.Paper320.comparisonU	keep		the paper has no such term	the sequence the page's statements are about; unfolding gives the first component of a pair, a Lean projection
+ComparisonSequences	OAI.Paper320.comparisonV	keep		the paper has no such term	the sequence the page's statements are about; unfolding gives the second component of a pair, a Lean projection
+ComparisonSequences	OAI.Paper320.comparisonPair	keep		the paper has no such term	recursive definition
+RecursiveProfiles	OAI.Paper320.jointSensitivity	keep		the paper has no such term	long body: three nested maxima with a case split
+RecursiveProfiles	OAI.Paper320.NestedFamily	unfold		the paper has no such term	Lean-only predicate with a body of one clause (q ≤ q' and F(q') true give F(q) true)
+RecursiveProfiles	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the standard local sensitivity s(f, x) of the field
+RecursiveProfiles	OAI.Paper320.sideSensitivity	keep		the paper has no such term	long body: two nested maxima with a case split
+RecursiveProfiles	OAI.Paper320.flip	keep		the paper has no such term	the field's flipped input x^B; it is used without its last argument, so unfolding would need a function expression
+Reindex	OAI.Paper320.blockSensitivity	keep		the paper has no such term	the standard measure bs(f) of the field
+Reindex	OAI.Paper320.blockSensitivityAt	keep		the paper has no such term	the standard local block sensitivity bs(f, x) of the field; long body
+Reindex	OAI.Paper320.flip	keep		the paper has no such term	the field's flipped input x^B; it is used without its last argument, so unfolding would need a function expression
+Reindex	OAI.Paper320.reindex	keep		the paper has no such term	used without its last argument, so unfolding would need a function expression
+Reindex	OAI.Paper320.sensitivity	keep		the paper has no such term	the standard measure s(f) of the field
+Reindex	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the standard local sensitivity s(f, x) of the field
+RecursiveFlips	OAI.Paper320.flip	keep		the paper has no such term	the field's flipped input x^B; it is used without its last argument, so unfolding would need a function expression
+RecursiveFlips	OAI.Paper320.gateIndex	keep		the paper has no such term	unfolding shows two Lean index operations (inclusion of the reversal) instead of one name
+RecursiveFlips	OAI.Paper320.recursiveChild	keep		the paper has no such term	used without its last argument, so unfolding would need a function expression
+RecursiveFlips	OAI.Paper320.rowClause	keep		the paper has no such term	body of three clauses with two quantifiers; the page's statements are about its value
+LabelingProbability	OAI.Paper320.labelingEvent	keep		the paper has no such term	body of a case split with a set of three clauses; the statements are about its probability
+CompositionFamilies	OAI.Paper320.blockSensitivityAt	keep		the paper has no such term	the standard local block sensitivity bs(f, x) of the field; long body
+CompositionFamilies	OAI.Paper320.compose	keep		the paper has no such term	used without its last argument, so unfolding would need a function expression
+CompositionFamilies	OAI.Paper320.flip	keep		the paper has no such term	the field's flipped input x^B; it is used without its last argument, so unfolding would need a function expression
+FiniteDepthError	OAI.Paper320.comparisonV	keep		the paper has no such term	the sequence the page's statements are about; unfolding gives the second component of a pair, a Lean projection
+FiniteDepthError	OAI.Paper320.comparisonPair	keep		the paper has no such term	recursive definition
+Tower	OAI.Paper320.NestedFamily	unfold		the paper has no such term	Lean-only predicate with a one-clause body (an implication); the reading states it directly
+Tower	OAI.Paper320.Tournament	keep		the paper has no such term	a structure: the field's notion of a tournament
+Tower	OAI.Paper320.TowerBlockIndex	keep		the paper has no such term	recursive definition by levels; it has no short body to unfold
+Tower	OAI.Paper320.baseExtension	keep		the paper has no such term	the page's statement S1 is about this construction itself; unfolded, it becomes a statement about index casts
+Tower	OAI.Paper320.flip	keep		the paper has no such term	the field's notion x^B (flipping a block of bits), used in every sensitivity definition
+Tower	OAI.Paper320.gateIndex	keep		the paper has no such term	Lean-only, but unfolded it shows two Lean index operations (inclusion of the reversal); the label names h − 1 − q, as on the other pages
+Tower	OAI.Paper320.recursiveChild	unfold		the paper has no such term	Lean-only helper with a one-term body, x evaluated at ((j, c), a)
+Tower	OAI.Paper320.recursiveFamily	keep		the paper has no such term	the construction's main object, applied partially in the statements; unfolding would put an existential over row conditions in every statement
+Tower	OAI.Paper320.rowClause	keep		the paper has no such term	its body has two quantified conditions with nested child inputs; the name keeps the row condition readable
+Tower	OAI.Paper320.towerBlocks	keep		the paper has no such term	recursive definition by levels; it has no short body to unfold
+Tower	OAI.Paper320.towerFamily	keep		the paper has no such term	recursive definition by levels; it has no short body to unfold
+Iterates	OAI.Paper320.IterateCoord	keep		the paper has no such term	recursive definition by levels; it has no short body to unfold
+Iterates	OAI.Paper320.blockSensitivityAt	keep		the paper has no such term	the field's notion of block sensitivity at an input bs(f, x); its body is long
+Iterates	OAI.Paper320.compose	keep		the paper has no such term	the field's notion of block composition of Boolean functions
+Iterates	OAI.Paper320.flip	keep		the paper has no such term	the field's notion x^B (flipping a block of bits), used in every sensitivity definition
+Iterates	OAI.Paper320.iterateCompose	keep		the paper has no such term	recursive definition by levels; it has no short body to unfold
+Iterates	OAI.Paper320.iterateFin	keep		the paper has no such term	its body combines a chosen numbering, a cardinality proof and a relabeling; unfolded it would lengthen four statements with Lean-only terms
+Iterates	OAI.Paper320.reindex	unfold		the paper has no such term	Lean-only helper with a one-clause body, f evaluated at x ∘ e
+Iterates	OAI.Paper320.sensitivity	keep		the paper has no such term	the field's notion of sensitivity s(f)
+Iterates	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the field's notion of sensitivity at an input s(f, x)
+RecursiveBlocks	OAI.Paper320.Tournament	keep		the paper has no such term	a structure: the field's notion of a tournament
+RecursiveBlocks	OAI.Paper320.flip	keep		the paper has no such term	the field's notion x^B (flipping a block of bits), used in every sensitivity definition
+RecursiveBlocks	OAI.Paper320.gateIndex	keep		the paper has no such term	Lean-only, but unfolded it shows two Lean index operations (inclusion of the reversal); the label names h − 1 − q, as on the other pages
+RecursiveBlocks	OAI.Paper320.recursiveChild	unfold		the paper has no such term	Lean-only helper with a one-term body, x evaluated at ((j, c), a)
+RecursiveBlocks	OAI.Paper320.recursiveFamily	keep		the paper has no such term	the construction's main object, applied partially in the statements; unfolding would put an existential over row conditions in every statement
+RecursiveBlocks	OAI.Paper320.rowClause	keep		the paper has no such term	its body has two quantified conditions with nested child inputs; the name keeps the row condition readable
+RecursiveJointZero	OAI.Paper320.GoodLabeling	keep		the paper has no such term	a structure: the labeling condition over all 16-element sets
+RecursiveJointZero	OAI.Paper320.NestedFamily	unfold		the paper has no such term	Lean-only predicate with a one-clause body (an implication); the reading states it directly
+RecursiveJointZero	OAI.Paper320.Tournament	keep		the paper has no such term	a structure: the field's notion of a tournament
+RecursiveJointZero	OAI.Paper320.flip	keep		the paper has no such term	the field's notion x^B (flipping a block of bits), used in every sensitivity definition
+RecursiveJointZero	OAI.Paper320.gateIndex	keep		the paper has no such term	Lean-only, but unfolded it shows two Lean index operations (inclusion of the reversal); the label names h − 1 − q, as on the other pages
+RecursiveJointZero	OAI.Paper320.jointSensitivity	keep		the paper has no such term	a maximum over three variables with a case split: a long body
+RecursiveJointZero	OAI.Paper320.recursiveChild	unfold		the paper has no such term	Lean-only helper with a one-term body, x evaluated at ((j, c), a)
+RecursiveJointZero	OAI.Paper320.recursiveFamily	keep		the paper has no such term	the construction's main object, applied partially in the statements; unfolding would put an existential over row conditions in every statement
+RecursiveJointZero	OAI.Paper320.rowClause	keep		the paper has no such term	its body has two quantified conditions with nested child inputs; the name keeps the row condition readable
+RecursiveJointZero	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the field's notion of sensitivity at an input s(f, x)
+RecursiveJointZero	OAI.Paper320.sideSensitivity	keep		the paper has no such term	a maximum over two variables with a case split, the profile the page's bounds are about
+SeparationArithmetic	OAI.Paper320.blockSensitivity	keep		the paper has no such term	the field's notion of block sensitivity bs(f)
+SeparationArithmetic	OAI.Paper320.blockSensitivityAt	keep		the paper has no such term	the field's notion of block sensitivity at an input bs(f, x); its body is long
+SeparationArithmetic	OAI.Paper320.flip	keep		the paper has no such term	the field's notion x^B (flipping a block of bits), used in every sensitivity definition
+SeparationArithmetic	OAI.Paper320.sensitivity	keep		the paper has no such term	the field's notion of sensitivity s(f)
+SeparationArithmetic	OAI.Paper320.sensitivityAt	keep		the paper has no such term	the field's notion of sensitivity at an input s(f, x)
+Labeling	OAI.Paper320.GoodLabeling	keep		the paper has no such term	a structure: the labeling condition over all 16-element sets
+Labeling	OAI.Paper320.RegularTournament	keep		the paper has no such term	a structure: the field's notion of a regular tournament
+Labeling	OAI.Paper320.Tournament	keep		the paper has no such term	a structure: the field's notion of a tournament
+Labeling	OAI.Paper320.cyclicTournament	keep		the paper has no such term	the field's cyclic (rotational) tournament
+Labeling	OAI.Paper320.regularCyclicTournament	keep		the paper has no such term	its body is a structure constructor with a proof argument
+ProfileArithmetic	OAI.Paper320.normalizedMax	unfold		the paper has no such term	Lean-only helper whose body is one maximum of two quotients
+LabelingConstraints	OAI.Paper320.Tournament	keep		the paper has no such term	a structure: the field's notion of a tournament
+LabelingConstraints	OAI.Paper320.Tournament.internalEdges	keep		the paper has no such term	the notion the page is about (its title: the internal edges)
+LabelingEvents	OAI.Paper320.Tournament.badLabelings	keep		the paper has no such term	the page's statements are about this definition: unfolded, they would only restate its body
+LabelingProbability	OAI.Paper320.Tournament.badLabelings	keep		the paper has no such term	its body is a double indexed union over all maps; the statements bound its probability
+LabelingEvents	OAI.Paper320.Tournament.internalEdges	keep		the paper has no such term	the edges of T inside I, a graph notion readers know; unfolded it would nest a set-builder inside another
+Construction	OAI.Paper320.rowLift	keep	none	the paper has no such term	the body is an image under an embedding built with an automatic proof, which reads worse than the name
+TowerProfiles	OAI.Paper320.rowLift	keep		the paper has no such term	its body is a Lean embedding construction with a proof term; the name reads better
+Tower	OAI.Paper320.rowLift	keep		the paper has no such term	its body is Lean's image of a product under an embedding with a proof argument; unfolded it reads worse than the name
+RecursiveBlocks	OAI.Paper320.rowLift	keep		the paper has no such term	its body is Lean's image of a product under an embedding with a proof argument; unfolded it reads worse than the name

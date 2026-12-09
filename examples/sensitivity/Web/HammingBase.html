@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HammingBase · Hamming balls used by the initial nested predicates (HammingBase.lean) · Sensitivity proof in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">Sensitivity proof in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="../RULE-CARDS.md">Rule cards</a><a href="../Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page HammingBase &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Hamming balls used by the initial nested predicates (HammingBase.lean)</h1>
+      <p class="authors">OAI/Combinatorics/Sensitivity/HammingBase.lean</p>
+      <p class="lede">13 statements, each as openai/math describes it, as an IR statement checked by Lean, and in Lean.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#hammingDist-flip-self"><span>·</span><code>hammingDist_flip_self</code></a>
+<a href="#hammingDist-le-flip-add-one"><span>·</span><code>hammingDist_le_flip_add_one</code></a>
+<a href="#hammingDist-flip-le-add-one"><span>·</span><code>hammingDist_flip_le_add_one</code></a>
+<a href="#hammingDist-flip-eq-add-one"><span>·</span><code>hammingDist_flip_eq_add_one</code></a>
+<a href="#ballPredicate-eq-true"><span>·</span><code>ballPredicate_eq_true</code></a>
+<a href="#ballPredicate-nested"><span>·</span><code>ballPredicate_nested</code></a>
+<a href="#ballPredicate-zero-flip"><span>·</span><code>ballPredicate_zero_flip</code></a>
+<a href="#near-center-unique"><span>·</span><code>near_center_unique</code></a>
+<a href="#ballPredicate-sensitivityAt-zero-le"><span>·</span><code>ballPredicate_sensitivityAt_zero_le</code></a>
+<a href="#ballPredicate-no-joint-zero"><span>·</span><code>ballPredicate_no_joint_zero</code></a>
+<a href="#ballPredicate-no-joint-one"><span>·</span><code>ballPredicate_no_joint_one</code></a>
+<a href="#ballPredicate-eq-nearestDistance"><span>·</span><code>ballPredicate_eq_nearestDistance</code></a>
+<a href="#nearestDistance-le-flip-add-one"><span>·</span><code>nearestDistance_le_flip_add_one</code></a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="CompositionFamilies.html">← CompositionFamilies</a><a href="index.html">All pages</a><a href="RecursiveProfiles.html">RecursiveProfiles →</a></nav>
+        <div class="scope"><p>13 of 13 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach the page's table of labels, which gives the label's meaning where the project states one and links the constant's definition.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A statement that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let I and C be finite types. Let centers be a function from C and I to Bool.</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (4)</h2></summary>
+          <p class="hint">The definition of each label of openai/math, that the statements below use, directly or through other definitions, in the order of the Lean file: Lean declares a constant before any use, so each label is read before the statements and definitions that use it. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-Paper320-ballPredicate">
+            <h3><em>Hamming ball indicator</em> <code>OAI.Paper320.ballPredicate</code></h3>
+            <div class="reading"><p>Let I and C be finite types. Let centers be a function from C and I to Bool. Let R ∈ ℕ. Let x be a function from I to Bool.</p>
+<p>By definition, <em title="OAI.Paper320.ballPredicate">Hamming ball indicator</em>(centers, R, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> exactly when (there is an element c of C such that <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, centers(c)) ≤ R).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ballPredicate</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.ballPredicate</code><p class="doc"><span>Docstring.</span> The union of equal-radius Hamming balls.</p><pre><code>def ballPredicate [Fintype C] (centers : C → I → Bool) (R : ℕ)
+    (x : I → Bool) : Bool :=
+  decide (∃ c, hammingDist x (centers c) ≤ R)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L50">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 50</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( R : ℕ ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.ballPredicate centers R x ) = ( if ir_h : ( ∃ c : C , ( ( hammingDist x ( centers c ) ) ≤ R ) ) then Bool.true else Bool.false ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-nearestDistance">
+            <h3><em>distance to nearest center</em> <code>OAI.Paper320.nearestDistance</code></h3>
+            <div class="reading"><p>Let I and C be finite types. Assume that C is <a class="label" href="#label-Nonempty" title="Nonempty"><em>nonempty</em></a>. Let centers be a function from C and I to Bool. Let x be a function from I to Bool.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.nearestDistance">distance to nearest center</em>(centers, x) = <a class="label" href="#label-Finset-inf" title="Finset.inf&#x27;"><em>minimum over</em></a>(<a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>, (c ↦ <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, centers(c)))).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">nearestDistance</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.nearestDistance</code><p class="doc"><span>Docstring.</span> Minimum distance to the finite nonempty family of centers.</p><pre><code>def nearestDistance [Fintype C] [Nonempty C] (centers : C → I → Bool)
+    (x : I → Bool) : ℕ :=
+  Finset.univ.inf&#x27; Finset.univ_nonempty (fun c =&gt; hammingDist x (centers c))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L133">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 133</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.nearestDistance centers x ) = ( Finset.inf&#x27; (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | simp_all +zetaDelta)) Finset.univ ( fun c =&gt; ( hammingDist x ( centers c ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-flip">
+            <h3><em>flip</em> <code>OAI.Paper320.flip</code></h3>
+            <div class="reading"><p>Let I be a type. Let x be a function from I to Bool. Let B be a finite set of elements of I. Let i be an element of I.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.Paper320.flip">flip</em>(x, B, i) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>¬x(i)</td><td>if i ∈ B,</td></tr><tr><td>x(i)</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">flip</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.flip</code><p class="doc"><span>Docstring.</span> Flip exactly the coordinates belonging to the specified block.</p><pre><code>def flip {I : Type} (x : I → Bool) (B : Finset I) : I → Bool :=
+  fun i =&gt; if i ∈ B then !(x i) else x i</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L13">OAI/Combinatorics/Sensitivity/Model.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) , ∀ ( x : ( I → Bool ) ) , ∀ ( B : ( Finset I ) ) , ∀ ( i : I ) , ( ( OAI.Paper320.flip x B i ) = ( if ir_h : ( i ∈ B ) then ( Bool.not ( x i ) ) else ( x i ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-sensitivityAt">
+            <h3><em>local sensitivity</em> <code>OAI.Paper320.sensitivityAt</code></h3>
+            <div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool. Let x be a function from I to Bool.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.sensitivityAt">local sensitivity</em>(f, x) = the number of elements i of I such that f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) ≠ f(x).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">sensitivityAt</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.sensitivityAt</code><p class="doc"><span>Docstring.</span> The ordinary number of sensitive individual input coordinates.</p><pre><code>def sensitivityAt {I : Type} [Fintype I]
+    (f : (I → Bool) → Bool) (x : I → Bool) : ℕ :=
+  (Finset.univ.filter fun i =&gt; f (flip x {i}) ≠ f x).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L17">OAI/Combinatorics/Sensitivity/Model.lean, line 17</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) [ Fintype I ] , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.sensitivityAt f x ) = ( Finset.card ( Finset.filter ( fun ( i : I ) =&gt; ( ( f ( OAI.Paper320.flip x ( { i } ) ) ) ≠ ( f x ) ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="hammingDist-flip-self" aria-labelledby="hammingDist-flip-self-title">
+  <h2 id="hammingDist-flip-self-title"><span class="locator"><code>hammingDist_flip_self</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.hammingDist_flip_self"><p>Let I be a finite type. Let x be a function from I to Bool. Let i be an element of I.</p>
+<p>Then <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) = 1.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">hammingDist_flip_self</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.hammingDist_flip_self</code><pre><code>theorem hammingDist_flip_self (x : I → Bool) (i : I) :
+    hammingDist x (flip x {i}) = 1</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L14">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 14</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) [ Fintype I ] , ∀ ( x : ( I → Bool ) ) , ∀ ( i : I ) , ( ( hammingDist x ( OAI.Paper320.flip x ( { i } ) ) ) = 1 )</code></pre></div>
+  </details>
+</article>
+<article id="hammingDist-le-flip-add-one" aria-labelledby="hammingDist-le-flip-add-one-title">
+  <h2 id="hammingDist-le-flip-add-one-title"><span class="locator"><code>hammingDist_le_flip_add_one</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.hammingDist_le_flip_add_one"><p>Let I be a finite type. Let x be a function from I to Bool. Let z be a function from I to Bool. Let i be an element of I.</p>
+<p>Then <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, z) ≤ <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i}), z) + 1.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">hammingDist_le_flip_add_one</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.hammingDist_le_flip_add_one</code><pre><code>theorem hammingDist_le_flip_add_one (x z : I → Bool) (i : I) :
+    hammingDist x z ≤ hammingDist (flip x {i}) z + 1</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L25">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 25</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) [ Fintype I ] , ∀ ( x : ( I → Bool ) ) , ∀ ( z : ( I → Bool ) ) , ∀ ( i : I ) , ( ( hammingDist x z ) ≤ ( ( hammingDist ( OAI.Paper320.flip x ( { i } ) ) z ) + 1 ) )</code></pre></div>
+  </details>
+</article>
+<article id="hammingDist-flip-le-add-one" aria-labelledby="hammingDist-flip-le-add-one-title">
+  <h2 id="hammingDist-flip-le-add-one-title"><span class="locator"><code>hammingDist_flip_le_add_one</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.hammingDist_flip_le_add_one"><p>Let I be a finite type. Let x be a function from I to Bool. Let z be a function from I to Bool. Let i be an element of I.</p>
+<p>Then <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i}), z) ≤ <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, z) + 1.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">hammingDist_flip_le_add_one</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.hammingDist_flip_le_add_one</code><pre><code>theorem hammingDist_flip_le_add_one (x z : I → Bool) (i : I) :
+    hammingDist (flip x {i}) z ≤ hammingDist x z + 1</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L31">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 31</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) [ Fintype I ] , ∀ ( x : ( I → Bool ) ) , ∀ ( z : ( I → Bool ) ) , ∀ ( i : I ) , ( ( hammingDist ( OAI.Paper320.flip x ( { i } ) ) z ) ≤ ( ( hammingDist x z ) + 1 ) )</code></pre></div>
+  </details>
+</article>
+<article id="hammingDist-flip-eq-add-one" aria-labelledby="hammingDist-flip-eq-add-one-title">
+  <h2 id="hammingDist-flip-eq-add-one-title"><span class="locator"><code>hammingDist_flip_eq_add_one</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.hammingDist_flip_eq_add_one"><p>Let I be a finite type. Let x be a function from I to Bool. Let z be a function from I to Bool. Let i be an element of I.</p>
+<p>Suppose that x(i) = z(i).</p>
+<p>Then <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i}), z) = <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, z) + 1.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">hammingDist_flip_eq_add_one</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.hammingDist_flip_eq_add_one</code><pre><code>theorem hammingDist_flip_eq_add_one (x z : I → Bool) (i : I) (hi : x i = z i) :
+    hammingDist (flip x {i}) z = hammingDist x z + 1</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L37">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 37</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) [ Fintype I ] , ∀ ( x : ( I → Bool ) ) , ∀ ( z : ( I → Bool ) ) , ∀ ( i : I ) , ∀ ( _ : ( ( x i ) = ( z i ) ) ) , ( ( hammingDist ( OAI.Paper320.flip x ( { i } ) ) z ) = ( ( hammingDist x z ) + 1 ) )</code></pre></div>
+  </details>
+</article>
+<article id="ballPredicate-eq-true" aria-labelledby="ballPredicate-eq-true-title">
+  <h2 id="ballPredicate-eq-true-title"><span class="locator"><code>ballPredicate_eq_true</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.ballPredicate_eq_true"><p><a class="mark" href="#throughout-a">Setting A.</a> Let R ∈ ℕ. Let x be a function from I to Bool.</p>
+<p>The following are equivalent:</p><ul><li><a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</li><li>There is an element c of C such that <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, centers(c)) ≤ R.</li></ul><details class="full"><summary>Full statement, with Setting A in place</summary><div class="reading"><p>Let I and C be finite types. Let centers be a function from C and I to Bool. Let R ∈ ℕ. Let x be a function from I to Bool.</p>
+<p>The following are equivalent:</p><ul><li><a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</li><li>There is an element c of C such that <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, centers(c)) ≤ R.</li></ul></div></details></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">ballPredicate_eq_true</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.ballPredicate_eq_true</code><pre><code>theorem ballPredicate_eq_true [Fintype C] (centers : C → I → Bool) (R : ℕ)
+    (x : I → Bool) :
+    ballPredicate centers R x = true ↔ ∃ c, hammingDist x (centers c) ≤ R</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L55">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 55</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( R : ℕ ) , ∀ ( x : ( I → Bool ) ) , ( ( ( OAI.Paper320.ballPredicate centers R x ) = Bool.true ) ) ↔ ( ( ∃ c : C , ( ( hammingDist x ( centers c ) ) ≤ R ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="ballPredicate-nested" aria-labelledby="ballPredicate-nested-title">
+  <h2 id="ballPredicate-nested-title"><span class="locator"><code>ballPredicate_nested</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.ballPredicate_nested"><p><a class="mark" href="#throughout-a">Setting A.</a> Let R ∈ ℕ. Let S ≥ R. Let x be a function from I to Bool.</p>
+<p>Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, S, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p><details class="full"><summary>Full statement, with Setting A in place</summary><div class="reading"><p>Let I and C be finite types. Let centers be a function from C and I to Bool. Let R ∈ ℕ. Let S ≥ R. Let x be a function from I to Bool.</p>
+<p>Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, S, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p></div></details></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">ballPredicate_nested</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.ballPredicate_nested</code><pre><code>theorem ballPredicate_nested [Fintype C] (centers : C → I → Bool)
+    {R S : ℕ} (hRS : R ≤ S) (x : I → Bool)
+    (h : ballPredicate centers R x = true) : ballPredicate centers S x = true</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L60">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 60</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( R : ℕ ) , ∀ ( S : ℕ ) , ∀ ( _ : R ≤ S ) , ∀ ( x : ( I → Bool ) ) , ∀ ( _ : ( ( OAI.Paper320.ballPredicate centers R x ) = Bool.true ) ) , ( ( OAI.Paper320.ballPredicate centers S x ) = Bool.true )</code></pre></div>
+  </details>
+</article>
+<article id="ballPredicate-zero-flip" aria-labelledby="ballPredicate-zero-flip-title">
+  <h2 id="ballPredicate-zero-flip-title"><span class="locator"><code>ballPredicate_zero_flip</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.ballPredicate_zero_flip"><p><a class="mark" href="#throughout-a">Setting A.</a> Let R ∈ ℕ. Let x be a function from I to Bool. Let i be an element of I.</p>
+<p>Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, x) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>. Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p>
+<p>Then there is an element c of C such that <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, centers(c)) = R + 1 and x(i) ≠ centers(c, i).</p><details class="full"><summary>Full statement, with Setting A in place</summary><div class="reading"><p>Let I and C be finite types. Let centers be a function from C and I to Bool. Let R ∈ ℕ. Let x be a function from I to Bool. Let i be an element of I.</p>
+<p>Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, x) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>. Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p>
+<p>Then there is an element c of C such that <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, centers(c)) = R + 1 and x(i) ≠ centers(c, i).</p></div></details></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">ballPredicate_zero_flip</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.ballPredicate_zero_flip</code><pre><code>theorem ballPredicate_zero_flip [Fintype C] (centers : C → I → Bool) (R : ℕ)
+    (x : I → Bool) (i : I) (hx : ballPredicate centers R x = false)
+    (hi : ballPredicate centers R (flip x {i}) = true) :
+    ∃ c, hammingDist x (centers c) = R + 1 ∧ x i ≠ centers c i</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L66">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 66</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( R : ℕ ) , ∀ ( x : ( I → Bool ) ) , ∀ ( i : I ) , ∀ ( _ : ( ( OAI.Paper320.ballPredicate centers R x ) = Bool.false ) ) , ∀ ( _ : ( ( OAI.Paper320.ballPredicate centers R ( OAI.Paper320.flip x ( { i } ) ) ) = Bool.true ) ) , ( ∃ c : C , ( ( ( hammingDist x ( centers c ) ) = ( R + 1 ) ) ∧ ( ( x i ) ≠ ( centers c i ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="near-center-unique" aria-labelledby="near-center-unique-title">
+  <h2 id="near-center-unique-title"><span class="locator"><code>near_center_unique</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.near_center_unique"><p>Let I and C be types. Assume that I is <a class="label" href="#label-Fintype" title="Fintype"><em>finite</em></a>. Let centers be a function from C and I to Bool. Let R ∈ ℕ.</p>
+<p>Suppose that for all elements a and b of C, if a ≠ b, then 2 · (R + 1) &lt; <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(centers(a), centers(b)).</p>
+<p>Let x be a function from I to Bool. Let a and b be elements of C.</p>
+<p>Suppose that <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, centers(a)) ≤ R + 1. Suppose that <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, centers(b)) ≤ R + 1.</p>
+<p>Then a = b.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">near_center_unique</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.near_center_unique</code><pre><code>theorem near_center_unique (centers : C → I → Bool) (R : ℕ)
+    (hsep : ∀ a b, a ≠ b → 2 * (R + 1) &lt; hammingDist (centers a) (centers b))
+    (x : I → Bool) {a b : C} (ha : hammingDist x (centers a) ≤ R + 1)
+    (hb : hammingDist x (centers b) ≤ R + 1) : a = b</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L81">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 81</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I C : Type _ ) , ∀ [ Fintype I ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( R : ℕ ) , ∀ ( _ : ( ∀ ( a b : C ) , ( ∀ ( _ : ( a ≠ b ) ) , ( ( 2 * ( R + 1 ) ) &lt; ( hammingDist ( centers a ) ( centers b ) ) ) ) ) ) , ∀ ( x : ( I → Bool ) ) , ∀ ( a b : C ) , ∀ ( _ : ( ( hammingDist x ( centers a ) ) ≤ ( R + 1 ) ) ) , ∀ ( _ : ( ( hammingDist x ( centers b ) ) ≤ ( R + 1 ) ) ) , ( a = b )</code></pre></div>
+  </details>
+</article>
+<article id="ballPredicate-sensitivityAt-zero-le" aria-labelledby="ballPredicate-sensitivityAt-zero-le-title">
+  <h2 id="ballPredicate-sensitivityAt-zero-le-title"><span class="locator"><code>ballPredicate_sensitivityAt_zero_le</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.ballPredicate_sensitivityAt_zero_le"><p><a class="mark" href="#throughout-a">Setting A.</a> Let R ∈ ℕ. Let B = <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R).</p>
+<p>Suppose that for all elements a and b of C, if a ≠ b, then 2 · (R + 1) &lt; <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(centers(a), centers(b)).</p>
+<p>Let x be a function from I to Bool.</p>
+<p>Suppose that B(x) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-sensitivityAt" title="OAI.Paper320.sensitivityAt"><em>local sensitivity</em></a>(B, x) ≤ R + 1.</p><details class="full"><summary>Full statement, with Setting A in place</summary><div class="reading"><p>Let I and C be finite types. Let centers be a function from C and I to Bool. Let R ∈ ℕ. Let B = <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R).</p>
+<p>Suppose that for all elements a and b of C, if a ≠ b, then 2 · (R + 1) &lt; <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(centers(a), centers(b)).</p>
+<p>Let x be a function from I to Bool.</p>
+<p>Suppose that B(x) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-sensitivityAt" title="OAI.Paper320.sensitivityAt"><em>local sensitivity</em></a>(B, x) ≤ R + 1.</p></div></details></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">ballPredicate_sensitivityAt_zero_le</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.ballPredicate_sensitivityAt_zero_le</code><pre><code>theorem ballPredicate_sensitivityAt_zero_le [Fintype C]
+    (centers : C → I → Bool) (R : ℕ)
+    (hsep : ∀ a b, a ≠ b → 2 * (R + 1) &lt; hammingDist (centers a) (centers b))
+    (x : I → Bool) (hx : ballPredicate centers R x = false) :
+    sensitivityAt (ballPredicate centers R) x ≤ R + 1</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L91">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 91</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( R : ℕ ) , let B := ( OAI.Paper320.ballPredicate centers R ) ; ∀ ( _ : ( ∀ ( a b : C ) , ( ∀ ( _ : ( a ≠ b ) ) , ( ( 2 * ( R + 1 ) ) &lt; ( hammingDist ( centers a ) ( centers b ) ) ) ) ) ) , ∀ ( x : ( I → Bool ) ) , ∀ ( _ : ( ( B x ) = Bool.false ) ) , ( ( OAI.Paper320.sensitivityAt B x ) ≤ ( R + 1 ) )</code></pre></div>
+  </details>
+</article>
+<article id="ballPredicate-no-joint-zero" aria-labelledby="ballPredicate-no-joint-zero-title">
+  <h2 id="ballPredicate-no-joint-zero-title"><span class="locator"><code>ballPredicate_no_joint_zero</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.ballPredicate_no_joint_zero"><p><a class="mark" href="#throughout-a">Setting A.</a> Let R and S be natural numbers.</p>
+<p>Suppose that R &lt; S.</p>
+<p>Let x be a function from I to Bool. Let i be an element of I.</p>
+<p>Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, S, x) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>. Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p>
+<p>Then <a class="label" href="#label-False" title="False"><em>a contradiction</em></a> holds.</p><details class="full"><summary>Full statement, with Setting A in place</summary><div class="reading"><p>Let I and C be finite types. Let centers be a function from C and I to Bool. Let R and S be natural numbers.</p>
+<p>Suppose that R &lt; S.</p>
+<p>Let x be a function from I to Bool. Let i be an element of I.</p>
+<p>Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, S, x) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>. Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p>
+<p>Then <a class="label" href="#label-False" title="False"><em>a contradiction</em></a> holds.</p></div></details></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">ballPredicate_no_joint_zero</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.ballPredicate_no_joint_zero</code><pre><code>theorem ballPredicate_no_joint_zero [Fintype C] (centers : C → I → Bool)
+    {R S : ℕ} (hRS : R &lt; S) (x : I → Bool) (i : I)
+    (hS : ballPredicate centers S x = false)
+    (hR : ballPredicate centers R (flip x {i}) = true) : False</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L115">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 115</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( R S : ℕ ) , ∀ ( _ : ( R &lt; S ) ) , ∀ ( x : ( I → Bool ) ) , ∀ ( i : I ) , ∀ ( _ : ( ( OAI.Paper320.ballPredicate centers S x ) = Bool.false ) ) , ∀ ( _ : ( ( OAI.Paper320.ballPredicate centers R ( OAI.Paper320.flip x ( { i } ) ) ) = Bool.true ) ) , False</code></pre></div>
+  </details>
+</article>
+<article id="ballPredicate-no-joint-one" aria-labelledby="ballPredicate-no-joint-one-title">
+  <h2 id="ballPredicate-no-joint-one-title"><span class="locator"><code>ballPredicate_no_joint_one</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.ballPredicate_no_joint_one"><p><a class="mark" href="#throughout-a">Setting A.</a> Let R and S be natural numbers.</p>
+<p>Suppose that R &lt; S.</p>
+<p>Let x be a function from I to Bool. Let i be an element of I.</p>
+<p>Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>. Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, S, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>.</p>
+<p>Then <a class="label" href="#label-False" title="False"><em>a contradiction</em></a> holds.</p><details class="full"><summary>Full statement, with Setting A in place</summary><div class="reading"><p>Let I and C be finite types. Let centers be a function from C and I to Bool. Let R and S be natural numbers.</p>
+<p>Suppose that R &lt; S.</p>
+<p>Let x be a function from I to Bool. Let i be an element of I.</p>
+<p>Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>. Suppose that <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, S, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>.</p>
+<p>Then <a class="label" href="#label-False" title="False"><em>a contradiction</em></a> holds.</p></div></details></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">ballPredicate_no_joint_one</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.ballPredicate_no_joint_one</code><pre><code>theorem ballPredicate_no_joint_one [Fintype C] (centers : C → I → Bool)
+    {R S : ℕ} (hRS : R &lt; S) (x : I → Bool) (i : I)
+    (hR : ballPredicate centers R x = true)
+    (hS : ballPredicate centers S (flip x {i}) = false) : False</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L124">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 124</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( R S : ℕ ) , ∀ ( _ : ( R &lt; S ) ) , ∀ ( x : ( I → Bool ) ) , ∀ ( i : I ) , ∀ ( _ : ( ( OAI.Paper320.ballPredicate centers R x ) = Bool.true ) ) , ∀ ( _ : ( ( OAI.Paper320.ballPredicate centers S ( OAI.Paper320.flip x ( { i } ) ) ) = Bool.false ) ) , False</code></pre></div>
+  </details>
+</article>
+<article id="ballPredicate-eq-nearestDistance" aria-labelledby="ballPredicate-eq-nearestDistance-title">
+  <h2 id="ballPredicate-eq-nearestDistance-title"><span class="locator"><code>ballPredicate_eq_nearestDistance</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.ballPredicate_eq_nearestDistance"><p>Let I and C be finite types. Assume that C is <a class="label" href="#label-Nonempty" title="Nonempty"><em>nonempty</em></a>. Let centers be a function from C and I to Bool. Let R ∈ ℕ. Let x be a function from I to Bool.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(centers, R, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> exactly when <a class="label" href="#def-OAI-Paper320-nearestDistance" title="OAI.Paper320.nearestDistance"><em>distance to nearest center</em></a>(centers, x) ≤ R.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">ballPredicate_eq_nearestDistance</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.ballPredicate_eq_nearestDistance</code><pre><code>theorem ballPredicate_eq_nearestDistance [Fintype C] [Nonempty C]
+    (centers : C → I → Bool) (R : ℕ) (x : I → Bool) :
+    ballPredicate centers R x = decide (nearestDistance centers x ≤ R)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L138">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 138</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( R : ℕ ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.ballPredicate centers R x ) = ( if ir_h : ( ( OAI.Paper320.nearestDistance centers x ) ≤ R ) then Bool.true else Bool.false ) )</code></pre></div>
+  </details>
+</article>
+<article id="nearestDistance-le-flip-add-one" aria-labelledby="nearestDistance-le-flip-add-one-title">
+  <h2 id="nearestDistance-le-flip-add-one-title"><span class="locator"><code>nearestDistance_le_flip_add_one</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.nearestDistance_le_flip_add_one"><p>Let I and C be finite types. Assume that C is <a class="label" href="#label-Nonempty" title="Nonempty"><em>nonempty</em></a>. Let centers be a function from C and I to Bool. Let x be a function from I to Bool. Let i be an element of I.</p>
+<p>Then</p><div class="display"><a class="label" href="#def-OAI-Paper320-nearestDistance" title="OAI.Paper320.nearestDistance"><em>distance to nearest center</em></a>(centers, x) ≤ <a class="label" href="#def-OAI-Paper320-nearestDistance" title="OAI.Paper320.nearestDistance"><em>distance to nearest center</em></a>(centers, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) + 1.</div></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">nearestDistance_le_flip_add_one</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.nearestDistance_le_flip_add_one</code><pre><code>theorem nearestDistance_le_flip_add_one [Fintype C] [Nonempty C]
+    (centers : C → I → Bool) (x : I → Bool) (i : I) :
+    nearestDistance centers x ≤ nearestDistance centers (flip x {i}) + 1</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L143">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 143</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ∀ ( i : I ) , ( ( OAI.Paper320.nearestDistance centers x ) ≤ ( ( OAI.Paper320.nearestDistance centers ( OAI.Paper320.flip x ( { i } ) ) ) + 1 ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (12)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named by a fixed rule from the constant's
+          name. The label is a name, not a definition: what the constant means is its Lean definition, linked here at
+          the pinned commit where the source has a declaring line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, reviewed but not checked by Lean.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-False"><td><em>a contradiction</em></td><td>the false proposition: a conclusion that says the hypotheses cannot all hold</td><td><code>False</code></td><td></td></tr><tr id="label-OAI-Paper320-nearestDistance"><td><em>distance to nearest center</em></td><td>the least Hamming distance from x to one of the centers (the centers form a nonempty finite family)</td><td><code>OAI.<wbr>Paper320.<wbr>nearestDistance</code></td><td><a href="#def-OAI-Paper320-nearestDistance">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L134">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 134</a></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-Fintype"><td><em>finite</em></td><td>the type has finitely many elements, listed explicitly</td><td><code>Fintype</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L57">Mathlib/Data/Fintype/Defs.lean, line 57</a></td></tr><tr id="label-OAI-Paper320-flip"><td><em>flip</em></td><td>the input x with the bits at the positions in B negated (x^B in the sensitivity literature)</td><td><code>OAI.<wbr>Paper320.<wbr>flip</code></td><td><a href="#def-OAI-Paper320-flip">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L14">OAI/Combinatorics/Sensitivity/Model.lean, line 14</a></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the finite set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-OAI-Paper320-ballPredicate"><td><em>Hamming ball indicator</em></td><td>the Boolean function that is true at x exactly when x lies in the closed Hamming ball of radius R (distance at most R) around one of the centers</td><td><code>OAI.<wbr>Paper320.<wbr>ballPredicate</code></td><td><a href="#def-OAI-Paper320-ballPredicate">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L51">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 51</a></td></tr><tr id="label-hammingDist"><td><em>Hamming distance</em></td><td>the number of positions at which x and y differ</td><td><code>hammingDist</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/InformationTheory/Hamming.lean#L41">Mathlib/InformationTheory/Hamming.lean, line 41</a></td></tr><tr id="label-OAI-Paper320-sensitivityAt"><td><em>local sensitivity</em></td><td>the sensitivity s(f, x) of f at the input x: the number of positions whose single-bit flip changes the value of f</td><td><code>OAI.<wbr>Paper320.<wbr>sensitivityAt</code></td><td><a href="#def-OAI-Paper320-sensitivityAt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L18">OAI/Combinatorics/Sensitivity/Model.lean, line 18</a></td></tr><tr id="label-Finset-inf"><td><em>minimum over</em></td><td>the minimum of f(c) over all c ∈ s, for a nonempty finite set s (in a linear order; the infimum otherwise)</td><td><code>Finset.<wbr>inf&#x27;</code></td><td></td></tr><tr id="label-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Nonempty</code></td><td></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="../Readings/HammingBase.md">the checked readings</a> (SHA-256 <code>bc3826b83918…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 1295 of 1295 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

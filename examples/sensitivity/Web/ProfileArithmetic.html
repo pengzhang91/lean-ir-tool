@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ProfileArithmetic · The four raw recurrences imply the two normalized scalar recurrences (ProfileArithmetic.lean) · Sensitivity proof in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">Sensitivity proof in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="../RULE-CARDS.md">Rule cards</a><a href="../Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page ProfileArithmetic &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>The four raw recurrences imply the two normalized scalar recurrences (ProfileArithmetic.lean)</h1>
+      <p class="authors">OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean</p>
+      <p class="lede">6 statements, each as openai/math describes it, as an IR statement checked by Lean, and in Lean.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#normalizedMax-nonneg"><span>·</span><code>normalizedMax_nonneg</code></a>
+<a href="#le-normalizedMax-zero"><span>·</span><code>le_normalizedMax_zero</code></a>
+<a href="#le-normalizedMax-one"><span>·</span><code>le_normalizedMax_one</code></a>
+<a href="#normalizedMax-le"><span>·</span><code>normalizedMax_le</code></a>
+<a href="#raw-profiles-step"><span>·</span><code>raw_profiles_step</code></a>
+<a href="#normalized-profiles-step"><span>·</span><code>normalized_profiles_step</code></a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="TowerProfiles.html">← TowerProfiles</a><a href="index.html">All pages</a><a href="QuantitativeProfiles.html">QuantitativeProfiles →</a></nav>
+        <div class="scope"><p>6 of 6 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach the page's table of labels, which gives the label's meaning where the project states one and links the constant's definition.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions.</li>
+          </ul>
+        </details>
+        
+<article id="normalizedMax-nonneg" aria-labelledby="normalizedMax-nonneg-title">
+  <h2 id="normalizedMax-nonneg-title"><span class="locator"><code>normalizedMax_nonneg</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.normalizedMax_nonneg"><p>Let M, s₀ and s₁ be real numbers. Let n ∈ ℕ.</p>
+<p>Suppose that 0 &lt; M. Suppose that 0 ≤ s₀.</p>
+<p>Then 0 ≤ max(s₀ / M<sup>n</sup>, s₁ / M<sup>n + 1</sup>).</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">normalizedMax_nonneg</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.normalizedMax_nonneg</code><pre><code>theorem normalizedMax_nonneg {M s₀ s₁ : ℝ} {n : ℕ}
+    (hM : 0 &lt; M) (hs₀ : 0 ≤ s₀) : 0 ≤ normalizedMax M n s₀ s₁</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L14">OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean, line 14</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M s₀ s₁ : ℝ ) , ∀ ( n : ℕ ) , ∀ ( _ : ( 0 &lt; M ) ) , ∀ ( _ : ( 0 ≤ s₀ ) ) , ( 0 ≤ ( Max.max ( s₀ / ( M ^ n ) ) ( s₁ / ( M ^ ( n + 1 ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="le-normalizedMax-zero" aria-labelledby="le-normalizedMax-zero-title">
+  <h2 id="le-normalizedMax-zero-title"><span class="locator"><code>le_normalizedMax_zero</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.le_normalizedMax_zero"><p>Let M, s₀ and s₁ be real numbers. Let n ∈ ℕ.</p>
+<p>Suppose that 0 &lt; M.</p>
+<p>Then s₀ ≤ max(s₀ / M<sup>n</sup>, s₁ / M<sup>n + 1</sup>) · M<sup>n</sup>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">le_normalizedMax_zero</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.le_normalizedMax_zero</code><pre><code>theorem le_normalizedMax_zero {M s₀ s₁ : ℝ} {n : ℕ} (hM : 0 &lt; M) :
+    s₀ ≤ normalizedMax M n s₀ s₁ * M ^ n</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L18">OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean, line 18</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M s₀ s₁ : ℝ ) , ∀ ( n : ℕ ) , ∀ ( _ : ( 0 &lt; M ) ) , ( s₀ ≤ ( ( Max.max ( s₀ / ( M ^ n ) ) ( s₁ / ( M ^ ( n + 1 ) ) ) ) * ( M ^ n ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="le-normalizedMax-one" aria-labelledby="le-normalizedMax-one-title">
+  <h2 id="le-normalizedMax-one-title"><span class="locator"><code>le_normalizedMax_one</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.le_normalizedMax_one"><p>Let M, s₀ and s₁ be real numbers. Let n ∈ ℕ.</p>
+<p>Suppose that 0 &lt; M.</p>
+<p>Then s₁ ≤ max(s₀ / M<sup>n</sup>, s₁ / M<sup>n + 1</sup>) · M<sup>n + 1</sup>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">le_normalizedMax_one</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.le_normalizedMax_one</code><pre><code>theorem le_normalizedMax_one {M s₀ s₁ : ℝ} {n : ℕ} (hM : 0 &lt; M) :
+    s₁ ≤ normalizedMax M n s₀ s₁ * M ^ (n + 1)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L22">OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean, line 22</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M s₀ s₁ : ℝ ) , ∀ ( n : ℕ ) , ∀ ( _ : ( 0 &lt; M ) ) , ( s₁ ≤ ( ( Max.max ( s₀ / ( M ^ n ) ) ( s₁ / ( M ^ ( n + 1 ) ) ) ) * ( M ^ ( n + 1 ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="normalizedMax-le" aria-labelledby="normalizedMax-le-title">
+  <h2 id="normalizedMax-le-title"><span class="locator"><code>normalizedMax_le</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.normalizedMax_le"><p>Let M, s₀, s₁ and u be real numbers. Let n ∈ ℕ.</p>
+<p>Suppose that 0 &lt; M. Suppose that s₀ ≤ u · M<sup>n</sup>. Suppose that s₁ ≤ u · M<sup>n + 1</sup>.</p>
+<p>Then max(s₀ / M<sup>n</sup>, s₁ / M<sup>n + 1</sup>) ≤ u.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">normalizedMax_le</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.normalizedMax_le</code><pre><code>theorem normalizedMax_le {M s₀ s₁ u : ℝ} {n : ℕ} (hM : 0 &lt; M)
+    (h₀ : s₀ ≤ u * M ^ n) (h₁ : s₁ ≤ u * M ^ (n + 1)) :
+    normalizedMax M n s₀ s₁ ≤ u</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L26">OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean, line 26</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M s₀ s₁ u : ℝ ) , ∀ ( n : ℕ ) , ∀ ( _ : ( 0 &lt; M ) ) , ∀ ( _ : ( s₀ ≤ ( u * ( M ^ n ) ) ) ) , ∀ ( _ : ( s₁ ≤ ( u * ( M ^ ( n + 1 ) ) ) ) ) , ( ( Max.max ( s₀ / ( M ^ n ) ) ( s₁ / ( M ^ ( n + 1 ) ) ) ) ≤ u )</code></pre></div>
+  </details>
+</article>
+<article id="raw-profiles-step" aria-labelledby="raw-profiles-step-title">
+  <h2 id="raw-profiles-step-title"><span class="locator"><code>raw_profiles_step</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.raw_profiles_step"><p>Let M, r, ε, u, v and p be real numbers.</p>
+<p>Suppose that 0 &lt; M. Suppose that 0 ≤ p. Suppose that 0 ≤ u. Suppose that 0 ≤ v. Suppose that 0 ≤ r. Suppose that r ≤ ε · M. Suppose that 16 ≤ ε · M.</p>
+<p>Let s₀, s₁, j₀, j₁, s₀', s₁', j₀' and j₁' be real numbers.</p>
+<p>Suppose that s₀ ≤ u · p. Suppose that s₁ ≤ u · (p · M). Suppose that j₀ ≤ v · p. Suppose that j₁ ≤ v · (p · M). Suppose that s₀' ≤ 16 · s₀ + s₁ + 3 · j₁. Suppose that s₁' ≤ M<sup>2</sup> · s₀ + r · s₁. Suppose that j₀' ≤ 16 · s₀ + 3 · j₁. Suppose that j₁' ≤ M<sup>2</sup> · j₀ + r · s₁.</p>
+<p>Then s₀' ≤ ((1 + ε) · u + 3 · v) · (p · M), s₁' ≤ ((1 + ε) · u + 3 · v) · (p · M · M), j₀' ≤ (ε · u + 3 · v) · (p · M) and j₁' ≤ (ε · u + 3 · v) · (p · M · M).</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">raw_profiles_step</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.raw_profiles_step</code><pre><code>theorem raw_profiles_step {M r ε u v p : ℝ}
+    (hM : 0 &lt; M) (hp : 0 ≤ p) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hr : 0 ≤ r) (hεr : r ≤ ε * M) (hεt : 16 ≤ ε * M)
+    {s₀ s₁ j₀ j₁ s₀&#x27; s₁&#x27; j₀&#x27; j₁&#x27; : ℝ}
+    (hs₀ : s₀ ≤ u * p) (hs₁ : s₁ ≤ u * (p * M))
+    (hj₀ : j₀ ≤ v * p) (hj₁ : j₁ ≤ v * (p * M))
+    (hS₀ : s₀&#x27; ≤ 16 * s₀ + s₁ + 3 * j₁)
+    (hS₁ : s₁&#x27; ≤ M ^ 2 * s₀ + r * s₁)
+    (hJ₀ : j₀&#x27; ≤ 16 * s₀ + 3 * j₁)
+    (hJ₁ : j₁&#x27; ≤ M ^ 2 * j₀ + r * s₁) :
+    s₀&#x27; ≤ ((1 + ε) * u + 3 * v) * (p * M) ∧
+    s₁&#x27; ≤ ((1 + ε) * u + 3 * v) * (p * M * M) ∧
+    j₀&#x27; ≤ (ε * u + 3 * v) * (p * M) ∧
+    j₁&#x27; ≤ (ε * u + 3 * v) * (p * M * M)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L32">OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean, line 32</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M r ε u v p : ℝ ) , ∀ ( _ : ( 0 &lt; M ) ) , ∀ ( _ : ( 0 ≤ p ) ) , ∀ ( _ : ( 0 ≤ u ) ) , ∀ ( _ : ( 0 ≤ v ) ) , ∀ ( _ : ( 0 ≤ r ) ) , ∀ ( _ : ( r ≤ ( ε * M ) ) ) , ∀ ( _ : ( 16 ≤ ( ε * M ) ) ) , ∀ ( s₀ s₁ j₀ j₁ s₀&#x27; s₁&#x27; j₀&#x27; j₁&#x27; : ℝ ) , ∀ ( _ : ( s₀ ≤ ( u * p ) ) ) , ∀ ( _ : ( s₁ ≤ ( u * ( p * M ) ) ) ) , ∀ ( _ : ( j₀ ≤ ( v * p ) ) ) , ∀ ( _ : ( j₁ ≤ ( v * ( p * M ) ) ) ) , ∀ ( _ : ( s₀&#x27; ≤ ( ( ( 16 * s₀ ) + s₁ ) + ( 3 * j₁ ) ) ) ) , ∀ ( _ : ( s₁&#x27; ≤ ( ( ( M ^ 2 ) * s₀ ) + ( r * s₁ ) ) ) ) , ∀ ( _ : ( j₀&#x27; ≤ ( ( 16 * s₀ ) + ( 3 * j₁ ) ) ) ) , ∀ ( _ : ( j₁&#x27; ≤ ( ( ( M ^ 2 ) * j₀ ) + ( r * s₁ ) ) ) ) , ( ( ( s₀&#x27; ≤ ( ( ( ( 1 + ε ) * u ) + ( 3 * v ) ) * ( p * M ) ) ) ) ∧ ( ( s₁&#x27; ≤ ( ( ( ( 1 + ε ) * u ) + ( 3 * v ) ) * ( ( p * M ) * M ) ) ) ) ∧ ( ( j₀&#x27; ≤ ( ( ( ε * u ) + ( 3 * v ) ) * ( p * M ) ) ) ) ∧ ( ( j₁&#x27; ≤ ( ( ( ε * u ) + ( 3 * v ) ) * ( ( p * M ) * M ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="normalized-profiles-step" aria-labelledby="normalized-profiles-step-title">
+  <h2 id="normalized-profiles-step-title"><span class="locator"><code>normalized_profiles_step</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.normalized_profiles_step"><p>Let M, r and ε be real numbers. Let n ∈ ℕ.</p>
+<p>Suppose that 0 &lt; M. Suppose that 0 ≤ r. Suppose that r / M ≤ ε. Suppose that 16 / M ≤ ε.</p>
+<p>Let s₀, s₁, j₀, j₁, s₀', s₁', j₀' and j₁' be real numbers. Let N = max(s₀ / M<sup>n</sup>, s₁ / M<sup>n + 1</sup>). Let K = max(j₀ / M<sup>n</sup>, j₁ / M<sup>n + 1</sup>).</p>
+<p>Suppose that 0 ≤ s₀. Suppose that 0 ≤ j₀. Suppose that s₀' ≤ 16 · s₀ + s₁ + 3 · j₁. Suppose that s₁' ≤ M<sup>2</sup> · s₀ + r · s₁. Suppose that j₀' ≤ 16 · s₀ + 3 · j₁. Suppose that j₁' ≤ M<sup>2</sup> · j₀ + r · s₁.</p>
+<p>Then max(s₀' / M<sup>n + 1</sup>, s₁' / M<sup>n + 1 + 1</sup>) ≤ (1 + ε) · N + 3 · K and max(j₀' / M<sup>n + 1</sup>, j₁' / M<sup>n + 1 + 1</sup>) ≤ ε · N + 3 · K.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">normalized_profiles_step</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.normalized_profiles_step</code><pre><code>theorem normalized_profiles_step {M r ε : ℝ} {n : ℕ}
+    (hM : 0 &lt; M) (hr : 0 ≤ r) (hεr : r / M ≤ ε) (hεt : 16 / M ≤ ε)
+    {s₀ s₁ j₀ j₁ s₀&#x27; s₁&#x27; j₀&#x27; j₁&#x27; : ℝ} (hs₀ : 0 ≤ s₀) (hj₀ : 0 ≤ j₀)
+    (hS₀ : s₀&#x27; ≤ 16 * s₀ + s₁ + 3 * j₁)
+    (hS₁ : s₁&#x27; ≤ M ^ 2 * s₀ + r * s₁)
+    (hJ₀ : j₀&#x27; ≤ 16 * s₀ + 3 * j₁)
+    (hJ₁ : j₁&#x27; ≤ M ^ 2 * j₀ + r * s₁) :
+    normalizedMax M (n + 1) s₀&#x27; s₁&#x27; ≤
+      (1 + ε) * normalizedMax M n s₀ s₁ + 3 * normalizedMax M n j₀ j₁ ∧
+    normalizedMax M (n + 1) j₀&#x27; j₁&#x27; ≤
+      ε * normalizedMax M n s₀ s₁ + 3 * normalizedMax M n j₀ j₁</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L62">OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean, line 62</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M r ε : ℝ ) , ∀ ( n : ℕ ) , ∀ ( _ : ( 0 &lt; M ) ) , ∀ ( _ : ( 0 ≤ r ) ) , ∀ ( _ : ( ( r / M ) ≤ ε ) ) , ∀ ( _ : ( ( 16 / M ) ≤ ε ) ) , ∀ ( s₀ s₁ j₀ j₁ s₀&#x27; s₁&#x27; j₀&#x27; j₁&#x27; : ℝ ) , let N := ( Max.max ( s₀ / ( M ^ n ) ) ( s₁ / ( M ^ ( n + 1 ) ) ) ) ; let K := ( Max.max ( j₀ / ( M ^ n ) ) ( j₁ / ( M ^ ( n + 1 ) ) ) ) ; ∀ ( _ : ( 0 ≤ s₀ ) ) , ∀ ( _ : ( 0 ≤ j₀ ) ) , ∀ ( _ : ( s₀&#x27; ≤ ( ( ( 16 * s₀ ) + s₁ ) + ( 3 * j₁ ) ) ) ) , ∀ ( _ : ( s₁&#x27; ≤ ( ( ( M ^ 2 ) * s₀ ) + ( r * s₁ ) ) ) ) , ∀ ( _ : ( j₀&#x27; ≤ ( ( 16 * s₀ ) + ( 3 * j₁ ) ) ) ) , ∀ ( _ : ( j₁&#x27; ≤ ( ( ( M ^ 2 ) * j₀ ) + ( r * s₁ ) ) ) ) , ( ( ( Max.max ( s₀&#x27; / ( M ^ ( n + 1 ) ) ) ( s₁&#x27; / ( M ^ ( ( n + 1 ) + 1 ) ) ) ) ≤ ( ( ( 1 + ε ) * N ) + ( 3 * K ) ) ) ∧ ( ( Max.max ( j₀&#x27; / ( M ^ ( n + 1 ) ) ) ( j₁&#x27; / ( M ^ ( ( n + 1 ) + 1 ) ) ) ) ≤ ( ( ε * N ) + ( 3 * K ) ) ) )</code></pre></div>
+  </details>
+</article>
+        <footer>
+          Built from <a href="../Readings/ProfileArithmetic.md">the checked readings</a> (SHA-256 <code>ef396212c44b…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 600 of 600 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+page	Lean name	display name	why
+	toDigraph	G	the digraph of a tournament, named as a mathematician names a graph, not by the Lean field toDigraph
+	toTournament	T	the tournament of a regular tournament, named as a mathematician names it, not by the Lean field toTournament

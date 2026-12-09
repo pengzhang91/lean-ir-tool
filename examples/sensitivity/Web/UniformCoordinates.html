@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UniformCoordinates · The exact probability of prescribed values under uniform independent labels (UniformCoordinates.lean) · Sensitivity proof in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">Sensitivity proof in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="../RULE-CARDS.md">Rule cards</a><a href="../Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page UniformCoordinates &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>The exact probability of prescribed values under uniform independent labels (UniformCoordinates.lean)</h1>
+      <p class="authors">OAI/Combinatorics/Sensitivity/UniformCoordinates.lean</p>
+      <p class="lede">1 statement, each as openai/math describes it, as an IR statement checked by Lean, and in Lean.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#uniform-fixedCoordinates-probability"><span>·</span><code>uniform_fixedCoordinates_probability</code></a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="HammingSource.html">← HammingSource</a><a href="index.html">All pages</a><a href="LabelingProbability.html">LabelingProbability →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach the page's table of labels, which gives the label's meaning where the project states one and links the constant's definition.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions.</li>
+          </ul>
+        </details>
+        
+<article id="uniform-fixedCoordinates-probability" aria-labelledby="uniform-fixedCoordinates-probability-title">
+  <h2 id="uniform-fixedCoordinates-probability-title"><span class="locator"><code>uniform_fixedCoordinates_probability</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.uniform_fixedCoordinates_probability"><p>Let α and β be finite types. Assume that equality on α is decidable. Assume that β is <a class="label" href="#label-Nonempty" title="Nonempty"><em>nonempty</em></a>. Let s be a finite set of elements of α. Let v be a function from α to β.</p>
+<p>Then the <a class="label" href="#label-ENNReal-toReal" title="ENNReal.toReal"><em>real value</em></a> of <a class="label" href="#label-PMF-toOuterMeasure" title="PMF.toOuterMeasure"><em>outer measure</em></a>(<a class="label" href="#label-PMF-uniformOfFintype" title="PMF.uniformOfFintype"><em>uniform distribution</em></a>(the type (α → β)))((the set of functions f from α to β such that f(i) = v(i) for every i ∈ s)) = 1 / (the number of elements of β)<sup>#s</sup>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">uniform_fixedCoordinates_probability</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.uniform_fixedCoordinates_probability</code><pre><code>theorem uniform_fixedCoordinates_probability {α β : Type} [Fintype α] [Fintype β]
+    [DecidableEq α] [Nonempty β] (s : Finset α) (v : α → β) :
+    ((PMF.uniformOfFintype (α → β)).toOuterMeasure
+      {f | ∀ i ∈ s, f i = v i}).toReal = 1 / (Fintype.card β : ℝ)^s.card</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/UniformCoordinates.lean#L13">OAI/Combinatorics/Sensitivity/UniformCoordinates.lean, line 13</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( α : Type _ ) ( β : Type _ ) [ Fintype α ] [ Fintype β ] , ∀ [ DecidableEq α ] , ∀ [ Nonempty β ] , ∀ ( s : ( Finset α ) ) , ∀ ( v : ( α → β ) ) , ( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( α → β ) ) ) { f : ( α → β ) | ( ∀ i ∈ s , ( ( f i ) = ( v i ) ) ) } ) ) = ( 1 / ( ( Fintype.card β ) ^ ( Finset.card s ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (4)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named by a fixed rule from the constant's
+          name. The label is a name, not a definition: what the constant means is its Lean definition, linked here at
+          the pinned commit where the source has a declaring line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, reviewed but not checked by Lean.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Nonempty</code></td><td></td></tr><tr id="label-PMF-toOuterMeasure"><td><em>outer measure</em></td><td>the probability a distribution gives to a set, as an extended nonnegative real number</td><td><code>PMF.<wbr>toOuterMeasure</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/ProbabilityMassFunction/Basic.lean#L138">Mathlib/Probability/ProbabilityMassFunction/Basic.lean, line 138</a></td></tr><tr id="label-ENNReal-toReal"><td><em>real value</em></td><td>the real number that an extended nonnegative real number is, with ∞ read as 0</td><td><code>ENNReal.<wbr>toReal</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/ENNReal/Basic.lean#L228">Mathlib/Basic/ENNReal/Basic.lean, line 228</a></td></tr><tr id="label-PMF-uniformOfFintype"><td><em>uniform distribution</em></td><td>the probability distribution giving every element of a finite nonempty type the same probability</td><td><code>PMF.<wbr>uniformOfFintype</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/Distributions/Uniform.lean#L275">Mathlib/Probability/Distributions/Uniform.lean, line 275</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="../Readings/UniformCoordinates.md">the checked readings</a> (SHA-256 <code>2ca4ff79ce75…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

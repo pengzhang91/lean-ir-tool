@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RecursiveSets · Finite sets of changing raw coordinates inside an individual child (RecursiveSets.lean) · Sensitivity proof in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">Sensitivity proof in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="../RULE-CARDS.md">Rule cards</a><a href="../Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page RecursiveSets &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Finite sets of changing raw coordinates inside an individual child (RecursiveSets.lean)</h1>
+      <p class="authors">OAI/Combinatorics/Sensitivity/RecursiveSets.lean</p>
+      <p class="lede">6 statements, each as openai/math describes it, as an IR statement checked by Lean, and in Lean.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#mem-childLift"><span>·</span><code>mem_childLift</code></a>
+<a href="#childLift-card"><span>·</span><code>childLift_card</code></a>
+<a href="#childChanges-card"><span>·</span><code>childChanges_card</code></a>
+<a href="#childJointChanges-card"><span>·</span><code>childJointChanges_card</code></a>
+<a href="#card-biUnion-le-mul"><span>·</span><code>card_biUnion_le_mul</code></a>
+<a href="#rowClause-joint-flip-change"><span>·</span><code>rowClause_joint_flip_change</code></a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="RecursiveFlips.html">← RecursiveFlips</a><a href="index.html">All pages</a><a href="RecursiveOne.html">RecursiveOne →</a></nav>
+        <div class="scope"><p>6 of 6 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach the page's table of labels, which gives the label's meaning where the project states one and links the constant's definition.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (10)</h2></summary>
+          <p class="hint">The definition of each label of openai/math, that the statements below use, directly or through other definitions, in the order of the Lean file: Lean declares a constant before any use, so each label is read before the statements and definitions that use it. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-Paper320-flip">
+            <h3><em>flip</em> <code>OAI.Paper320.flip</code></h3>
+            <div class="reading"><p>Let I be a type. Let x be a function from I to Bool. Let B be a finite set of elements of I. Let i be an element of I.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.Paper320.flip">flip</em>(x, B, i) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>¬x(i)</td><td>if i ∈ B,</td></tr><tr><td>x(i)</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">flip</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.flip</code><p class="doc"><span>Docstring.</span> Flip exactly the coordinates belonging to the specified block.</p><pre><code>def flip {I : Type} (x : I → Bool) (B : Finset I) : I → Bool :=
+  fun i =&gt; if i ∈ B then !(x i) else x i</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L13">OAI/Combinatorics/Sensitivity/Model.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) , ∀ ( x : ( I → Bool ) ) , ∀ ( B : ( Finset I ) ) , ∀ ( i : I ) , ( ( OAI.Paper320.flip x B i ) = ( if ir_h : ( i ∈ B ) then ( Bool.not ( x i ) ) else ( x i ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-sensitivityAt">
+            <h3><em>local sensitivity</em> <code>OAI.Paper320.sensitivityAt</code></h3>
+            <div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool. Let x be a function from I to Bool.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.sensitivityAt">local sensitivity</em>(f, x) = the number of elements i of I such that f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) ≠ f(x).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">sensitivityAt</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.sensitivityAt</code><p class="doc"><span>Docstring.</span> The ordinary number of sensitive individual input coordinates.</p><pre><code>def sensitivityAt {I : Type} [Fintype I]
+    (f : (I → Bool) → Bool) (x : I → Bool) : ℕ :=
+  (Finset.univ.filter fun i =&gt; f (flip x {i}) ≠ f x).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L17">OAI/Combinatorics/Sensitivity/Model.lean, line 17</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) [ Fintype I ] , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.sensitivityAt f x ) = ( Finset.card ( Finset.filter ( fun ( i : I ) =&gt; ( ( f ( OAI.Paper320.flip x ( { i } ) ) ) ≠ ( f x ) ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-recursiveChild">
+            <h3><em>child input</em> <code>OAI.Paper320.recursiveChild</code></h3>
+            <div class="reading"><p>Let k and r be natural numbers. Let I be a type. Let x be a function from ({0, …, k − 1} × {0, …, r − 1}) × I to Bool. Let j ∈ {0, …, k − 1}. Let c ∈ {0, …, r − 1}. Let a be an element of I.</p>
+<p>By definition, <em title="OAI.Paper320.recursiveChild">child input</em>(x, j, c, a) = x(((j, c), a)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">recursiveChild</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.recursiveChild</code><pre><code>def recursiveChild {k r : ℕ} {I : Type}
+    (x : ((Fin k × Fin r) × I) → Bool) (j : Fin k) (c : Fin r) : I → Bool :=
+  fun a =&gt; x ((j, c), a)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L13">OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k r : ℕ ) , ∀ ( I : Type _ ) , ∀ ( x : ( ( ( ( Fin k ) × ( Fin r ) ) × I ) → Bool ) ) , ∀ ( j : ( Fin k ) ) , ∀ ( c : ( Fin r ) ) , ∀ ( a : I ) , ( ( OAI.Paper320.recursiveChild x j c a ) = ( x ( ( j , c ) , a ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-gateIndex">
+            <h3><em>reversed index</em> <code>OAI.Paper320.gateIndex</code></h3>
+            <div class="reading"><p>Let h ∈ ℕ. Let q ∈ {0, …, h − 1}.</p>
+<p>By definition, <em title="OAI.Paper320.gateIndex">reversed index</em>(q) = the <a class="label" href="#label-Fin-castSucc" title="Fin.castSucc"><em>inclusion</em></a> of (the <a class="label" href="#label-Fin-rev" title="Fin.rev"><em>reversal</em></a> of q).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">gateIndex</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.gateIndex</code><pre><code>def gateIndex {h : ℕ} (q : Fin h) : Fin (h + 1) := (Fin.rev q).castSucc</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L17">OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean, line 17</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( q : ( Fin h ) ) , ( ( OAI.Paper320.gateIndex q ) = ( Fin.castSucc ( Fin.rev q ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-rowClause">
+            <h3><em>row condition</em> <code>OAI.Paper320.rowClause</code></h3>
+            <div class="reading"><p>Let k, r and h be natural numbers. Let I be a type. Let T be an element of <a class="label" href="#def-OAI-Paper320-Tournament" title="OAI.Paper320.Tournament"><em>tournament</em></a>(k). Let label be a function from {0, …, k − 1} and {0, …, k − 1} to {0, …, r − 1}. Let F be a function from {0, …, h} and (I → Bool) to Bool. Let q ∈ {0, …, h − 1}. Let x be a function from ({0, …, k − 1} × {0, …, r − 1}) × I to Bool. Let i ∈ {0, …, k − 1}.</p>
+<p>By definition, <em title="OAI.Paper320.rowClause">row condition</em>(T, label, F, q, x, i) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> exactly when ((F(<a class="label" href="#label-Fin-last" title="Fin.last"><em>top element</em></a>(h), <a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, i, c)) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> for every c ∈ {0, …, r − 1}) and for every j ∈ {0, …, k − 1}, if the <a class="label" href="#def-OAI-Paper320-Tournament" title="OAI.Paper320.Tournament.toDigraph"><em>underlying digraph</em></a> of T has an <a class="label" href="#label-Digraph-Adj" title="Digraph.Adj"><em>edge</em></a> from i to j, then F(<a class="label" href="#def-OAI-Paper320-gateIndex" title="OAI.Paper320.gateIndex"><em>reversed index</em></a>(q), <a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, label(i, j))) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">rowClause</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.rowClause</code><p class="doc"><span>Docstring.</span> A clause uses every target in its own row and one labeled gate per outgoing edge.</p><pre><code>def rowClause {k r h : ℕ} {I : Type} (T : Tournament k)
+    (label : Fin k → Fin k → Fin r) (F : Fin (h + 1) → (I → Bool) → Bool)
+    (q : Fin h) (x : ((Fin k × Fin r) × I) → Bool) (i : Fin k) : Bool :=
+  decide ((∀ c, F (Fin.last h) (recursiveChild x i c) = true) ∧
+    ∀ j, T.Adj i j → F (gateIndex q) (recursiveChild x j (label i j)) = false)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L30">OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean, line 30</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k r h : ℕ ) , ∀ ( I : Type _ ) , ∀ ( T : ( OAI.Paper320.Tournament k ) ) , ∀ ( label : ( ( Fin k ) → ( Fin k ) → ( Fin r ) ) ) , ∀ ( F : ( ( Fin ( h + 1 ) ) → ( I → Bool ) → Bool ) ) , ∀ ( q : ( Fin h ) ) , ∀ ( x : ( ( ( ( Fin k ) × ( Fin r ) ) × I ) → Bool ) ) , ∀ ( i : ( Fin k ) ) , ( ( OAI.Paper320.rowClause T label F q x i ) = ( if ir_h : ( ( ∀ c : ( Fin r ) , ( ( F ( Fin.last h ) ( OAI.Paper320.recursiveChild x i c ) ) = Bool.true ) ) ∧ ( ∀ j : ( Fin k ) , ( ∀ ( _ : ( Digraph.Adj ( OAI.Paper320.Tournament.toDigraph T ) i j ) ) , ( ( F ( OAI.Paper320.gateIndex q ) ( OAI.Paper320.recursiveChild x j ( label i j ) ) ) = Bool.false ) ) ) ) then Bool.true else Bool.false ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-jointSensitivityAt">
+            <h3><em>joint sensitivity at</em> <code>OAI.Paper320.jointSensitivityAt</code></h3>
+            <div class="reading"><p>Let I be a finite type. Let f and g be functions from (I → Bool) to Bool. Let x be a function from I to Bool.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Paper320.jointSensitivityAt">joint sensitivity at</em>(f, g, x)</div><div>= the number of elements i of I such that f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) ≠ f(x) and g(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) ≠ g(x).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">jointSensitivityAt</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.jointSensitivityAt</code><p class="doc"><span>Docstring.</span> The number of coordinates whose one-bit flip changes both predicates.</p><pre><code>def jointSensitivityAt {I : Type} [Fintype I]
+    (f g : (I → Bool) → Bool) (x : I → Bool) : ℕ :=
+  (Finset.univ.filter fun i =&gt;
+    f (flip x {i}) ≠ f x ∧ g (flip x {i}) ≠ g x).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L26">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) [ Fintype I ] , ∀ ( f g : ( ( I → Bool ) → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.jointSensitivityAt f g x ) = ( Finset.card ( Finset.filter ( fun ( i : I ) =&gt; ( ( ( f ( OAI.Paper320.flip x ( { i } ) ) ) ≠ ( f x ) ) ∧ ( ( g ( OAI.Paper320.flip x ( { i } ) ) ) ≠ ( g x ) ) ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-childLift">
+            <h3><em>child copy</em> <code>OAI.Paper320.childLift</code></h3>
+            <div class="reading"><p>Let J and I be types. Let j be an element of J. Let A be a finite set of elements of I.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.childLift">child copy</em>(j, A) = <a class="label" href="#label-Finset-map" title="Finset.map"><em>image under embedding</em></a>(<a class="label" href="#label-Function-Embedding-mk" title="Function.Embedding.mk"><em>embedding</em></a>((a ↦ (j, a)), <a class="label" href="#label-OAI-Paper320-childLift-proof-1" title="OAI.Paper320.childLift._proof_1"><em>child injectivity proof</em></a>(j)), A).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">childLift</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.childLift</code><pre><code>def childLift {J I : Type} (j : J) (A : Finset I) : Finset (J × I) :=
+  A.map ⟨fun a =&gt; (j, a), fun _ _ h =&gt; congrArg (fun p : J × I =&gt; p.2) h⟩</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L12">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 12</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( J I : Type _ ) , ∀ ( j : J ) , ∀ ( A : ( Finset I ) ) , ( ( OAI.Paper320.childLift j A ) = ( Finset.map ( Function.Embedding.mk ( fun a =&gt; ( j , a ) ) ( OAI.Paper320.childLift._proof_1 j ) ) A ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-childChanges">
+            <h3><em>child sensitive set</em> <code>OAI.Paper320.childChanges</code></h3>
+            <div class="reading"><p>Let k, r and h be natural numbers. Let I be a finite type. Let F be a function from {0, …, h − 1} and (I → Bool) to Bool. Let q ∈ {0, …, h − 1}. Let x be a function from ({0, …, k − 1} × {0, …, r − 1}) × I to Bool. Let j ∈ {0, …, k − 1}. Let c ∈ {0, …, r − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Paper320.childChanges">child sensitive set</em>(F, q, x, j, c)</div><div>= <a class="label" href="#def-OAI-Paper320-childLift" title="OAI.Paper320.childLift"><em>child copy</em></a>((j, c), {a ∈ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a> : F(q, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(<a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c), {a})) ≠ F(q, <a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c))}).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">childChanges</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.childChanges</code><pre><code>def childChanges {k r h : ℕ} {I : Type} [Fintype I]
+    (F : Fin h → (I → Bool) → Bool) (q : Fin h)
+    (x : ((Fin k × Fin r) × I) → Bool) (j : Fin k) (c : Fin r) :
+    Finset ((Fin k × Fin r) × I) :=
+  childLift (j, c) (Finset.univ.filter fun a =&gt;
+    F q (flip (recursiveChild x j c) {a}) ≠ F q (recursiveChild x j c))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L31">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 31</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k r h : ℕ ) , ∀ ( I : Type _ ) [ Fintype I ] , ∀ ( F : ( ( Fin h ) → ( I → Bool ) → Bool ) ) , ∀ ( q : ( Fin h ) ) , ∀ ( x : ( ( ( ( Fin k ) × ( Fin r ) ) × I ) → Bool ) ) , ∀ ( j : ( Fin k ) ) , ∀ ( c : ( Fin r ) ) , ( ( OAI.Paper320.childChanges F q x j c ) = ( OAI.Paper320.childLift ( j , c ) ( Finset.filter ( fun a =&gt; ( ( F q ( OAI.Paper320.flip ( OAI.Paper320.recursiveChild x j c ) ( { a } ) ) ) ≠ ( F q ( OAI.Paper320.recursiveChild x j c ) ) ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-childJointChanges">
+            <h3><em>child jointly sensitive set</em> <code>OAI.Paper320.childJointChanges</code></h3>
+            <div class="reading"><p>Let k, r and h be natural numbers. Let I be a finite type. Let F be a function from {0, …, h − 1} and (I → Bool) to Bool. Let q and q' be elements of {0, …, h − 1}. Let x be a function from ({0, …, k − 1} × {0, …, r − 1}) × I to Bool. Let j ∈ {0, …, k − 1}. Let c ∈ {0, …, r − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Paper320.childJointChanges">child jointly sensitive set</em>(F, q, q', x, j, c)</div><div>= <a class="label" href="#def-OAI-Paper320-childLift" title="OAI.Paper320.childLift"><em>child copy</em></a>((j, c), {a ∈ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a> : F(q, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(<a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c), {a})) ≠ F(q, <a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c)) and F(q', <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(<a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c), {a})) ≠ F(q', <a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c))}).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">childJointChanges</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.childJointChanges</code><pre><code>def childJointChanges {k r h : ℕ} {I : Type} [Fintype I]
+    (F : Fin h → (I → Bool) → Bool) (q q&#x27; : Fin h)
+    (x : ((Fin k × Fin r) × I) → Bool) (j : Fin k) (c : Fin r) :
+    Finset ((Fin k × Fin r) × I) :=
+  childLift (j, c) (Finset.univ.filter fun a =&gt;
+    F q (flip (recursiveChild x j c) {a}) ≠ F q (recursiveChild x j c) ∧
+    F q&#x27; (flip (recursiveChild x j c) {a}) ≠ F q&#x27; (recursiveChild x j c))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L38">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 38</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k r h : ℕ ) , ∀ ( I : Type _ ) [ Fintype I ] , ∀ ( F : ( ( Fin h ) → ( I → Bool ) → Bool ) ) , ∀ ( q q&#x27; : ( Fin h ) ) , ∀ ( x : ( ( ( ( Fin k ) × ( Fin r ) ) × I ) → Bool ) ) , ∀ ( j : ( Fin k ) ) , ∀ ( c : ( Fin r ) ) , ( ( OAI.Paper320.childJointChanges F q q&#x27; x j c ) = ( OAI.Paper320.childLift ( j , c ) ( Finset.filter ( fun a =&gt; ( ( ( F q ( OAI.Paper320.flip ( OAI.Paper320.recursiveChild x j c ) ( { a } ) ) ) ≠ ( F q ( OAI.Paper320.recursiveChild x j c ) ) ) ∧ ( ( F q&#x27; ( OAI.Paper320.flip ( OAI.Paper320.recursiveChild x j c ) ( { a } ) ) ) ≠ ( F q&#x27; ( OAI.Paper320.recursiveChild x j c ) ) ) ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-Tournament">
+            <h3><em>tournament</em> <code>OAI.Paper320.Tournament</code></h3>
+            <div class="reading"><p>Let k ∈ ℕ. Let G be an element of <a class="label" href="#label-Digraph" title="Digraph"><em>digraph</em></a>({0, …, k − 1}).</p>
+<p>Suppose that for every i ∈ {0, …, k − 1}, G does not have an <a class="label" href="#label-Digraph-Adj" title="Digraph.Adj"><em>edge</em></a> from i to i. Suppose that for all elements of {0, …, k − 1} i and j, if i ≠ j, then G has an <a class="label" href="#label-Digraph-Adj" title="Digraph.Adj"><em>edge</em></a> from i to j if and only if (G does not have an <a class="label" href="#label-Digraph-Adj" title="Digraph.Adj"><em>edge</em></a> from j to i).</p>
+<p>Together, these make the element of <em title="OAI.Paper320.Tournament">tournament</em>(k) whose <a class="label" href="#def-OAI-Paper320-Tournament" title="OAI.Paper320.Tournament.toDigraph"><em>underlying digraph</em></a> is G.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Tournament</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.Tournament</code><pre><code>structure Tournament (k : ℕ) extends Digraph (Fin k) where
+  loopless : ∀ i, ¬ Adj i i
+  edge_compl : ∀ {i j}, i ≠ j → (Adj i j ↔ ¬ Adj j i)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16">OAI/Combinatorics/Sensitivity/Tournament.lean, line 16</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ∀ ( G : ( Digraph ( Fin k ) ) ) , ∀ ( _ : ( ∀ i : ( Fin k ) , ( ¬ ( Digraph.Adj G i i ) ) ) ) , ∀ ( _ : ( ∀ ( i j : ( Fin k ) ) , ( ∀ ( _ : ( i ≠ j ) ) , ( ( Digraph.Adj G i j ) ↔ ( ¬ ( Digraph.Adj G j i ) ) ) ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.Paper320.Tournament k ) ( OAI.Paper320.Tournament.mk (loopless := by assumption) (edge_compl := by assumption) ( toDigraph := G ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>mk</em> and its field <em>underlying digraph</em></summary>
+            <div class="definition" id="def-OAI-Paper320-Tournament-mk">
+            <h3><em>mk</em> <code>OAI.Paper320.Tournament.mk</code></h3>
+            <div class="reading"><p><em title="OAI.Paper320.Tournament.mk">mk</em> is the constructor of <a class="label" href="#def-OAI-Paper320-Tournament" title="OAI.Paper320.Tournament"><em>tournament</em></a>: the entry of <a class="label" href="#def-OAI-Paper320-Tournament" title="OAI.Paper320.Tournament"><em>tournament</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.Tournament.mk</code><pre><code>structure Tournament (k : ℕ) extends Digraph (Fin k) where
+  loopless : ∀ i, ¬ Adj i i
+  edge_compl : ∀ {i j}, i ≠ j → (Adj i j ↔ ¬ Adj j i)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16">OAI/Combinatorics/Sensitivity/Tournament.lean, line 16</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-Tournament-toDigraph">
+            <h3><em>underlying digraph</em> <code>OAI.Paper320.Tournament.toDigraph</code></h3>
+            <div class="reading"><p><em title="OAI.Paper320.Tournament.toDigraph">underlying digraph</em> is a field of <a class="label" href="#def-OAI-Paper320-Tournament" title="OAI.Paper320.Tournament"><em>tournament</em></a>: the entry of <a class="label" href="#def-OAI-Paper320-Tournament" title="OAI.Paper320.Tournament"><em>tournament</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">toDigraph</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.Tournament.toDigraph</code><pre><code>structure Tournament (k : ℕ) extends Digraph (Fin k) where
+  loopless : ∀ i, ¬ Adj i i
+  edge_compl : ∀ {i j}, i ≠ j → (Adj i j ↔ ¬ Adj j i)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16">OAI/Combinatorics/Sensitivity/Tournament.lean, line 16</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div>
+        </details>
+<article id="mem-childLift" aria-labelledby="mem-childLift-title">
+  <h2 id="mem-childLift-title"><span class="locator"><code>mem_childLift</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.mem_childLift"><p>Let J and I be types. Let j be an element of J. Let A be a finite set of elements of I. Let p be a pair in J × I.</p>
+<p>The following are equivalent:</p><ul><li>p ∈ <a class="label" href="#def-OAI-Paper320-childLift" title="OAI.Paper320.childLift"><em>child copy</em></a>(j, A).</li><li>(the first component of p) = j and (the second component of p) ∈ A.</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mem_childLift</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.mem_childLift</code><pre><code>@[simp] theorem mem_childLift {J I : Type} (j : J) (A : Finset I) (p : J × I) :
+    p ∈ childLift j A ↔ p.1 = j ∧ p.2 ∈ A</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L15">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 15</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( J I : Type _ ) , ∀ ( j : J ) , ∀ ( A : ( Finset I ) ) , ∀ ( p : ( J × I ) ) , ( ( p ∈ ( OAI.Paper320.childLift j A ) ) ) ↔ ( ( ( ( Prod.fst p ) = j ) ∧ ( ( Prod.snd p ) ∈ A ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="childLift-card" aria-labelledby="childLift-card-title">
+  <h2 id="childLift-card-title"><span class="locator"><code>childLift_card</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.childLift_card"><p>Let J and I be types. Let j be an element of J. Let A be a finite set of elements of I.</p>
+<p>Then #<a class="label" href="#def-OAI-Paper320-childLift" title="OAI.Paper320.childLift"><em>child copy</em></a>(j, A) = #A.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">childLift_card</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.childLift_card</code><pre><code>@[simp] theorem childLift_card {J I : Type} (j : J) (A : Finset I) :
+    (childLift j A).card = A.card</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L28">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 28</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( J I : Type _ ) , ∀ ( j : J ) , ∀ ( A : ( Finset I ) ) , ( ( Finset.card ( OAI.Paper320.childLift j A ) ) = ( Finset.card A ) )</code></pre></div>
+  </details>
+</article>
+<article id="childChanges-card" aria-labelledby="childChanges-card-title">
+  <h2 id="childChanges-card-title"><span class="locator"><code>childChanges_card</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.childChanges_card"><p>Let k, r and h be natural numbers. Let I be a finite type. Let F be a function from {0, …, h − 1} and (I → Bool) to Bool. Let q ∈ {0, …, h − 1}. Let x be a function from ({0, …, k − 1} × {0, …, r − 1}) × I to Bool. Let j ∈ {0, …, k − 1}. Let c ∈ {0, …, r − 1}.</p>
+<p>Then</p><div class="display">#<a class="label" href="#def-OAI-Paper320-childChanges" title="OAI.Paper320.childChanges"><em>child sensitive set</em></a>(F, q, x, j, c) = <a class="label" href="#def-OAI-Paper320-sensitivityAt" title="OAI.Paper320.sensitivityAt"><em>local sensitivity</em></a>(F(q), <a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c)).</div></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">childChanges_card</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.childChanges_card</code><pre><code>@[simp] theorem childChanges_card {k r h : ℕ} {I : Type} [Fintype I]
+    (F : Fin h → (I → Bool) → Bool) (q : Fin h)
+    (x : ((Fin k × Fin r) × I) → Bool) (j : Fin k) (c : Fin r) :
+    (childChanges F q x j c).card = sensitivityAt (F q) (recursiveChild x j c)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L46">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 46</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( k r h : ℕ ) , ∀ ( I : Type _ ) [ Fintype I ] , ∀ ( F : ( ( Fin h ) → ( I → Bool ) → Bool ) ) , ∀ ( q : ( Fin h ) ) , ∀ ( x : ( ( ( ( Fin k ) × ( Fin r ) ) × I ) → Bool ) ) , ∀ ( j : ( Fin k ) ) , ∀ ( c : ( Fin r ) ) , ( ( Finset.card ( OAI.Paper320.childChanges F q x j c ) ) = ( OAI.Paper320.sensitivityAt ( F q ) ( OAI.Paper320.recursiveChild x j c ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="childJointChanges-card" aria-labelledby="childJointChanges-card-title">
+  <h2 id="childJointChanges-card-title"><span class="locator"><code>childJointChanges_card</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.childJointChanges_card"><p>Let k, r and h be natural numbers. Let I be a finite type. Let F be a function from {0, …, h − 1} and (I → Bool) to Bool. Let q and q' be elements of {0, …, h − 1}. Let x be a function from ({0, …, k − 1} × {0, …, r − 1}) × I to Bool. Let j ∈ {0, …, k − 1}. Let c ∈ {0, …, r − 1}.</p>
+<p>Then</p><div class="display">#<a class="label" href="#def-OAI-Paper320-childJointChanges" title="OAI.Paper320.childJointChanges"><em>child jointly sensitive set</em></a>(F, q, q', x, j, c) = <a class="label" href="#def-OAI-Paper320-jointSensitivityAt" title="OAI.Paper320.jointSensitivityAt"><em>joint sensitivity at</em></a>(F(q), F(q'), <a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c)).</div></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">childJointChanges_card</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.childJointChanges_card</code><pre><code>@[simp] theorem childJointChanges_card {k r h : ℕ} {I : Type} [Fintype I]
+    (F : Fin h → (I → Bool) → Bool) (q q&#x27; : Fin h)
+    (x : ((Fin k × Fin r) × I) → Bool) (j : Fin k) (c : Fin r) :
+    (childJointChanges F q q&#x27; x j c).card =
+      jointSensitivityAt (F q) (F q&#x27;) (recursiveChild x j c)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L52">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 52</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( k r h : ℕ ) , ∀ ( I : Type _ ) [ Fintype I ] , ∀ ( F : ( ( Fin h ) → ( I → Bool ) → Bool ) ) , ∀ ( q q&#x27; : ( Fin h ) ) , ∀ ( x : ( ( ( ( Fin k ) × ( Fin r ) ) × I ) → Bool ) ) , ∀ ( j : ( Fin k ) ) , ∀ ( c : ( Fin r ) ) , ( ( Finset.card ( OAI.Paper320.childJointChanges F q q&#x27; x j c ) ) = ( OAI.Paper320.jointSensitivityAt ( F q ) ( F q&#x27; ) ( OAI.Paper320.recursiveChild x j c ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="card-biUnion-le-mul" aria-labelledby="card-biUnion-le-mul-title">
+  <h2 id="card-biUnion-le-mul-title"><span class="locator"><code>card_biUnion_le_mul</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.card_biUnion_le_mul"><p>Let J and I be types. Assume that equality on I is decidable. Let A be a finite set of elements of J. Let B be a function from J to finite sets of elements of I. Let n ∈ ℕ.</p>
+<p>Suppose that #B(j) ≤ n for every j ∈ A.</p>
+<p>Then #<a class="label" href="#label-Finset-biUnion" title="Finset.biUnion"><em>indexed union</em></a>(A, B) ≤ #A · n.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">card_biUnion_le_mul</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.card_biUnion_le_mul</code><pre><code>theorem card_biUnion_le_mul {J I : Type} [DecidableEq I] (A : Finset J) (B : J → Finset I) (n : ℕ)
+    (hn : ∀ j ∈ A, (B j).card ≤ n) : (A.biUnion B).card ≤ A.card * n</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L59">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 59</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( J I : Type _ ) , ∀ [ DecidableEq I ] , ∀ ( A : ( Finset J ) ) , ∀ ( B : ( J → ( Finset I ) ) ) , ∀ ( n : ℕ ) , ∀ ( _ : ( ∀ j ∈ A , ( ( Finset.card ( B j ) ) ≤ n ) ) ) , ( ( Finset.card ( Finset.biUnion A B ) ) ≤ ( ( Finset.card A ) * n ) )</code></pre></div>
+  </details>
+</article>
+<article id="rowClause-joint-flip-change" aria-labelledby="rowClause-joint-flip-change-title">
+  <h2 id="rowClause-joint-flip-change-title"><span class="locator"><code>rowClause_joint_flip_change</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.rowClause_joint_flip_change"><p>Let k, r and h be natural numbers. Let I be a type. Let T be an element of <a class="label" href="#def-OAI-Paper320-Tournament" title="OAI.Paper320.Tournament"><em>tournament</em></a>(k). Let label be a function from {0, …, k − 1} and {0, …, k − 1} to {0, …, r − 1}. Let F be a function from {0, …, h} and (I → Bool) to Bool. Let q and q' be elements of {0, …, h − 1}. Let x be a function from ({0, …, k − 1} × {0, …, r − 1}) × I to Bool. Let i and j be elements of {0, …, k − 1}. Let c ∈ {0, …, r − 1}. Let a be an element of I.</p>
+<p>Suppose that</p><div class="display"><a class="label" href="#def-OAI-Paper320-rowClause" title="OAI.Paper320.rowClause"><em>row condition</em></a>(T, label, F, q, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {((j, c), a)}), i) ≠ <a class="label" href="#def-OAI-Paper320-rowClause" title="OAI.Paper320.rowClause"><em>row condition</em></a>(T, label, F, q, x, i).</div><p>Suppose that</p><div class="display"><a class="label" href="#def-OAI-Paper320-rowClause" title="OAI.Paper320.rowClause"><em>row condition</em></a>(T, label, F, q', <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {((j, c), a)}), i) ≠ <a class="label" href="#def-OAI-Paper320-rowClause" title="OAI.Paper320.rowClause"><em>row condition</em></a>(T, label, F, q', x, i).</div>
+<p>At least one of the following holds:</p><ul><li>j = i and F(<a class="label" href="#label-Fin-last" title="Fin.last"><em>top element</em></a>(h), <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(<a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c), {a})) ≠ F(<a class="label" href="#label-Fin-last" title="Fin.last"><em>top element</em></a>(h), <a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c)).</li><li>the <a class="label" href="#def-OAI-Paper320-Tournament" title="OAI.Paper320.Tournament.toDigraph"><em>underlying digraph</em></a> of T has an <a class="label" href="#label-Digraph-Adj" title="Digraph.Adj"><em>edge</em></a> from i to j and c = label(i, j) and F(<a class="label" href="#def-OAI-Paper320-gateIndex" title="OAI.Paper320.gateIndex"><em>reversed index</em></a>(q), <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(<a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c), {a})) ≠ F(<a class="label" href="#def-OAI-Paper320-gateIndex" title="OAI.Paper320.gateIndex"><em>reversed index</em></a>(q), <a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c)) and F(<a class="label" href="#def-OAI-Paper320-gateIndex" title="OAI.Paper320.gateIndex"><em>reversed index</em></a>(q'), <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(<a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c), {a})) ≠ F(<a class="label" href="#def-OAI-Paper320-gateIndex" title="OAI.Paper320.gateIndex"><em>reversed index</em></a>(q'), <a class="label" href="#def-OAI-Paper320-recursiveChild" title="OAI.Paper320.recursiveChild"><em>child input</em></a>(x, j, c)).</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">rowClause_joint_flip_change</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.rowClause_joint_flip_change</code><pre><code>theorem rowClause_joint_flip_change {k r h : ℕ} {I : Type} (T : Tournament k)
+    (label : Fin k → Fin k → Fin r) (F : Fin (h + 1) → (I → Bool) → Bool)
+    (q q&#x27; : Fin h) (x : ((Fin k × Fin r) × I) → Bool)
+    (i j : Fin k) (c : Fin r) (a : I)
+    (hc : rowClause T label F q (flip x {((j, c), a)}) i ≠ rowClause T label F q x i)
+    (hc&#x27; : rowClause T label F q&#x27; (flip x {((j, c), a)}) i ≠ rowClause T label F q&#x27; x i) :
+    (j = i ∧ F (Fin.last h) (flip (recursiveChild x j c) {a}) ≠
+      F (Fin.last h) (recursiveChild x j c)) ∨
+    (T.Adj i j ∧ c = label i j ∧
+      F (gateIndex q) (flip (recursiveChild x j c) {a}) ≠
+        F (gateIndex q) (recursiveChild x j c) ∧
+      F (gateIndex q&#x27;) (flip (recursiveChild x j c) {a}) ≠
+        F (gateIndex q&#x27;) (recursiveChild x j c))</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L66">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 66</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( k r h : ℕ ) , ∀ ( I : Type _ ) , ∀ ( T : ( OAI.Paper320.Tournament k ) ) , ∀ ( label : ( ( Fin k ) → ( Fin k ) → ( Fin r ) ) ) , ∀ ( F : ( ( Fin ( h + 1 ) ) → ( I → Bool ) → Bool ) ) , ∀ ( q q&#x27; : ( Fin h ) ) , ∀ ( x : ( ( ( ( Fin k ) × ( Fin r ) ) × I ) → Bool ) ) , ∀ ( i j : ( Fin k ) ) , ∀ ( c : ( Fin r ) ) , ∀ ( a : I ) , ∀ ( _ : ( ( OAI.Paper320.rowClause T label F q ( OAI.Paper320.flip x ( { ( ( j , c ) , a ) } ) ) i ) ≠ ( OAI.Paper320.rowClause T label F q x i ) ) ) , ∀ ( _ : ( ( OAI.Paper320.rowClause T label F q&#x27; ( OAI.Paper320.flip x ( { ( ( j , c ) , a ) } ) ) i ) ≠ ( OAI.Paper320.rowClause T label F q&#x27; x i ) ) ) , ( ( ( j = i ) ∧ ( ( F ( Fin.last h ) ( OAI.Paper320.flip ( OAI.Paper320.recursiveChild x j c ) ( { a } ) ) ) ≠ ( F ( Fin.last h ) ( OAI.Paper320.recursiveChild x j c ) ) ) ) ) ∨ ( ( ( Digraph.Adj ( OAI.Paper320.Tournament.toDigraph T ) i j ) ∧ ( ( c = ( label i j ) ) ∧ ( ( ( F ( OAI.Paper320.gateIndex q ) ( OAI.Paper320.flip ( OAI.Paper320.recursiveChild x j c ) ( { a } ) ) ) ≠ ( F ( OAI.Paper320.gateIndex q ) ( OAI.Paper320.recursiveChild x j c ) ) ) ∧ ( ( F ( OAI.Paper320.gateIndex q&#x27; ) ( OAI.Paper320.flip ( OAI.Paper320.recursiveChild x j c ) ( { a } ) ) ) ≠ ( F ( OAI.Paper320.gateIndex q&#x27; ) ( OAI.Paper320.recursiveChild x j c ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (24)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named by a fixed rule from the constant's
+          name. The label is a name, not a definition: what the constant means is its Lean definition, linked here at
+          the pinned commit where the source has a declaring line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, reviewed but not checked by Lean.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-Paper320-childLift"><td><em>child copy</em></td><td>the set {(j, a) : a ∈ A}, a copy of A tagged with the index j</td><td><code>OAI.<wbr>Paper320.<wbr>childLift</code></td><td><a href="#def-OAI-Paper320-childLift">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L12">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 12</a></td></tr><tr id="label-OAI-Paper320-childLift-proof-1"><td><em>child injectivity proof</em></td><td>the proof that a ↦ (j, a) is injective</td><td><code>OAI.<wbr>Paper320.<wbr>childLift.<wbr>_proof_1</code></td><td></td></tr><tr id="label-OAI-Paper320-recursiveChild"><td><em>child input</em></td><td>the restriction of x to the copy with row j and column c: the input a ↦ x((j, c), a)</td><td><code>OAI.<wbr>Paper320.<wbr>recursiveChild</code></td><td><a href="#def-OAI-Paper320-recursiveChild">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L13">OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean, line 13</a></td></tr><tr id="label-OAI-Paper320-childJointChanges"><td><em>child jointly sensitive set</em></td><td>the coordinates ((j, c), a) such that flipping the bit a of the child input of (j, c) changes the values of both F(q) and F(q') on it</td><td><code>OAI.<wbr>Paper320.<wbr>childJointChanges</code></td><td><a href="#def-OAI-Paper320-childJointChanges">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L38">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 38</a></td></tr><tr id="label-OAI-Paper320-childChanges"><td><em>child sensitive set</em></td><td>the coordinates ((j, c), a) such that flipping the bit a of the child input of (j, c) changes the value of F(q) on it</td><td><code>OAI.<wbr>Paper320.<wbr>childChanges</code></td><td><a href="#def-OAI-Paper320-childChanges">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveSets.lean#L31">OAI/Combinatorics/Sensitivity/RecursiveSets.lean, line 31</a></td></tr><tr id="label-Digraph"><td><em>digraph</em></td><td></td><td><code>Digraph</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Combinatorics/Digraph/Basic.lean#L48">Mathlib/Combinatorics/Digraph/Basic.lean, line 48</a></td></tr><tr id="label-Digraph-Adj"><td><em>edge</em></td><td>G has an edge from i to j</td><td><code>Digraph.<wbr>Adj</code></td><td></td></tr><tr id="label-Function-Embedding-mk"><td><em>embedding</em></td><td>the function f, packaged with a proof that it is injective</td><td><code>Function.<wbr>Embedding.<wbr>mk</code></td><td></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-OAI-Paper320-flip"><td><em>flip</em></td><td>the input x with the bits at the positions in B negated (x^B in the sensitivity literature)</td><td><code>OAI.<wbr>Paper320.<wbr>flip</code></td><td><a href="#def-OAI-Paper320-flip">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L14">OAI/Combinatorics/Sensitivity/Model.lean, line 14</a></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the finite set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-Finset-map"><td><em>image under embedding</em></td><td>the image of S under the injective map e</td><td><code>Finset.<wbr>map</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Image.lean#L55">Mathlib/Data/Finset/Image.lean, line 55</a></td></tr><tr id="label-Fin-castSucc"><td><em>inclusion</em></td><td>q ∈ {0, …, n − 1} viewed as an element of {0, …, n}</td><td><code>Fin.<wbr>castSucc</code></td><td></td></tr><tr id="label-Finset-biUnion"><td><em>indexed union</em></td><td>the union of the finite sets B(j) over all j in the finite set A</td><td><code>Finset.<wbr>biUnion</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Union.lean#L194">Mathlib/Data/Finset/Union.lean, line 194</a></td></tr><tr id="label-OAI-Paper320-jointSensitivityAt"><td><em>joint sensitivity at</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>jointSensitivityAt</code></td><td><a href="#def-OAI-Paper320-jointSensitivityAt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L27">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean, line 27</a></td></tr><tr id="label-OAI-Paper320-sensitivityAt"><td><em>local sensitivity</em></td><td>the sensitivity s(f, x) of f at the input x: the number of positions whose single-bit flip changes the value of f</td><td><code>OAI.<wbr>Paper320.<wbr>sensitivityAt</code></td><td><a href="#def-OAI-Paper320-sensitivityAt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L18">OAI/Combinatorics/Sensitivity/Model.lean, line 18</a></td></tr><tr id="label-OAI-Paper320-Tournament-mk"><td><em>mk</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>Tournament.<wbr>mk</code></td><td><a href="#def-OAI-Paper320-Tournament-mk">IR definition</a> · </td></tr><tr id="label-Fin-rev"><td><em>reversal</em></td><td>n − 1 − q, for q ∈ {0, …, n − 1}</td><td><code>Fin.<wbr>rev</code></td><td></td></tr><tr id="label-OAI-Paper320-gateIndex"><td><em>reversed index</em></td><td>the reversal of q within {0, …, h − 1}, that is h − 1 − q, seen as an element of {0, …, h}</td><td><code>OAI.<wbr>Paper320.<wbr>gateIndex</code></td><td><a href="#def-OAI-Paper320-gateIndex">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L17">OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean, line 17</a></td></tr><tr id="label-OAI-Paper320-rowClause"><td><em>row condition</em></td><td>true exactly when every column of row i of x is accepted at the top level and, for every j with an edge from i to j, the copy of x at (j, label(i, j)) is rejected at the reversed index of q</td><td><code>OAI.<wbr>Paper320.<wbr>rowClause</code></td><td><a href="#def-OAI-Paper320-rowClause">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L31">OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean, line 31</a></td></tr><tr id="label-Fin-last"><td><em>top element</em></td><td>n itself, the largest element of {0, …, n}</td><td><code>Fin.<wbr>last</code></td><td></td></tr><tr id="label-OAI-Paper320-Tournament"><td><em>tournament</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>Tournament</code></td><td><a href="#def-OAI-Paper320-Tournament">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16">OAI/Combinatorics/Sensitivity/Tournament.lean, line 16</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-OAI-Paper320-Tournament-toDigraph"><td><em>underlying digraph</em></td><td>the directed graph of the tournament T</td><td><code>OAI.<wbr>Paper320.<wbr>Tournament.<wbr>toDigraph</code></td><td><a href="#def-OAI-Paper320-Tournament-toDigraph">IR definition</a> · </td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="../Readings/RecursiveSets.md">the checked readings</a> (SHA-256 <code>05cff779dd95…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 598 of 598 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# The tool's example: one Lean file without Mathlib (lean/), two theorems whose quantifiers come in different orders,
+# and one definition. Paths are relative to this folder. Run ./run.sh (README.md).
+root = "."
+
+[lean]
+project = "lean"
+own_modules = ["Example"]
+own_prefix = "Example."
+
+[pages]
+first = "Outputs"
+title = "IR statements of the tool's example"
+intro = "Two theorems whose quantifiers come in different orders, read in controlled English and checked by Lean"
+project = "the ir-tool example"
+
+[glossary]
+# The definitions of the labels each page uses.
+closure = true

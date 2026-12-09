@@ -1,0 +1,13 @@
+page	constant	frame	why	reviewed by
+	Digraph.Adj	{1} has an {label} from {2} to {3}	G has an edge from i to j	
+	Disjoint	{1} is {label} from {2}	A is disjoint from B: they have no element in common	
+	OAI.Paper320.Tournament.toDigraph	the {label} of {1}	the directed graph of a tournament	
+	OAI.Paper320.RegularTournament.toTournament	the {label} of {1}	the tournament of a regular tournament	
+	OAI.Paper320.GoodLabeling.label	the {label} of {1}	the edge labeling a good labeling carries	
+	Nat.ceil	the {label} of {1}	⌈x⌉	
+	SetLike.coe	the {label} of {1}	a finite set seen as a set	
+	Fin.rev	the {label} of {1}	the reversal of an index	
+	Fin.castSucc	the {label} of {1}	an index seen in the next larger range	
+	Equiv.symm	the {label} of {1}	the inverse of a bijection	
+	Equiv.toEmbedding	the {label} of {1}	a bijection seen as an injective map	
+	ENNReal.toReal	the {label} of {1}	an extended nonnegative number as a real number	

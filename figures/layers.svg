@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="88" viewBox="0 0 600 88" role="img" aria-labelledby="t d">
+  <title id="t">Two forms of each theorem</title>
+  <desc id="d">Each theorem has a Lean statement (in Lean) and an IR statement (in English). The Lean kernel checks every IR statement against the Lean statement.</desc>
+  <defs>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b00020"/>
+    </marker>
+    <style>
+      text { font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; fill: #1b1b1b; text-anchor: middle; }
+      .title { font-size: 17px; font-weight: bold; }
+      .lang { font-size: 13px; fill: #5a5a5a; }
+      .kernel { font-size: 14px; font-weight: bold; fill: #b00020; }
+      .lean { fill: #f1f8f4; stroke: #00843d; stroke-width: 2; }
+      .ir { fill: #fdf3f4; stroke: #b00020; stroke-width: 2; }
+      .ka { fill: none; stroke: #b00020; stroke-width: 2.2; marker-start: url(#red); marker-end: url(#red); }
+    </style>
+  </defs>
+  <rect width="600" height="88" fill="#ffffff"/>
+
+  <rect class="lean" x="20" y="8" width="200" height="72" rx="6"/>
+  <text class="title" x="120" y="40">Lean statement</text>
+  <text class="lang" x="120" y="62">Lean</text>
+
+  <rect class="ir" x="380" y="8" width="200" height="72" rx="6"/>
+  <text class="title" x="480" y="40">IR statement</text>
+  <text class="lang" x="480" y="62">English</text>
+
+  <line class="ka" x1="228" y1="44" x2="372" y2="44"/>
+  <text class="kernel" x="300" y="32">Lean kernel</text>
+</svg>

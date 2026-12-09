@@ -1,0 +1,23 @@
+{
+  "title": "W. Fu, Y. Han, G. Wang, J. Yan, P. Zhang and Z. Zhou, Sharp small-deviation inequalities for sums of independent nonnegative random variables, arXiv:2607.23980",
+  "pdf": "https://arxiv.org/pdf/2607.23980v1",
+  "preamble": [
+    "\\newcommand{\\E}{\\mathbb E}",
+    "\\newcommand{\\Pp}{\\mathbb P}"
+  ],
+  "declarations": {
+    "PalomarFeige.sharp_unit_slack_feige_complete": {
+      "item": "Theorem 1.1",
+      "quotes": [
+        {
+          "page": 1,
+          "tex": "Let $n\\ge1$, let $X_1,\\ldots,X_n$ be independent nonnegative random variables with $\\E X_i\\le1$, and put $S=\\sum_iX_i$. For $\\delta>0$, set\n\\begin{equation}\\label{eq:beta}\n b_{n,\\delta}=\n \\begin{cases}\n \\displaystyle \\delta\\left(\\frac{n}{n+\\delta}\\right)^n,&0<\\delta<1,\\\\[0.8em]\n \\displaystyle \\left(1-\\frac1{n+\\delta}\\right)^n,&\\delta\\ge1.\n \\end{cases}\n\\end{equation}\nThen\n\\begin{equation}\\label{eq:main}\n \\Pp\\left(S<\\E S+\\delta\\right)\\ge b_{n,\\delta}.\n\\end{equation}\nFor every $n$ and every $\\delta\\ge1$, the bound is optimal."
+        }
+      ],
+      "notes": [
+        "The Lean theorem is the case δ = 1 of this theorem: the bound b_{n,1} = (1 − 1/(n + 1))^n = (n/(n + 1))^n and its optimality, for every n ≥ 1. The cases δ ≠ 1 are not formalized.",
+        "As the Lean project's README says (Scope), the Lean statement is for probability spaces whose sample space is a type of Lean's lowest universe, and for random variables that are measurable, integrable and nonnegative at every point."
+      ]
+    }
+  }
+}

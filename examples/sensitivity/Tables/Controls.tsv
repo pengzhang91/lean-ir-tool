@@ -1,0 +1,5 @@
+page	declaration	label	edit	expected
+Separation	OAI.Paper320.unbounded_quadratic_separation	strict to non-strict	replace:C · *sensitivity*(f)<sup>2</sup> <|C · *sensitivity*(f)<sup>2</sup> ≤	kernel mismatch
+Separation	OAI.Paper320.unbounded_quadratic_separation	positive C dropped	replace:Suppose that 0 < C.|Suppose that 0 ≤ C.	kernel mismatch
+Separation	OAI.Paper320.quantitative_separation	swapped measures	replace:*block sensitivity*(f) / *sensitivity*(f)|*sensitivity*(f) / *block sensitivity*(f)	kernel mismatch
+Separation	OAI.Paper320.fixed_power_separation	exponent bound	replace:- 2 < α.|- 1 < α.	kernel mismatch

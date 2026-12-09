@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>InitialPredicates · The separated Hamming-ball predicates and their explicit sensitive blocks (InitialPredicates.lean) · Sensitivity proof in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">Sensitivity proof in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="../RULE-CARDS.md">Rule cards</a><a href="../Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page InitialPredicates &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>The separated Hamming-ball predicates and their explicit sensitive blocks (InitialPredicates.lean)</h1>
+      <p class="authors">OAI/Combinatorics/Sensitivity/InitialPredicates.lean</p>
+      <p class="lede">14 statements, each as openai/math describes it, as an IR statement checked by Lean, and in Lean.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#mem-baseBlock"><span>·</span><code>mem_baseBlock</code></a>
+<a href="#baseBlock-card"><span>·</span><code>baseBlock_card</code></a>
+<a href="#baseBlock-nonempty"><span>·</span><code>baseBlock_nonempty</code></a>
+<a href="#baseBlock-disjoint"><span>·</span><code>baseBlock_disjoint</code></a>
+<a href="#flip-zero-baseBlock"><span>·</span><code>flip_zero_baseBlock</code></a>
+<a href="#hammingDist-zero-blockCenter"><span>·</span><code>hammingDist_zero_blockCenter</code></a>
+<a href="#hammingDist-blockCenter"><span>·</span><code>hammingDist_blockCenter</code></a>
+<a href="#initialFamily-nested"><span>·</span><code>initialFamily_nested</code></a>
+<a href="#initialFamily-zero"><span>·</span><code>initialFamily_zero</code></a>
+<a href="#initialFamily-baseBlock"><span>·</span><code>initialFamily_baseBlock</code></a>
+<a href="#initialFamily-side-zero"><span>·</span><code>initialFamily_side_zero</code></a>
+<a href="#initialFamily-side-one"><span>·</span><code>initialFamily_side_one</code></a>
+<a href="#initialFamily-joint"><span>·</span><code>initialFamily_joint</code></a>
+<a href="#nearestDistance-blockCenter-zero"><span>·</span><code>nearestDistance_blockCenter_zero</code></a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="RecursiveProfiles.html">← RecursiveProfiles</a><a href="index.html">All pages</a><a href="Tournament.html">Tournament →</a></nav>
+        <div class="scope"><p>14 of 14 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach the page's table of labels, which gives the label's meaning where the project states one and links the constant's definition.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (11)</h2></summary>
+          <p class="hint">The definition of each label of openai/math, that the statements below use, directly or through other definitions, in the order of the Lean file: Lean declares a constant before any use, so each label is read before the statements and definitions that use it. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-Paper320-ballPredicate">
+            <h3><em>Hamming ball indicator</em> <code>OAI.Paper320.ballPredicate</code></h3>
+            <div class="reading"><p>Let I and C be finite types. Let centers be a function from C and I to Bool. Let R ∈ ℕ. Let x be a function from I to Bool.</p>
+<p>By definition, <em title="OAI.Paper320.ballPredicate">Hamming ball indicator</em>(centers, R, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> exactly when (there is an element c of C such that <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, centers(c)) ≤ R).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ballPredicate</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.ballPredicate</code><p class="doc"><span>Docstring.</span> The union of equal-radius Hamming balls.</p><pre><code>def ballPredicate [Fintype C] (centers : C → I → Bool) (R : ℕ)
+    (x : I → Bool) : Bool :=
+  decide (∃ c, hammingDist x (centers c) ≤ R)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L50">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 50</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( R : ℕ ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.ballPredicate centers R x ) = ( if ir_h : ( ∃ c : C , ( ( hammingDist x ( centers c ) ) ≤ R ) ) then Bool.true else Bool.false ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-nearestDistance">
+            <h3><em>distance to nearest center</em> <code>OAI.Paper320.nearestDistance</code></h3>
+            <div class="reading"><p>Let I and C be finite types. Assume that C is <a class="label" href="#label-Nonempty" title="Nonempty"><em>Nonempty</em></a>. Let centers be a function from C and I to Bool. Let x be a function from I to Bool.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.nearestDistance">distance to nearest center</em>(centers, x) = <a class="label" href="#label-Finset-inf" title="Finset.inf&#x27;"><em>minimum over</em></a>(<a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>, (c ↦ <a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>(x, centers(c)))).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">nearestDistance</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.nearestDistance</code><p class="doc"><span>Docstring.</span> Minimum distance to the finite nonempty family of centers.</p><pre><code>def nearestDistance [Fintype C] [Nonempty C] (centers : C → I → Bool)
+    (x : I → Bool) : ℕ :=
+  Finset.univ.inf&#x27; Finset.univ_nonempty (fun c =&gt; hammingDist x (centers c))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L133">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 133</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.nearestDistance centers x ) = ( Finset.inf&#x27; (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | simp_all +zetaDelta)) Finset.univ ( fun c =&gt; ( hammingDist x ( centers c ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-blockCenter">
+            <h3><em>slice indicator</em> <code>OAI.Paper320.blockCenter</code></h3>
+            <div class="reading"><p>Let M and L be natural numbers. Let j ∈ {0, …, M − 1}. Let p be a pair in {0, …, M − 1} × {0, …, L − 1}.</p>
+<p>By definition, <em title="OAI.Paper320.blockCenter">slice indicator</em>(j, p) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> exactly when (the first component of p) = j.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">blockCenter</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.blockCenter</code><pre><code>def blockCenter {M L : ℕ} (j : Fin M) : Fin M × Fin L → Bool :=
+  fun p =&gt; decide (p.1 = j)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L14">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 14</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M L : ℕ ) , ∀ ( j : ( Fin M ) ) , ∀ ( p : ( ( Fin M ) × ( Fin L ) ) ) , ( ( OAI.Paper320.blockCenter j p ) = ( if ir_h : ( ( Prod.fst p ) = j ) then Bool.true else Bool.false ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-baseBlock">
+            <h3><em>first-coordinate slice</em> <code>OAI.Paper320.baseBlock</code></h3>
+            <div class="reading"><p>Let M and L be natural numbers. Let j ∈ {0, …, M − 1}.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.baseBlock">first-coordinate slice</em>(L, j) = {p ∈ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a> : (the first component of p) = j}.</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">baseBlock</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.baseBlock</code><pre><code>def baseBlock {M L : ℕ} (j : Fin M) : Finset (Fin M × Fin L) :=
+  Finset.univ.filter fun p =&gt; p.1 = j</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L17">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 17</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M L : ℕ ) , ∀ ( j : ( Fin M ) ) , ( ( ir_named% OAI.Paper320.baseBlock [L] L j ) = ( Finset.filter ( fun p =&gt; ( ( Prod.fst p ) = j ) ) Finset.univ ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-initialFamily">
+            <h3><em>initial family</em> <code>OAI.Paper320.initialFamily</code></h3>
+            <div class="reading"><p>Let d and M be natural numbers. Let q ∈ {0, …, d}.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.initialFamily">initial family</em>(d, M, q) = <a class="label" href="#def-OAI-Paper320-ballPredicate" title="OAI.Paper320.ballPredicate"><em>Hamming ball indicator</em></a>(<a class="label" href="#def-OAI-Paper320-blockCenter" title="OAI.Paper320.blockCenter"><em>slice indicator</em></a>, (d − q)₊).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">initialFamily</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.initialFamily</code><pre><code>def initialFamily (d M : ℕ) : Fin (d + 1) → (Fin M × Fin (d + 2) → Bool) → Bool :=
+  fun q =&gt; ballPredicate blockCenter (d - q.val)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L72">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 72</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( d M : ℕ ) , ∀ ( q : ( Fin ( d + 1 ) ) ) , ( ( OAI.Paper320.initialFamily d M q ) = ( OAI.Paper320.ballPredicate OAI.Paper320.blockCenter ( IRStatement.natSub d q ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-flip">
+            <h3><em>flip</em> <code>OAI.Paper320.flip</code></h3>
+            <div class="reading"><p>Let I be a type. Let x be a function from I to Bool. Let B be a finite set of elements of I. Let i be an element of I.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.Paper320.flip">flip</em>(x, B, i) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>¬x(i)</td><td>if i ∈ B,</td></tr><tr><td>x(i)</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">flip</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.flip</code><p class="doc"><span>Docstring.</span> Flip exactly the coordinates belonging to the specified block.</p><pre><code>def flip {I : Type} (x : I → Bool) (B : Finset I) : I → Bool :=
+  fun i =&gt; if i ∈ B then !(x i) else x i</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L13">OAI/Combinatorics/Sensitivity/Model.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) , ∀ ( x : ( I → Bool ) ) , ∀ ( B : ( Finset I ) ) , ∀ ( i : I ) , ( ( OAI.Paper320.flip x B i ) = ( if ir_h : ( i ∈ B ) then ( Bool.not ( x i ) ) else ( x i ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-sensitivityAt">
+            <h3><em>local sensitivity</em> <code>OAI.Paper320.sensitivityAt</code></h3>
+            <div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool. Let x be a function from I to Bool.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.sensitivityAt">local sensitivity</em>(f, x) = the number of elements i of I such that f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) ≠ f(x).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">sensitivityAt</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.sensitivityAt</code><p class="doc"><span>Docstring.</span> The ordinary number of sensitive individual input coordinates.</p><pre><code>def sensitivityAt {I : Type} [Fintype I]
+    (f : (I → Bool) → Bool) (x : I → Bool) : ℕ :=
+  (Finset.univ.filter fun i =&gt; f (flip x {i}) ≠ f x).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L17">OAI/Combinatorics/Sensitivity/Model.lean, line 17</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) [ Fintype I ] , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.sensitivityAt f x ) = ( Finset.card ( Finset.filter ( fun ( i : I ) =&gt; ( ( f ( OAI.Paper320.flip x ( { i } ) ) ) ≠ ( f x ) ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-NestedFamily">
+            <h3><em>nested</em> <code>OAI.Paper320.NestedFamily</code></h3>
+            <div class="reading"><p>Let h ∈ ℕ. Let I be a type. Let F be a function from {0, …, h − 1} and (I → Bool) to Bool.</p>
+<p>By definition, F is <em title="OAI.Paper320.NestedFamily">nested</em> if and only if the following holds.</p>
+<p>Let q and q' be elements of {0, …, h − 1}. Let x be a function from I to Bool.</p>
+<p>Suppose that q ≤ q'. Suppose that F(q', x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p>
+<p>Then F(q, x) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">NestedFamily</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.NestedFamily</code><p class="doc"><span>Docstring.</span> Acceptance at a stronger index implies acceptance at every weaker index.</p><pre><code>structure NestedFamily {h : ℕ} {I : Type}
+    (F : Fin h → (I → Bool) → Bool) : Prop where
+  accepts_of_le : ∀ {q q&#x27; : Fin h} {x}, q ≤ q&#x27; → F q&#x27; x = true → F q x = true</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L12">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean, line 12</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( I : Type _ ) , ∀ ( F : ( ( Fin h ) → ( I → Bool ) → Bool ) ) , ( ( OAI.Paper320.NestedFamily F ) ) ↔ ( ∀ ( q q&#x27; : ( Fin h ) ) , ∀ ( x : ( I → Bool ) ) , ∀ ( _ : ( q ≤ q&#x27; ) ) , ∀ ( _ : ( ( F q&#x27; x ) = Bool.true ) ) , ( ( F q x ) = Bool.true ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-jointSensitivityAt">
+            <h3><em>joint sensitivity at</em> <code>OAI.Paper320.jointSensitivityAt</code></h3>
+            <div class="reading"><p>Let I be a finite type. Let f and g be functions from (I → Bool) to Bool. Let x be a function from I to Bool.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Paper320.jointSensitivityAt">joint sensitivity at</em>(f, g, x)</div><div>= the number of elements i of I such that f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) ≠ f(x) and g(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) ≠ g(x).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">jointSensitivityAt</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.jointSensitivityAt</code><p class="doc"><span>Docstring.</span> The number of coordinates whose one-bit flip changes both predicates.</p><pre><code>def jointSensitivityAt {I : Type} [Fintype I]
+    (f g : (I → Bool) → Bool) (x : I → Bool) : ℕ :=
+  (Finset.univ.filter fun i =&gt;
+    f (flip x {i}) ≠ f x ∧ g (flip x {i}) ≠ g x).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L26">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : Type _ ) [ Fintype I ] , ∀ ( f g : ( ( I → Bool ) → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.jointSensitivityAt f g x ) = ( Finset.card ( Finset.filter ( fun ( i : I ) =&gt; ( ( ( f ( OAI.Paper320.flip x ( { i } ) ) ) ≠ ( f x ) ) ∧ ( ( g ( OAI.Paper320.flip x ( { i } ) ) ) ≠ ( g x ) ) ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-sideSensitivity">
+            <h3><em>one-sided sensitivity</em> <code>OAI.Paper320.sideSensitivity</code></h3>
+            <div class="reading"><p>Let h ∈ ℕ. Let I be a finite type. Let F be a function from {0, …, h − 1} and (I → Bool) to Bool. Let b be a Boolean.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Paper320.sideSensitivity">one-sided sensitivity</em>(F, b)</div><div>= (the maximum of <a class="label" href="#def-OAI-Paper320-sensitivityAt" title="OAI.Paper320.sensitivityAt"><em>local sensitivity</em></a>(F(q), x) over all q and x such that F(q, x) = b, or 0 if there are none).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">sideSensitivity</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.sideSensitivity</code><p class="doc"><span>Docstring.</span> Maximum sensitivity over all indices and inputs with the indicated output.</p><pre><code>def sideSensitivity {h : ℕ} {I : Type} [Fintype I]
+    (F : Fin h → (I → Bool) → Bool) (b : Bool) : ℕ :=
+  Finset.univ.sup fun q =&gt; Finset.univ.sup fun x =&gt;
+    if F q x = b then sensitivityAt (F q) x else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L32">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean, line 32</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( I : Type _ ) [ Fintype I ] , ∀ ( F : ( ( Fin h ) → ( I → Bool ) → Bool ) ) , ∀ ( b : Bool ) , ( ( OAI.Paper320.sideSensitivity F b ) = ( Finset.sup Finset.univ ( fun q =&gt; Finset.sup Finset.univ ( fun x =&gt; if ir_h : ( ( F q x ) = b ) then ( OAI.Paper320.sensitivityAt ( F q ) x ) else ( 0 : Nat ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-jointSensitivity">
+            <h3><em>one-sided joint sensitivity</em> <code>OAI.Paper320.jointSensitivity</code></h3>
+            <div class="reading"><p>Let h ∈ ℕ. Let I be a finite type. Let F be a function from {0, …, h − 1} and (I → Bool) to Bool. Let b be a Boolean.</p>
+<p>By definition, <em title="OAI.Paper320.jointSensitivity">one-sided joint sensitivity</em>(F, b) is the maximum of <a class="label" href="#def-OAI-Paper320-jointSensitivityAt" title="OAI.Paper320.jointSensitivityAt"><em>joint sensitivity at</em></a>(F(q), F(q'), x) over all q, q' and x with the following properties, or 0 if there are none:</p><ul><li>q &lt; q'.</li><li>F(q, x) = b.</li><li>F(q', x) = b.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">jointSensitivity</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.jointSensitivity</code><p class="doc"><span>Docstring.</span> Maximum same-input, same-bit joint sensitivity over two distinct ordered indices.</p><pre><code>def jointSensitivity {h : ℕ} {I : Type} [Fintype I]
+    (F : Fin h → (I → Bool) → Bool) (b : Bool) : ℕ :=
+  Finset.univ.sup fun q =&gt; Finset.univ.sup fun q&#x27; =&gt; Finset.univ.sup fun x =&gt;
+    if q &lt; q&#x27; ∧ F q x = b ∧ F q&#x27; x = b then
+      jointSensitivityAt (F q) (F q&#x27;) x else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L38">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean, line 38</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( I : Type _ ) [ Fintype I ] , ∀ ( F : ( ( Fin h ) → ( I → Bool ) → Bool ) ) , ∀ ( b : Bool ) , ( ( OAI.Paper320.jointSensitivity F b ) = ( Finset.sup Finset.univ ( fun q =&gt; Finset.sup Finset.univ ( fun q&#x27; =&gt; Finset.sup Finset.univ ( fun x =&gt; if ir_h : ( ( ( q &lt; q&#x27; ) ) ∧ ( ( ( ( F q x ) = b ) ) ∧ ( ( ( F q&#x27; x ) = b ) ) ) ) then ( OAI.Paper320.jointSensitivityAt ( F q ) ( F q&#x27; ) x ) else ( 0 : Nat ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="mem-baseBlock" aria-labelledby="mem-baseBlock-title">
+  <h2 id="mem-baseBlock-title"><span class="locator"><code>mem_baseBlock</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.mem_baseBlock"><p>Let M and L be natural numbers. Let j ∈ {0, …, M − 1}. Let p be a pair in {0, …, M − 1} × {0, …, L − 1}.</p>
+<p>Then p ∈ <a class="label" href="#def-OAI-Paper320-baseBlock" title="OAI.Paper320.baseBlock"><em>first-coordinate slice</em></a>(L, j) if and only if (the first component of p) = j.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mem_baseBlock</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.mem_baseBlock</code><pre><code>@[simp] theorem mem_baseBlock {M L : ℕ} (j : Fin M) (p : Fin M × Fin L) :
+    p ∈ baseBlock j ↔ p.1 = j</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L20">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 20</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M L : ℕ ) , ∀ ( j : ( Fin M ) ) , ∀ ( p : ( ( Fin M ) × ( Fin L ) ) ) , ( ( p ∈ ( ir_named% OAI.Paper320.baseBlock [L] L j ) ) ↔ ( ( Prod.fst p ) = j ) )</code></pre></div>
+  </details>
+</article>
+<article id="baseBlock-card" aria-labelledby="baseBlock-card-title">
+  <h2 id="baseBlock-card-title"><span class="locator"><code>baseBlock_card</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.baseBlock_card"><p>Let M and L be natural numbers. Let j ∈ {0, …, M − 1}.</p>
+<p>Then #<a class="label" href="#def-OAI-Paper320-baseBlock" title="OAI.Paper320.baseBlock"><em>first-coordinate slice</em></a>(L, j) = L.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">baseBlock_card</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.baseBlock_card</code><pre><code>theorem baseBlock_card {M L : ℕ} (j : Fin M) : (baseBlock (L</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L24">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 24</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M L : ℕ ) , ∀ ( j : ( Fin M ) ) , ( ( Finset.card ( ir_named% OAI.Paper320.baseBlock [L] L j ) ) = L )</code></pre></div>
+  </details>
+</article>
+<article id="baseBlock-nonempty" aria-labelledby="baseBlock-nonempty-title">
+  <h2 id="baseBlock-nonempty-title"><span class="locator"><code>baseBlock_nonempty</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.baseBlock_nonempty"><p>Let M and L be natural numbers.</p>
+<p>Suppose that 0 &lt; L.</p>
+<p>Let j ∈ {0, …, M − 1}.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-baseBlock" title="OAI.Paper320.baseBlock"><em>first-coordinate slice</em></a>(L, j) is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">baseBlock_nonempty</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.baseBlock_nonempty</code><pre><code>theorem baseBlock_nonempty {M L : ℕ} (hL : 0 &lt; L) (j : Fin M) :
+    (baseBlock (L</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L35">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 35</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M L : ℕ ) , ∀ ( _ : ( 0 &lt; L ) ) , ∀ ( j : ( Fin M ) ) , ( Finset.Nonempty ( ir_named% OAI.Paper320.baseBlock [L] L j ) )</code></pre></div>
+  </details>
+</article>
+<article id="baseBlock-disjoint" aria-labelledby="baseBlock-disjoint-title">
+  <h2 id="baseBlock-disjoint-title"><span class="locator"><code>baseBlock_disjoint</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.baseBlock_disjoint"><p>Let M and L be natural numbers.</p>
+<p>Then (i ∈ {0, …, M − 1} ↦ the property j ∈ {0, …, M − 1} ↦ <a class="label" href="#def-OAI-Paper320-baseBlock" title="OAI.Paper320.baseBlock"><em>first-coordinate slice</em></a>(L, i) is <a class="label" href="#label-Disjoint" title="Disjoint"><em>disjoint</em></a> from <a class="label" href="#def-OAI-Paper320-baseBlock" title="OAI.Paper320.baseBlock"><em>first-coordinate slice</em></a>(L, j)) <a class="label" href="#label-Pairwise" title="Pairwise"><em>holds pairwise</em></a>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">baseBlock_disjoint</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.baseBlock_disjoint</code><pre><code>theorem baseBlock_disjoint {M L : ℕ} :
+    Pairwise fun i j : Fin M =&gt; Disjoint (baseBlock (L</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L40">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 40</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M L : ℕ ) , ( Pairwise ( fun ( i : ( Fin M ) ) =&gt; ( fun ( j : ( Fin M ) ) =&gt; ( Disjoint ( ir_named% OAI.Paper320.baseBlock [L] L i ) ( ir_named% OAI.Paper320.baseBlock [L] L j ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="flip-zero-baseBlock" aria-labelledby="flip-zero-baseBlock-title">
+  <h2 id="flip-zero-baseBlock-title"><span class="locator"><code>flip_zero_baseBlock</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.flip_zero_baseBlock"><p>Let M and L be natural numbers. Let j ∈ {0, …, M − 1}.</p>
+<p>Then</p><div class="display"><a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>((the constant function <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>), <a class="label" href="#def-OAI-Paper320-baseBlock" title="OAI.Paper320.baseBlock"><em>first-coordinate slice</em></a>(L, j)) = <a class="label" href="#def-OAI-Paper320-blockCenter" title="OAI.Paper320.blockCenter"><em>slice indicator</em></a>(j).</div></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">flip_zero_baseBlock</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.flip_zero_baseBlock</code><pre><code>theorem flip_zero_baseBlock {M L : ℕ} (j : Fin M) :
+    flip (fun _ : Fin M × Fin L =&gt; false) (baseBlock j) = blockCenter j</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L48">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 48</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M L : ℕ ) , ∀ ( j : ( Fin M ) ) , ( ( OAI.Paper320.flip ( fun _ =&gt; Bool.false ) ( ir_named% OAI.Paper320.baseBlock [L] L j ) ) = ( OAI.Paper320.blockCenter j ) )</code></pre></div>
+  </details>
+</article>
+<article id="hammingDist-zero-blockCenter" aria-labelledby="hammingDist-zero-blockCenter-title">
+  <h2 id="hammingDist-zero-blockCenter-title"><span class="locator"><code>hammingDist_zero_blockCenter</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.hammingDist_zero_blockCenter"><p>Let M and L be natural numbers. Let j ∈ {0, …, M − 1}.</p>
+<p>Then</p><div class="display broken"><div><a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>((the constant function <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>), (p ∈ ({0, …, M − 1} × {0, …, L − 1}) ↦ <a class="label" href="#def-OAI-Paper320-blockCenter" title="OAI.Paper320.blockCenter"><em>slice indicator</em></a>(j, p)))</div><div>= L.</div></div></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">hammingDist_zero_blockCenter</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.hammingDist_zero_blockCenter</code><pre><code>theorem hammingDist_zero_blockCenter {M L : ℕ} (j : Fin M) :
+    hammingDist (fun _ : Fin M × Fin L =&gt; false) (blockCenter j) = L</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L53">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 53</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M L : ℕ ) , ∀ ( j : ( Fin M ) ) , ( ( hammingDist ( fun _ =&gt; Bool.false ) ( fun ( p : ( ( Fin M ) × ( Fin L ) ) ) =&gt; ( OAI.Paper320.blockCenter j p ) ) ) = L )</code></pre></div>
+  </details>
+</article>
+<article id="hammingDist-blockCenter" aria-labelledby="hammingDist-blockCenter-title">
+  <h2 id="hammingDist-blockCenter-title"><span class="locator"><code>hammingDist_blockCenter</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.hammingDist_blockCenter"><p>Let M and L be natural numbers. Let i and j be elements of {0, …, M − 1}.</p>
+<p>Suppose that i ≠ j.</p>
+<p>Then</p><div class="display broken"><div><a class="label" href="#label-hammingDist" title="hammingDist"><em>Hamming distance</em></a>((p ∈ ({0, …, M − 1} × {0, …, L − 1}) ↦ <a class="label" href="#def-OAI-Paper320-blockCenter" title="OAI.Paper320.blockCenter"><em>slice indicator</em></a>(i, p)), (p ∈ ({0, …, M − 1} × {0, …, L − 1}) ↦ <a class="label" href="#def-OAI-Paper320-blockCenter" title="OAI.Paper320.blockCenter"><em>slice indicator</em></a>(j, p)))</div><div>= 2 · L.</div></div></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">hammingDist_blockCenter</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.hammingDist_blockCenter</code><pre><code>theorem hammingDist_blockCenter {M L : ℕ} (i j : Fin M) (hij : i ≠ j) :
+    hammingDist (blockCenter (L</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L61">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 61</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M L : ℕ ) , ∀ ( i j : ( Fin M ) ) , ∀ ( _ : ( i ≠ j ) ) , ( ( hammingDist ( fun ( p : ( ( Fin M ) × ( Fin L ) ) ) =&gt; ( OAI.Paper320.blockCenter i p ) ) ( fun ( p : ( ( Fin M ) × ( Fin L ) ) ) =&gt; ( OAI.Paper320.blockCenter j p ) ) ) = ( 2 * L ) )</code></pre></div>
+  </details>
+</article>
+<article id="initialFamily-nested" aria-labelledby="initialFamily-nested-title">
+  <h2 id="initialFamily-nested-title"><span class="locator"><code>initialFamily_nested</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.initialFamily_nested"><p>Let d and M be natural numbers.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-initialFamily" title="OAI.Paper320.initialFamily"><em>initial family</em></a>(d, M) is <a class="label" href="#def-OAI-Paper320-NestedFamily" title="OAI.Paper320.NestedFamily"><em>nested</em></a>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">initialFamily_nested</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.initialFamily_nested</code><pre><code>theorem initialFamily_nested (d M : ℕ) : NestedFamily (initialFamily d M)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L75">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 75</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( d M : ℕ ) , ( OAI.Paper320.NestedFamily ( OAI.Paper320.initialFamily d M ) )</code></pre></div>
+  </details>
+</article>
+<article id="initialFamily-zero" aria-labelledby="initialFamily-zero-title">
+  <h2 id="initialFamily-zero-title"><span class="locator"><code>initialFamily_zero</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.initialFamily_zero"><p>Let d and M be natural numbers. Let q ∈ {0, …, d}.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-initialFamily" title="OAI.Paper320.initialFamily"><em>initial family</em></a>(d, M, q, (the constant function <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>)) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">initialFamily_zero</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.initialFamily_zero</code><pre><code>theorem initialFamily_zero (d M : ℕ) (q : Fin (d + 1)) :
+    initialFamily d M q (fun _ =&gt; false) = false</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L80">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 80</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( d M : ℕ ) , ∀ ( q : ( Fin ( d + 1 ) ) ) , ( ( OAI.Paper320.initialFamily d M q ( fun _ =&gt; Bool.false ) ) = Bool.false )</code></pre></div>
+  </details>
+</article>
+<article id="initialFamily-baseBlock" aria-labelledby="initialFamily-baseBlock-title">
+  <h2 id="initialFamily-baseBlock-title"><span class="locator"><code>initialFamily_baseBlock</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.initialFamily_baseBlock"><p>Let d and M be natural numbers. Let q ∈ {0, …, d}. Let j ∈ {0, …, M − 1}.</p>
+<p>Then</p><div class="display"><a class="label" href="#def-OAI-Paper320-initialFamily" title="OAI.Paper320.initialFamily"><em>initial family</em></a>(d, M, q, <a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>((the constant function <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>), <a class="label" href="#def-OAI-Paper320-baseBlock" title="OAI.Paper320.baseBlock"><em>first-coordinate slice</em></a>(d + 2, j))) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</div></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">initialFamily_baseBlock</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.initialFamily_baseBlock</code><pre><code>theorem initialFamily_baseBlock (d M : ℕ) (q : Fin (d + 1)) (j : Fin M) :
+    initialFamily d M q (flip (fun _ =&gt; false) (baseBlock j)) = true</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L89">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 89</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( d M : ℕ ) , ∀ ( q : ( Fin ( d + 1 ) ) ) , ∀ ( j : ( Fin M ) ) , ( ( OAI.Paper320.initialFamily d M q ( OAI.Paper320.flip ( fun _ =&gt; Bool.false ) ( ir_named% OAI.Paper320.baseBlock [L] ( d + 2 ) j ) ) ) = Bool.true )</code></pre></div>
+  </details>
+</article>
+<article id="initialFamily-side-zero" aria-labelledby="initialFamily-side-zero-title">
+  <h2 id="initialFamily-side-zero-title"><span class="locator"><code>initialFamily_side_zero</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.initialFamily_side_zero"><p>Let d and M be natural numbers.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-sideSensitivity" title="OAI.Paper320.sideSensitivity"><em>one-sided sensitivity</em></a>(<a class="label" href="#def-OAI-Paper320-initialFamily" title="OAI.Paper320.initialFamily"><em>initial family</em></a>(d, M), <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>) ≤ d + 2.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">initialFamily_side_zero</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.initialFamily_side_zero</code><pre><code>theorem initialFamily_side_zero (d M : ℕ) :
+    sideSensitivity (initialFamily d M) false ≤ d + 2</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L95">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 95</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( d M : ℕ ) , ( ( OAI.Paper320.sideSensitivity ( OAI.Paper320.initialFamily d M ) Bool.false ) ≤ ( d + 2 ) )</code></pre></div>
+  </details>
+</article>
+<article id="initialFamily-side-one" aria-labelledby="initialFamily-side-one-title">
+  <h2 id="initialFamily-side-one-title"><span class="locator"><code>initialFamily_side_one</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.initialFamily_side_one"><p>Let d and M be natural numbers.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-sideSensitivity" title="OAI.Paper320.sideSensitivity"><em>one-sided sensitivity</em></a>(<a class="label" href="#def-OAI-Paper320-initialFamily" title="OAI.Paper320.initialFamily"><em>initial family</em></a>(d, M), <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>) ≤ (d + 2) · M.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">initialFamily_side_one</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.initialFamily_side_one</code><pre><code>theorem initialFamily_side_one (d M : ℕ) :
+    sideSensitivity (initialFamily d M) true ≤ (d + 2) * M</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L107">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 107</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( d M : ℕ ) , ( ( OAI.Paper320.sideSensitivity ( OAI.Paper320.initialFamily d M ) Bool.true ) ≤ ( ( d + 2 ) * M ) )</code></pre></div>
+  </details>
+</article>
+<article id="initialFamily-joint" aria-labelledby="initialFamily-joint-title">
+  <h2 id="initialFamily-joint-title"><span class="locator"><code>initialFamily_joint</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.initialFamily_joint"><p>Let d and M be natural numbers. Let b be a Boolean.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-jointSensitivity" title="OAI.Paper320.jointSensitivity"><em>one-sided joint sensitivity</em></a>(<a class="label" href="#def-OAI-Paper320-initialFamily" title="OAI.Paper320.initialFamily"><em>initial family</em></a>(d, M), b) = 0.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">initialFamily_joint</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.initialFamily_joint</code><pre><code>theorem initialFamily_joint (d M : ℕ) (b : Bool) :
+    jointSensitivity (initialFamily d M) b = 0</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L113">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 113</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( d M : ℕ ) , ∀ ( b : Bool ) , ( ( OAI.Paper320.jointSensitivity ( OAI.Paper320.initialFamily d M ) b ) = 0 )</code></pre></div>
+  </details>
+</article>
+<article id="nearestDistance-blockCenter-zero" aria-labelledby="nearestDistance-blockCenter-zero-title">
+  <h2 id="nearestDistance-blockCenter-zero-title"><span class="locator"><code>nearestDistance_blockCenter_zero</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.nearestDistance_blockCenter_zero"><p>Let M and L be natural numbers. Assume that M is a <a class="label" href="#label-NeZero" title="NeZero"><em>nonzero number</em></a>.</p>
+<p>Then</p><div class="display broken"><div><a class="label" href="#def-OAI-Paper320-nearestDistance" title="OAI.Paper320.nearestDistance"><em>distance to nearest center</em></a>((j ∈ {0, …, M − 1} ↦ (p ∈ ({0, …, M − 1} × {0, …, L − 1}) ↦ <a class="label" href="#def-OAI-Paper320-blockCenter" title="OAI.Paper320.blockCenter"><em>slice indicator</em></a>(j, p))), (the constant function <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>))</div><div>= L.</div></div></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">nearestDistance_blockCenter_zero</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.nearestDistance_blockCenter_zero</code><pre><code>theorem nearestDistance_blockCenter_zero (M L : ℕ) [NeZero M] :
+    nearestDistance (blockCenter (M</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L138">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 138</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( M L : ℕ ) , ∀ [ NeZero M ] , ( ( OAI.Paper320.nearestDistance ( fun ( j : ( Fin M ) ) =&gt; ( fun ( p : ( ( Fin M ) × ( Fin L ) ) ) =&gt; ( OAI.Paper320.blockCenter j p ) ) ) ( fun _ =&gt; Bool.false ) ) = L )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (21)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named by a fixed rule from the constant's
+          name. The label is a name, not a definition: what the constant means is its Lean definition, linked here at
+          the pinned commit where the source has a declaring line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, reviewed but not checked by Lean.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-Disjoint"><td><em>disjoint</em></td><td>two sets are disjoint when they have no common element</td><td><code>Disjoint</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Disjoint.lean#L48">Mathlib/Order/Disjoint.lean, line 48</a></td></tr><tr id="label-OAI-Paper320-nearestDistance"><td><em>distance to nearest center</em></td><td>the least Hamming distance from x to one of the centers (the centers form a nonempty finite family)</td><td><code>OAI.<wbr>Paper320.<wbr>nearestDistance</code></td><td><a href="#def-OAI-Paper320-nearestDistance">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L134">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 134</a></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-OAI-Paper320-baseBlock"><td><em>first-coordinate slice</em></td><td>the set of pairs p ∈ {0, …, M − 1} × {0, …, L − 1} whose first component is j</td><td><code>OAI.<wbr>Paper320.<wbr>baseBlock</code><br><span class="implicit">shows the implicit argument <code>L</code></span></td><td><a href="#def-OAI-Paper320-baseBlock">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L17">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 17</a></td></tr><tr id="label-OAI-Paper320-flip"><td><em>flip</em></td><td>the input x with the bits at the positions in B negated (x^B in the sensitivity literature)</td><td><code>OAI.<wbr>Paper320.<wbr>flip</code></td><td><a href="#def-OAI-Paper320-flip">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L14">OAI/Combinatorics/Sensitivity/Model.lean, line 14</a></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the finite set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-OAI-Paper320-ballPredicate"><td><em>Hamming ball indicator</em></td><td>the Boolean function that is true at x exactly when x lies in the closed Hamming ball of radius R (distance at most R) around one of the centers</td><td><code>OAI.<wbr>Paper320.<wbr>ballPredicate</code></td><td><a href="#def-OAI-Paper320-ballPredicate">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L51">OAI/Combinatorics/Sensitivity/HammingBase.lean, line 51</a></td></tr><tr id="label-hammingDist"><td><em>Hamming distance</em></td><td>the number of positions at which x and y differ</td><td><code>hammingDist</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/InformationTheory/Hamming.lean#L41">Mathlib/InformationTheory/Hamming.lean, line 41</a></td></tr><tr id="label-Pairwise"><td><em>holds pairwise</em></td><td>the relation R holds for every two distinct elements a and b: R(a, b) whenever a ≠ b</td><td><code>Pairwise</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Logic/Pairwise.lean#L34">Mathlib/Logic/Pairwise.lean, line 34</a></td></tr><tr id="label-OAI-Paper320-initialFamily"><td><em>initial family</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>initialFamily</code></td><td><a href="#def-OAI-Paper320-initialFamily">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L72">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 72</a></td></tr><tr id="label-OAI-Paper320-jointSensitivityAt"><td><em>joint sensitivity at</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>jointSensitivityAt</code></td><td><a href="#def-OAI-Paper320-jointSensitivityAt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L27">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean, line 27</a></td></tr><tr id="label-OAI-Paper320-sensitivityAt"><td><em>local sensitivity</em></td><td>the sensitivity s(f, x) of f at the input x: the number of positions whose single-bit flip changes the value of f</td><td><code>OAI.<wbr>Paper320.<wbr>sensitivityAt</code></td><td><a href="#def-OAI-Paper320-sensitivityAt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L18">OAI/Combinatorics/Sensitivity/Model.lean, line 18</a></td></tr><tr id="label-Finset-inf"><td><em>minimum over</em></td><td>the minimum of f(c) over all c ∈ s, for a nonempty finite set s (in a linear order; the infimum otherwise)</td><td><code>Finset.<wbr>inf&#x27;</code></td><td></td></tr><tr id="label-OAI-Paper320-NestedFamily"><td><em>nested</em></td><td>the predicates F(q) decrease as the index grows: whenever q ≤ q′ and F(q′, x) is true, F(q, x) is true</td><td><code>OAI.<wbr>Paper320.<wbr>NestedFamily</code></td><td><a href="#def-OAI-Paper320-NestedFamily">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L13">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean, line 13</a></td></tr><tr id="label-Finset-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Finset.<wbr>Nonempty</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Empty.lean#L47">Mathlib/Data/Finset/Empty.lean, line 47</a></td></tr><tr id="label-Nonempty"><td><em>Nonempty</em></td><td></td><td><code>Nonempty</code></td><td></td></tr><tr id="label-NeZero"><td><em>nonzero number</em></td><td>a number different from 0</td><td><code>NeZero</code></td><td></td></tr><tr id="label-OAI-Paper320-jointSensitivity"><td><em>one-sided joint sensitivity</em></td><td>for a family F of Boolean functions and a bit b: the largest number of coordinates whose single-bit flip changes both F(q) and F(q′), over pairs of distinct indices q &lt; q′ and inputs x with F(q)(x) = F(q′)(x) = b; 0 if there is none (as when h ≤ 1)</td><td><code>OAI.<wbr>Paper320.<wbr>jointSensitivity</code></td><td><a href="#def-OAI-Paper320-jointSensitivity">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L39">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean, line 39</a></td></tr><tr id="label-OAI-Paper320-sideSensitivity"><td><em>one-sided sensitivity</em></td><td>for a family F of Boolean functions and a bit b: the largest sensitivity s(F(q), x), the maximum taken over all members F(q) of the family and all inputs x at which the member has the value b; 0 if there is none</td><td><code>OAI.<wbr>Paper320.<wbr>sideSensitivity</code></td><td><a href="#def-OAI-Paper320-sideSensitivity">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L33">OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean, line 33</a></td></tr><tr id="label-OAI-Paper320-blockCenter"><td><em>slice indicator</em></td><td>the input that is true exactly on the first-coordinate slice of j: at the pairs whose first component is j</td><td><code>OAI.<wbr>Paper320.<wbr>blockCenter</code></td><td><a href="#def-OAI-Paper320-blockCenter">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/InitialPredicates.lean#L14">OAI/Combinatorics/Sensitivity/InitialPredicates.lean, line 14</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="../Readings/InitialPredicates.md">the checked readings</a> (SHA-256 <code>ce9528040fdc…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 1397 of 1397 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

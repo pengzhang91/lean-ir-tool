@@ -1,0 +1,88 @@
+constant	words	meaning	plural	page	reviewed by
+OAI.Paper320.flip	flip	the input x with the bits at the positions in B negated (x^B in the sensitivity literature)			
+OAI.Paper320.sensitivityAt	local sensitivity	the sensitivity s(f, x) of f at the input x: the number of positions whose single-bit flip changes the value of f			
+OAI.Paper320.blockSensitivityAt	local block sensitivity	the block sensitivity bs(f, x) of f at the input x: the largest number of pairwise disjoint nonempty blocks whose flip each changes the value of f			
+OAI.Paper320.sideSensitivity	one-sided sensitivity	for a family F of Boolean functions and a bit b: the largest sensitivity s(F(q), x), the maximum taken over all members F(q) of the family and all inputs x at which the member has the value b; 0 if there is none			
+OAI.Paper320.compose	block composition	the block composition of f with g on disjoint blocks of variables: the input is indexed by I × J, and f is applied to the values of g on the rows x(i, ·)	block compositions		
+OAI.Paper320.orBits	disjunction	the OR of the bits of x: true exactly when some bit of x is true			
+OAI.Paper320.orCopies	disjunction of disjoint copies	the OR of disjoint copies of f: true at x exactly when f is true on the copy x(k, ·) for some k	disjunctions of disjoint copies		
+OAI.Paper320.gateIndex	reversed index	the reversal of q within {0, …, h − 1}, that is h − 1 − q, seen as an element of {0, …, h}	reversed indices		
+OAI.Paper320.recursiveChild	child input	the restriction of x to the copy with row j and column c: the input a ↦ x((j, c), a)			
+OAI.Paper320.towerBlocks	tower block	the block of the n-th level of the tower indexed by b: the base block lifted to the rows named by b			
+OAI.Paper320.towerSide	tower one-sided sensitivity	the one-sided sensitivity for the bit b of the tower family with n levels built on the base family of index (D − n)₊			
+OAI.Paper320.nearestDistance	distance to nearest center	the least Hamming distance from x to one of the centers (the centers form a nonempty finite family)	distances to nearest center		
+OAI.Paper320.ballPredicate	Hamming ball indicator	the Boolean function that is true at x exactly when x lies in the closed Hamming ball of radius R (distance at most R) around one of the centers			
+OAI.Paper320.baseBlock	first-coordinate slice	the set of pairs p ∈ {0, …, M − 1} × {0, …, L − 1} whose first component is j			
+OAI.Paper320.baseExtension	family placed at one height	the family that is F at height D and the constant function false at every index of every other height	families placed at one height		
+OAI.Paper320.constructionBase	base family	the base family of the construction: the initial family of Hamming ball indicators at height d + 1, and the constant function false at every index of every other height	base families		
+OAI.Paper320.finalWitness	renumbered final function	the final function with its coordinates renumbered as {0, …, N − 1}, N its number of variables, by some fixed but unspecified bijection (chosen by Lean, non-constructively)	renumbered final functions		
+OAI.Paper320.reindex	coordinate renaming	the Boolean function f read on inputs indexed by J through the bijection e: x ↦ f(i ↦ x(e(i)))			
+OAI.Paper320.GoodLabeling.label	labeling map	a label in {0, …, r − 1} for every ordered pair (i, j) of vertices; the goodness condition uses only the pairs with an edge from i to j	labeling maps		
+OAI.Paper320.Tournament.toDigraph	underlying digraph	the directed graph of the tournament T			
+OAI.Paper320.RegularTournament.toTournament	underlying tournament	the tournament of the regular tournament T			
+Digraph.Adj	edge	G has an edge from i to j			
+hammingDist	Hamming distance	the number of positions at which x and y differ			
+Finset.univ	full set	the finite set of all elements of a finite type			
+SProd.sprod	Cartesian product	the set of pairs (a, b) with a ∈ A and b ∈ B			
+Fin.cast	same index	q itself, as an element of {0, …, m − 1} when n = m			
+Fin.castSucc	inclusion	q ∈ {0, …, n − 1} viewed as an element of {0, …, n}			
+Fin.rev	reversal	n − 1 − q, for q ∈ {0, …, n − 1}			
+Fin.last	top element	n itself, the largest element of {0, …, n}			
+Finset.map	image under embedding	the image of S under the injective map e			
+Function.Embedding.mk	embedding	the function f, packaged with a proof that it is injective			
+Finset.inf'	minimum over	the minimum of f(c) over all c ∈ s, for a nonempty finite set s (in a linear order; the infimum otherwise)			
+Fintype	finite	the type has finitely many elements, listed explicitly			
+DecidablePred	decidable	a decision procedure (a Lean Decidable instance) is given for each element; classically every property has one, so this is no restriction			
+Fintype.equivFinOfCardEq	chosen numbering	the numbering of a type with n elements by {0, …, n − 1}: a bijection chosen non-constructively; its argument is a proof that the type has n elements	chosen numberings		
+Nat.ceil	ceiling	⌈x⌉: the least natural number at least x; 0 for negative x (the natural ceiling)			
+Nat.choose	binomial coefficient	the number of k-element subsets of an n-element set			
+OAI.Paper320.jointSensitivity	one-sided joint sensitivity	for a family F of Boolean functions and a bit b: the largest number of coordinates whose single-bit flip changes both F(q) and F(q′), over pairs of distinct indices q < q′ and inputs x with F(q)(x) = F(q′)(x) = b; 0 if there is none (as when h ≤ 1)			
+OAI.Paper320.targetFailures	failed target set	the set of c such that the top predicate F(h) is false on the child input of (i, c)			
+OAI.Paper320.gateFailures	failed gate set	the set of j with an edge from i to j such that the gate predicate of index q is true on the child input of (j, label(i, j))			
+OAI.Paper320.targetCandidates	target candidate set	the set of rows i with exactly one failed target and no failed gate			
+OAI.Paper320.gateCandidates	gate candidate set	the set of rows i with no failed target and exactly one failed gate			
+OAI.Paper320.gateSinks	gate sink set	the gate candidates i that have no edge to any gate candidate			
+OAI.Paper320.gateWitness	chosen failed gate	some element of the failed gate set of row i, fixed by a choice of Lean (possibly non-computable) when that set is nonempty, and i otherwise			
+OAI.Paper320.targetWitness	chosen failed target	an element of the failed target set of row i, chosen (possibly non-computably) when that set is nonempty, and 0 otherwise			
+OAI.Paper320.childLift	child copy	the set {(j, a) : a ∈ A}, a copy of A tagged with the index j			
+OAI.Paper320.childChanges	child sensitive set	the coordinates ((j, c), a) such that flipping the bit a of the child input of (j, c) changes the value of F(q) on it			
+OAI.Paper320.childJointChanges	child jointly sensitive set	the coordinates ((j, c), a) such that flipping the bit a of the child input of (j, c) changes the values of both F(q) and F(q') on it			
+OAI.Paper320.NestedFamily	nested	the predicates F(q) decrease as the index grows: whenever q ≤ q′ and F(q′, x) is true, F(q, x) is true			
+Finset.biUnion	indexed union	the union of the finite sets B(j) over all j in the finite set A			
+OAI.Paper320.childLift._proof_1	child injectivity proof	the proof that a ↦ (j, a) is injective			
+EmptyCollection.emptyCollection	empty set	the set with no elements			
+Insert.insert	insertion	the set B with the element i added			
+ENNReal.toReal	real value	the real number that an extended nonnegative real number is, with ∞ read as 0			
+PMF.toOuterMeasure	outer measure	the probability a distribution gives to a set, as an extended nonnegative real number			
+PMF.uniformOfFintype	uniform distribution	the probability distribution giving every element of a finite nonempty type the same probability			
+OAI.Paper320.blockCenter	slice indicator	the input that is true exactly on the first-coordinate slice of j: at the pairs whose first component is j	slice indicators		
+OAI.Paper320.Tournament.badLabelings	union of labeling events	the labelings that lie in the labeling event of some map v of n vertices and some choice m of target labels	unions of labeling events		
+OAI.Paper320.rowChildren	child block set	the set of child blocks that the clause of row i reads: (i, c) for every c, and (j, label(i, j)) for every edge from i to j			
+OAI.Paper320.iterateCompose	iterated composition	f block-composed with itself m times, a Boolean function on the iterated coordinates; at m = 0 it is the single-coordinate identity x ↦ x(())	iterated compositions		
+OAI.Paper320.iterateFin	renumbered iterated composition	the m-fold iterated composition of f with its coordinates numbered 0, 1, …, (the number of elements of I)^m − 1 by a chosen bijection			
+OAI.Paper320.IterateCoord	iterated coordinate type	the coordinates of the m-fold composition: the one-point type for m = 0, and I × (the type for m − 1) for m + 1			
+OAI.Paper320.normalizedMax	normalized maximum	the larger of s₀ / Mⁿ and s₁ / Mⁿ⁺¹	normalized maxima		
+Disjoint	disjoint	two sets are disjoint when they have no common element			
+Function.invFun	chosen inverse	a possibly non-computable choice of preimage: for y in the image of v, an element mapped by v to y (an arbitrary element otherwise)			
+Unit	one-point type	the type with exactly one element, written ()			
+OAI.Paper320.comparisonU	first comparison sequence	the first component u(n) of the comparison pair: u(0) = L, u(n + 1) = (1 + ε) · u(n) + 3 · v(n)	first comparison sequences		
+OAI.Paper320.comparisonV	second comparison sequence	the second component v(n) of the comparison pair: v(0) = 0, v(n + 1) = ε · u(n) + 3 · v(n)	second comparison sequences		
+OAI.Paper320.towerJoint	tower one-sided joint sensitivity	the one-sided joint sensitivity of the tower family with n levels built on the base family of index (D − n)₊			
+OAI.Paper320.rowLift._proof_1	row injectivity proof	the proof that the map ((c, a) ↦ ((i, c), a)) is injective	row injectivity proofs		
+SetLike.coe	underlying set	the set of elements of X (a finite set, a subgroup, …), seen as a set	underlying sets		
+Equiv.symm	inverse	the inverse bijection	inverses		
+Equiv.toEmbedding	underlying embedding	the bijection viewed as an injective map	underlying embeddings		
+OAI.Paper320.rowClause	row condition	true exactly when every column of row i of x is accepted at the top level and, for every j with an edge from i to j, the copy of x at (j, label(i, j)) is rejected at the reversed index of q			
+OAI.Paper320.Tournament.internalEdges	internal edge set	the set of pairs (i, j) of elements of I such that the tournament has an edge from i to j			
+OAI.Paper320.RegularTournament.mk	regular tournament of	the regular tournament given by a tournament together with a proof that every vertex has out-degree M²			
+OAI.Paper320.regularCyclicTournament._proof_1	regularity proof	the proof that every vertex of the cyclic tournament on 2M² + 1 vertices has out-degree M²			
+False	a contradiction	the false proposition: a conclusion that says the hypotheses cannot all hold	contradictions		
+Pairwise	holds pairwise	the relation R holds for every two distinct elements a and b: R(a, b) whenever a ≠ b			
+OAI.Paper320.finalBoolean	final function	the Boolean function of the construction: the disjunction of disjoint copies of its terminal predicate	final functions		
+OAI.Paper320.final_coordinates_card	count formula for final coordinates	the fact that {0, …, M − 1} × the construction coordinates of depth d has construction dimension(d, M, r) elements	count formulas for final coordinates		
+OAI.Paper320.RegularTournament	regular tournament	a regular tournament on 2M² + 1 vertices: a tournament in which every vertex has out-degree M²	regular tournaments		
+OAI.Paper320.regularCyclicTournament	regular cyclic tournament	the cyclic tournament on 2M² + 1 vertices, in which every vertex has out-degree M², as a regular tournament; M is neither the number of vertices nor the out-degree	regular cyclic tournaments		
+OAI.Paper320.rowLift	lifted block	the set of positions ((i, c), a) with c ∈ {0, …, r − 1} and a ∈ B: the block B copied into every column of row i			
+Finset.product	product set	the set of pairs (a, b) with a ∈ s and b ∈ t			
+OAI.Paper320.iterateCoord_card	count of iterated coordinates	the fact that the iterated coordinate type of I of depth m has (the number of elements of I)^m elements	counts of iterated coordinates		
+NeZero	nonzero number	a number different from 0			

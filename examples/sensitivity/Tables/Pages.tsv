@@ -1,0 +1,50 @@
+page	title	source
+Basic	Finite Boolean flips and the exact maximum/witness interfaces for sensitivity (Basic.lean)	OAI/Combinatorics/Sensitivity/Basic.lean
+ScalarBounds	Scalar bounds for the two coupled sensitivity profiles (ScalarBounds.lean)	OAI/Combinatorics/Sensitivity/ScalarBounds.lean
+ComparisonSequences	Comparison sequences, a telescoping sum, and geometric estimates (ComparisonSequences.lean)	OAI/Combinatorics/Sensitivity/ComparisonSequences.lean
+Composition	Disjoint Boolean composition, with each child retaining its own raw coordinates (Composition.lean)	OAI/Combinatorics/Sensitivity/Composition.lean
+CompositionFamilies	The Cartesian block construction works for arbitrary sensitive families (CompositionFamilies.lean)	OAI/Combinatorics/Sensitivity/CompositionFamilies.lean
+HammingBase	Hamming balls used by the initial nested predicates (HammingBase.lean)	OAI/Combinatorics/Sensitivity/HammingBase.lean
+RecursiveProfiles	The side and joint profiles count literal flips of the same raw input (RecursiveProfiles.lean)	OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean
+InitialPredicates	The separated Hamming-ball predicates and their explicit sensitive blocks (InitialPredicates.lean)	OAI/Combinatorics/Sensitivity/InitialPredicates.lean
+Tournament	Finite tournaments and the target-constant labeling condition (Tournament.lean)	OAI/Combinatorics/Sensitivity/Tournament.lean
+RecursiveDefinitions	The literal target-row and labeled-gate construction (RecursiveDefinitions.lean)	OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean
+RecursiveBlocks	Disjoint zero-input blocks lift to every column of a chosen row (RecursiveBlocks.lean)	OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean
+RecursiveFlips	A raw bit belongs to one child and changes at most one condition of a clause (RecursiveFlips.lean)	OAI/Combinatorics/Sensitivity/RecursiveFlips.lean
+RecursiveSets	Finite sets of changing raw coordinates inside an individual child (RecursiveSets.lean)	OAI/Combinatorics/Sensitivity/RecursiveSets.lean
+RecursiveOne	The two recurrences for inputs at which the parent predicates accept (RecursiveOne.lean)	OAI/Combinatorics/Sensitivity/RecursiveOne.lean
+TournamentCounts	The exact internal edge count and the small gate-candidate bound (TournamentCounts.lean)	OAI/Combinatorics/Sensitivity/TournamentCounts.lean
+RecursiveFailures	Fixed initial-input lists of clauses with exactly one failed condition (RecursiveFailures.lean)	OAI/Combinatorics/Sensitivity/RecursiveFailures.lean
+RecursiveRepair	A successful raw-bit flip repairs the unique initial failed condition (RecursiveRepair.lean)	OAI/Combinatorics/Sensitivity/RecursiveRepair.lean
+RecursiveCandidates	Unique failed children and the unique possible sink of the gate-clause list (RecursiveCandidates.lean)	OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean
+RecursiveZero	The zero-side recurrence separates the unique possible gate-list sink (RecursiveZero.lean)	OAI/Combinatorics/Sensitivity/RecursiveZero.lean
+RecursiveJointZero	The joint zero recurrence uses the fixed weaker-threshold failure lists (RecursiveJointZero.lean)	OAI/Combinatorics/Sensitivity/RecursiveJointZero.lean
+Recursive	Four sensitivity recurrences for a regular tournament and a good labeling (Recursive.lean)	OAI/Combinatorics/Sensitivity/Recursive.lean
+Tower	An indexed tower of the literal recursive construction and its common blocks (Tower.lean)	OAI/Combinatorics/Sensitivity/Tower.lean
+RecursiveChildren	Each row clause uses exactly the stated number of distinct child blocks (RecursiveChildren.lean)	OAI/Combinatorics/Sensitivity/RecursiveChildren.lean
+TowerProfiles	The fixed-initial-height profiles and their exact four recurrences (TowerProfiles.lean)	OAI/Combinatorics/Sensitivity/TowerProfiles.lean
+ProfileArithmetic	The four raw recurrences imply the two normalized scalar recurrences (ProfileArithmetic.lean)	OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean
+QuantitativeProfiles	Quantitative bounds for any literal profiles satisfying the four recurrences (QuantitativeProfiles.lean)	OAI/Combinatorics/Sensitivity/QuantitativeProfiles.lean
+Or	Balancing the zero and one sensitivities by an OR of disjoint copies (Or.lean)	OAI/Combinatorics/Sensitivity/Or.lean
+Reindex	Coordinate equivalences preserve the two literal Boolean complexity measures (Reindex.lean)	OAI/Combinatorics/Sensitivity/Reindex.lean
+Construction	The initial family, recursively constructed predicates, and final OR (Construction.lean)	OAI/Combinatorics/Sensitivity/Construction.lean
+LabelingConstraints	The labeling constraints are exactly fixed values on the internal edges (LabelingConstraints.lean)	OAI/Combinatorics/Sensitivity/LabelingConstraints.lean
+FixedCoordinates	Exact finite counting when a specified set of coordinates is fixed (FixedCoordinates.lean)	OAI/Combinatorics/Sensitivity/FixedCoordinates.lean
+LabelingEvents	Exact counts of target-constant label constraints on sixteen vertices (LabelingEvents.lean)	OAI/Combinatorics/Sensitivity/LabelingEvents.lean
+LabelingBounds	Symbolic estimates for the sixteen-vertex labeling union bound (LabelingBounds.lean)	OAI/Combinatorics/Sensitivity/LabelingBounds.lean
+LabelingEstimate	An explicit numerical union-bound estimate (LabelingEstimate.lean)	OAI/Combinatorics/Sensitivity/LabelingEstimate.lean
+TournamentCyclic	The literal regular tournament on an odd cyclic set (TournamentCyclic.lean)	OAI/Combinatorics/Sensitivity/TournamentCyclic.lean
+Labeling	A finite union bound supplies a good edge labeling (Labeling.lean)	OAI/Combinatorics/Sensitivity/Labeling.lean
+ParameterBounds	Uniform numerical estimates for the size parameter (ParameterBounds.lean)	OAI/Combinatorics/Sensitivity/ParameterBounds.lean
+Iterates	Repeated disjoint composition with explicit finite raw-coordinate types (Iterates.lean)	OAI/Combinatorics/Sensitivity/Iterates.lean
+ConstructedSeed	All construction parameters and labels are supplied unconditionally (ConstructedSeed.lean)	OAI/Combinatorics/Sensitivity/ConstructedSeed.lean
+DividedProfiles	The four individual inequalities before taking the normalized maxima (DividedProfiles.lean)	OAI/Combinatorics/Sensitivity/DividedProfiles.lean
+FiniteDepthError	The explicit finite-depth error fraction (FiniteDepthError.lean)	OAI/Combinatorics/Sensitivity/FiniteDepthError.lean
+HammingSource	The two-sided distance change under one raw-bit flip (HammingSource.lean)	OAI/Combinatorics/Sensitivity/HammingSource.lean
+UniformCoordinates	The exact probability of prescribed values under uniform independent labels (UniformCoordinates.lean)	OAI/Combinatorics/Sensitivity/UniformCoordinates.lean
+LabelingProbability	The uniform-label probability calculation and the numerical union bound (LabelingProbability.lean)	OAI/Combinatorics/Sensitivity/LabelingProbability.lean
+PowerAmplification	A fixed seed with a strict quadratic gap gives a fixed power separation (PowerAmplification.lean)	OAI/Combinatorics/Sensitivity/PowerAmplification.lean
+SeparationArithmetic	The exact final ratio, the depth-nine seed gap, and exponential divergence (SeparationArithmetic.lean)	OAI/Combinatorics/Sensitivity/SeparationArithmetic.lean
+SeedAmplification	The depth-nine seed gives a fixed exponent and explicit ratios (SeedAmplification.lean)	OAI/Combinatorics/Sensitivity/SeedAmplification.lean
+Separation	Quantitative, unbounded quadratic, and fixed-power separations of sensitivity (Separation.lean)	OAI/Combinatorics/Sensitivity/Separation.lean
+OrSource	The two explicit accepting-input cases for an OR of disjoint copies (OrSource.lean)	OAI/Combinatorics/Sensitivity/OrSource.lean

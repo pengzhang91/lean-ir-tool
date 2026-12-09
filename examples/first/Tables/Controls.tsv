@@ -1,0 +1,3 @@
+page	declaration	label	edit	expected	against
+Outputs	Example.one_for_all	quantifiers swapped	replace:There is a sequence g of natural numbers with the following property.\n\nLet n ∈ ℕ.\n\nThen g *outputs* n.|Let n ∈ ℕ.\n\nThen there is a sequence g of natural numbers such that g *outputs* n.	kernel mismatch	
+Outputs	Example.one_for_all	quantifiers swapped, against one_for_each	replace:There is a sequence g of natural numbers with the following property.\n\nLet n ∈ ℕ.\n\nThen g *outputs* n.|Let n ∈ ℕ.\n\nThen there is a sequence g of natural numbers such that g *outputs* n.	accepted	Example.one_for_each

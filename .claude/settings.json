@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(/Scripts/**)",
+      "Edit(/Lean/**)",
+      "Edit(/Grammar/**)",
+      "Edit(/Rounds/**)",
+      "Edit(/Web/**)",
+      "Edit(/.claude/skills/**)",
+      "Edit(/METHOD.md)",
+      "Edit(/README.md)",
+      "Edit(/LICENSE)"
+    ]
+  }
+}

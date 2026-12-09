@@ -1,0 +1,34 @@
+# The tool's sensitivity example: openai/math result 132, lean/OAI/Combinatorics/Sensitivity at commit 3344da5,
+# copied into a Lean project with Mathlib d13f23b (Lean v4.34.1), at ../tcs/lean. The project's layer
+# (Tables/) and the readings are those of its rounds test at round 6; see README.md for the tool version.
+root = "."
+
+[lean]
+project = "../tcs/lean"
+own_modules = ["OAI"]
+own_prefix = "OAI."
+preamble = [
+  "set_option maxHeartbeats 1000000",
+  "set_option synthInstance.maxHeartbeats 100000",
+]
+
+[pages]
+first = "Basic"
+title = "The proof of a superquadratic separation of sensitivity and block sensitivity"
+intro = "Controlled-English readings of the theorems and lemmas of the Lean proof, one page per file of the proof, each file after the files it uses"
+project = "openai/math"
+
+[glossary]
+# The definitions of the labels each page uses, wherever they are defined.
+closure = true
+
+[web]
+brand = "Sensitivity proof in IR"
+heading = "The Lean proof of a superquadratic separation of sensitivity and block sensitivity: its lemmas in Lean and IR, side by side"
+repository = "https://github.com/openai/math"
+commit = "3344da59991ed94f9ba711217b29c1d760badfa6"
+folder = "lean"
+definitions_first = true
+# The page of the main theorems, linked from the index.
+main = "Separation"
+

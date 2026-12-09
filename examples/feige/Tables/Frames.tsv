@@ -1,0 +1,5 @@
+page	constant	frame	why	reviewed by
+	PalomarFeige.FixedDimensionalFeigeLowerBound	{2} is a {label} for {1} variables	the paper's "lower bound" b_{n,δ} for n variables, at slack δ = 1	PZ 1dc79be0
+	PalomarFeige.IsOptimalFixedDimensionalFeigeBound	{2} is the {label} for {1} variables	the paper's "the bound is optimal", for n variables	PZ 3fa6fa57
+	ProbabilityTheory.iIndepFun	the family {1} is {label} under {2}	the paper's "independent random variables", the family X under the probability measure	PZ 1c0c8263
+	MeasureTheory.Integrable	{1} is {label} with respect to {2}	the usual phrase: a function integrable with respect to a measure	PZ 33ab489d

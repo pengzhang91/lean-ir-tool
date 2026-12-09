@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FiniteDepthError · The explicit finite-depth error fraction (FiniteDepthError.lean) · Sensitivity proof in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">Sensitivity proof in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="../RULE-CARDS.md">Rule cards</a><a href="../Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page FiniteDepthError &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>The explicit finite-depth error fraction (FiniteDepthError.lean)</h1>
+      <p class="authors">OAI/Combinatorics/Sensitivity/FiniteDepthError.lean</p>
+      <p class="lede">3 statements, each as openai/math describes it, as an IR statement checked by Lean, and in Lean.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#three-pow-linear-lower"><span>·</span><code>three_pow_linear_lower</code></a>
+<a href="#finite-depth-error-fraction"><span>·</span><code>finite_depth_error_fraction</code></a>
+<a href="#comparisonV-step-bound"><span>·</span><code>comparisonV_step_bound</code></a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="DividedProfiles.html">← DividedProfiles</a><a href="index.html">All pages</a><a href="HammingSource.html">HammingSource →</a></nav>
+        <div class="scope"><p>3 of 3 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach the page's table of labels, which gives the label's meaning where the project states one and links the constant's definition.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (2)</h2></summary>
+          <p class="hint">The definition of each label of openai/math, that the statements below use, directly or through other definitions, in the order of the Lean file: Lean declares a constant before any use, so each label is read before the statements and definitions that use it. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-Paper320-comparisonPair">
+            <h3><em>comparison pair</em> <code>OAI.Paper320.comparisonPair</code></h3>
+            <div class="reading"><p>Let ε and L be real numbers.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.Paper320.comparisonPair">comparison pair</em>(ε, L, 0) = (L, 0).</li><li><em title="OAI.Paper320.comparisonPair">comparison pair</em>(ε, L, n + 1) = ((1 + ε) · (the first component of <em title="OAI.Paper320.comparisonPair">comparison pair</em>(ε, L, n)) + 3 · (the second component of <em title="OAI.Paper320.comparisonPair">comparison pair</em>(ε, L, n)), ε · (the first component of <em title="OAI.Paper320.comparisonPair">comparison pair</em>(ε, L, n)) + 3 · (the second component of <em title="OAI.Paper320.comparisonPair">comparison pair</em>(ε, L, n))) for every n ∈ ℕ.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">comparisonPair</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.comparisonPair</code><pre><code>def comparisonPair (ε L : ℝ) : ℕ → ℝ × ℝ
+  | 0 =&gt; (L, 0)
+  | n + 1 =&gt;
+      let p := comparisonPair ε L n
+      ((1 + ε) * p.1 + 3 * p.2, ε * p.1 + 3 * p.2)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L12">OAI/Combinatorics/Sensitivity/ComparisonSequences.lean, line 12</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( ε L : ℝ ) , ( ( ( OAI.Paper320.comparisonPair ε L 0 ) = ( L , 0 ) ) ) ∧ ( ( ∀ n : ℕ , ( ( OAI.Paper320.comparisonPair ε L ( n + 1 ) ) = ( ( ( ( 1 + ε ) * ( Prod.fst ( OAI.Paper320.comparisonPair ε L n ) ) ) + ( 3 * ( Prod.snd ( OAI.Paper320.comparisonPair ε L n ) ) ) ) , ( ( ε * ( Prod.fst ( OAI.Paper320.comparisonPair ε L n ) ) ) + ( 3 * ( Prod.snd ( OAI.Paper320.comparisonPair ε L n ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Paper320-comparisonV">
+            <h3><em>second comparison sequence</em> <code>OAI.Paper320.comparisonV</code></h3>
+            <div class="reading"><p>Let ε and L be real numbers. Let n ∈ ℕ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.comparisonV">second comparison sequence</em>(ε, L, n) = the second component of <a class="label" href="#def-OAI-Paper320-comparisonPair" title="OAI.Paper320.comparisonPair"><em>comparison pair</em></a>(ε, L, n).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">comparisonV</code></summary>
+              <div class="source"><code class="name">OAI.Paper320.comparisonV</code><pre><code>def comparisonV (ε L : ℝ) (n : ℕ) : ℝ := (comparisonPair ε L n).2</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L19">OAI/Combinatorics/Sensitivity/ComparisonSequences.lean, line 19</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( ε L : ℝ ) , ∀ ( n : ℕ ) , ( ( OAI.Paper320.comparisonV ε L n ) = ( Prod.snd ( OAI.Paper320.comparisonPair ε L n ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="three-pow-linear-lower" aria-labelledby="three-pow-linear-lower-title">
+  <h2 id="three-pow-linear-lower-title"><span class="locator"><code>three_pow_linear_lower</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.three_pow_linear_lower"><p>Let n ∈ ℕ.</p>
+<p>Then 2 · n + 1 ≤ 3<sup>n</sup>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">three_pow_linear_lower</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.three_pow_linear_lower</code><pre><code>theorem three_pow_linear_lower (n : ℕ) : 2 * (n : ℝ) + 1 ≤ (3 : ℝ) ^ n</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/FiniteDepthError.lean#L9">OAI/Combinatorics/Sensitivity/FiniteDepthError.lean, line 9</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ( ( ( 2 * n ) + 1 ) ≤ ( 3 ^ n ) )</code></pre></div>
+  </details>
+</article>
+<article id="finite-depth-error-fraction" aria-labelledby="finite-depth-error-fraction-title">
+  <h2 id="finite-depth-error-fraction-title"><span class="locator"><code>finite_depth_error_fraction</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.finite_depth_error_fraction"><p>Let d ∈ ℕ. Let n ∈ ℕ with n ≤ d. Let ε ∈ ℝ with ε · 3<sup>d + 1</sup> ≤ 2.</p>
+<p>Then (in ℝ, ε · ((3 / 2) · (3<sup>n</sup> − 1) − n) ≤ (3<sup>n + 1</sup> − 3 − 2 · n) / 3<sup>d + 1</sup>) and in ℝ, (3<sup>n + 1</sup> − 3 − 2 · n) / 3<sup>d + 1</sup> &lt; 1.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">finite_depth_error_fraction</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.finite_depth_error_fraction</code><pre><code>theorem finite_depth_error_fraction {d n : ℕ} (hn : n ≤ d) {ε : ℝ}
+    (hbudget : ε * 3 ^ (d + 1) ≤ 2) :
+    ε * ((3 / 2 : ℝ) * (3 ^ n - 1) - n) ≤
+      (3 ^ (n + 1) - 3 - 2 * n) / 3 ^ (d + 1) ∧
+      (3 ^ (n + 1) - 3 - 2 * (n : ℝ)) / 3 ^ (d + 1) &lt; 1</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/FiniteDepthError.lean#L17">OAI/Combinatorics/Sensitivity/FiniteDepthError.lean, line 17</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( d : ℕ ) , ∀ ( n : ℕ ) , ∀ ( _ : ( n ≤ d ) ) , ∀ ( ε : ℝ ) , ∀ ( _ : ( ( ε * ( 3 ^ ( d + 1 ) ) ) ≤ 2 ) ) , ( ( ( ( ε * ( ( ( 3 / 2 ) * ( ( 3 ^ n ) - 1 ) ) - n ) ) : ℝ ) ≤ ( ( ( ( ( 3 ^ ( n + 1 ) ) - 3 ) - ( 2 * n ) ) / ( 3 ^ ( d + 1 ) ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 ^ ( n + 1 ) ) - 3 ) - ( 2 * n ) ) / ( 3 ^ ( d + 1 ) ) ) : ℝ ) &lt; ( 1 : ℝ ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="comparisonV-step-bound" aria-labelledby="comparisonV-step-bound-title">
+  <h2 id="comparisonV-step-bound-title"><span class="locator"><code>comparisonV_step_bound</code></span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In openai/math <span class="where"></span></h3>
+    <p class="missing">The project has no description of this declaration.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Paper320.comparisonV_step_bound"><p>Let d ∈ ℕ. Let n ∈ ℕ with n ≤ d. Let ε and L be real numbers.</p>
+<p>Suppose that 0 ≤ ε. Suppose that 0 ≤ L. Suppose that ε · 3<sup>d + 1</sup> ≤ 2.</p>
+<p>Then <a class="label" href="#def-OAI-Paper320-comparisonV" title="OAI.Paper320.comparisonV"><em>second comparison sequence</em></a>(ε, L, n + 1) ≤ 2 · ε · L + 3 · ε · L · (3<sup>n</sup> − 1) and 2 · ε · L + 3 · ε · L · (3<sup>n</sup> − 1) = ε · L · (3<sup>n + 1</sup> − 1).</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">comparisonV_step_bound</code></summary>
+    <div class="source"><code class="name">OAI.Paper320.comparisonV_step_bound</code><pre><code>theorem comparisonV_step_bound {d n : ℕ} (hn : n ≤ d) {ε L : ℝ}
+    (hε : 0 ≤ ε) (hL : 0 ≤ L) (hbudget : ε * 3 ^ (d + 1) ≤ 2) :
+    comparisonV ε L (n + 1) ≤ 2 * ε * L + 3 * ε * L * (3 ^ n - 1) ∧
+      2 * ε * L + 3 * ε * L * (3 ^ n - 1) = ε * L * (3 ^ (n + 1) - 1)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/FiniteDepthError.lean#L36">OAI/Combinatorics/Sensitivity/FiniteDepthError.lean, line 36</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( d : ℕ ) , ∀ ( n : ℕ ) , ∀ ( _ : ( n ≤ d ) ) , ∀ ( ε L : ℝ ) , ∀ ( _ : ( 0 ≤ ε ) ) , ∀ ( _ : ( 0 ≤ L ) ) , ∀ ( _ : ( ( ε * ( 3 ^ ( d + 1 ) ) ) ≤ 2 ) ) , ( ( ( OAI.Paper320.comparisonV ε L ( n + 1 ) ) ≤ ( ( ( 2 * ε ) * L ) + ( ( ( 3 * ε ) * L ) * ( ( 3 ^ n ) - 1 ) ) ) ) ∧ ( ( ( ( 2 * ε ) * L ) + ( ( ( 3 * ε ) * L ) * ( ( 3 ^ n ) - 1 ) ) ) = ( ( ε * L ) * ( ( 3 ^ ( n + 1 ) ) - 1 ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (2)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named by a fixed rule from the constant's
+          name. The label is a name, not a definition: what the constant means is its Lean definition, linked here at
+          the pinned commit where the source has a declaring line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, reviewed but not checked by Lean.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-Paper320-comparisonPair"><td><em>comparison pair</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>comparisonPair</code></td><td><a href="#def-OAI-Paper320-comparisonPair">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L12">OAI/Combinatorics/Sensitivity/ComparisonSequences.lean, line 12</a></td></tr><tr id="label-OAI-Paper320-comparisonV"><td><em>second comparison sequence</em></td><td>the second component v(n) of the comparison pair: v(0) = 0, v(n + 1) = ε · u(n) + 3 · v(n)</td><td><code>OAI.<wbr>Paper320.<wbr>comparisonV</code></td><td><a href="#def-OAI-Paper320-comparisonV">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L19">OAI/Combinatorics/Sensitivity/ComparisonSequences.lean, line 19</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="../Readings/FiniteDepthError.md">the checked readings</a> (SHA-256 <code>dcdc40ea0050…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 299 of 299 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

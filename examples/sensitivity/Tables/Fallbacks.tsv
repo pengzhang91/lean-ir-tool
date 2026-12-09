@@ -1,0 +1,34 @@
+page	declaration	mode	why the plain reading fails
+ComparisonSequences	OAI.Paper320.geometric_sum_sub_one	typed	Lean: statement mismatch for 'OAI.Paper320.geometric_sum_sub_one' IR:   ∀ (n : ℕ),
+Construction	OAI.Paper320.construction_profiles	typed	Lean: statement mismatch for 'OAI.Paper320.construction_profiles' IR:   ∀ (M r d : ℕ),
+Construction	OAI.Paper320.finalBoolean_sensitivity	typed	Lean: statement mismatch for 'OAI.Paper320.finalBoolean_sensitivity' IR:   ∀ (M r d : ℕ) (T : OAI.Paper320.RegularTournament M) (A : OAI.Paper320.GoodLabeling T.toTournament r),
+Construction	OAI.Paper320.finalWitness_sensitivity	typed	Lean: statement mismatch for 'OAI.Paper320.finalWitness_sensitivity' IR:   ∀ (M r d : ℕ) (T : OAI.Paper320.RegularTournament M) (A : OAI.Paper320.GoodLabeling T.toTournament r),
+Construction	OAI.Paper320.terminalPredicate_sensitivityAt	typed	Lean: statement mismatch for 'OAI.Paper320.terminalPredicate_sensitivityAt' IR:   ∀ (M r d : ℕ) (T : OAI.Paper320.RegularTournament M) (A : OAI.Paper320.GoodLabeling T.toTournament r),
+FiniteDepthError	OAI.Paper320.finite_depth_error_fraction	typed	Lean: statement mismatch for 'OAI.Paper320.finite_depth_error_fraction' IR:   ∀ (d n : ℕ),
+FixedCoordinates	OAI.Paper320.card_fixedCoordinates	typed binders	Lean: Function expected at f
+HammingSource	OAI.Paper320.nearestDistance_flip_abs_le_one	typed	Lean: failed to synthesize instance of type class AddGroup ℕ
+InitialPredicates	OAI.Paper320.baseBlock_disjoint	typed binders	Lean: the statement must be closed and contain no holes or sorry
+InitialPredicates	OAI.Paper320.hammingDist_blockCenter	implicit	Lean: the statement must be closed and contain no holes or sorry
+InitialPredicates	OAI.Paper320.hammingDist_zero_blockCenter	implicit	Lean: the statement must be closed and contain no holes or sorry
+InitialPredicates	OAI.Paper320.nearestDistance_blockCenter_zero	implicit	Lean: typeclass instance problem is stuck Nonempty (Fin (?m.15 M L))
+LabelingEstimate	OAI.Paper320.labeling_source_estimate	typed	Lean: statement mismatch for 'OAI.Paper320.labeling_source_estimate' IR:   ∀ (M : ℕ),
+LabelingEstimate	OAI.Paper320.labeling_union_bound_real	typed	Lean: statement mismatch for 'OAI.Paper320.labeling_union_bound_real' IR:   ∀ (M r : ℕ),
+Or	OAI.Paper320.blockSensitivityAt_orCopies_zero	implicit	Lean: typeclass instance problem is stuck Fintype (?m.31 I K f x✝)
+Or	OAI.Paper320.card_le_blockSensitivityAt_orBits_zero	implicit	Lean: typeclass instance problem is stuck Fintype (?m.9 K)
+Or	OAI.Paper320.orBits_zero	typed binders	Lean: typeclass instance problem is stuck Fintype (?m.5 K)
+Or	OAI.Paper320.orCopies_zero	typed binders	Lean: typeclass instance problem is stuck Fintype (?m.14 I K f x✝)
+Or	OAI.Paper320.sensitivity_orCopies_le	implicit	Lean: typeclass instance problem is stuck Fintype (?m.43 I K f S₀ S₁ x✝¹ x✝)
+ParameterBounds	OAI.Paper320.parameter_epsilon_budget	typed	Lean: statement mismatch for 'OAI.Paper320.parameter_epsilon_budget' IR:   ∀ (d M : ℕ),
+ParameterBounds	OAI.Paper320.parameter_epsilon_le	typed	Lean: statement mismatch for 'OAI.Paper320.parameter_epsilon_le' IR:   ∀ (d M : ℕ),
+PowerAmplification	OAI.Paper320.power_amplification	typed	Lean: failed to synthesize instance of type class HPow ℕ ℝ ?m.74
+QuantitativeProfiles	OAI.Paper320.quantitative_profile_bounds	typed	Lean: statement mismatch for 'OAI.Paper320.quantitative_profile_bounds' IR:   ∀ (d L M r : ℕ),
+RecursiveBlocks	OAI.Paper320.rowLift_family_disjoint	typed binders	Lean: the statement must be closed and contain no holes or sorry
+SeedAmplification	OAI.Paper320.constructed_power_family	typed	Lean: failed to synthesize instance of type class HPow ℕ ℝ ?m.24
+Separation	OAI.Paper320.fixed_power_separation	typed	Lean: failed to synthesize instance of type class HPow ℕ ℝ ?m.28
+Separation	OAI.Paper320.quantitative_separation	typed	Lean: statement mismatch for 'OAI.Paper320.quantitative_separation' IR:   ∀ (d : ℕ),
+SeparationArithmetic	OAI.Paper320.depth_nine_ratio	typed numerals	Lean: statement mismatch for 'OAI.Paper320.depth_nine_ratio' IR:   Eq.{1}
+SeparationArithmetic	OAI.Paper320.depth_nine_ratio_gt_one	typed numerals	Lean: statement mismatch for 'OAI.Paper320.depth_nine_ratio_gt_one' IR:   LT.lt.{0} 1 (128 / 121)
+SeparationArithmetic	OAI.Paper320.quantitative_ratio_of_bounds	typed	Lean: statement mismatch for 'OAI.Paper320.quantitative_ratio_of_bounds' IR:   ∀ (I : Type) [inst : Fintype.{0} I] (f : (I → Bool) → Bool) (d M : ℕ),
+SeparationArithmetic	OAI.Paper320.quantitative_ratio_tendsto	typed	Lean: statement mismatch for 'OAI.Paper320.quantitative_ratio_tendsto' IR:   Filter.Tendsto.{0, 0}
+Tower	OAI.Paper320.towerBlocks_pairwise	typed binders	Lean: the statement must be closed and contain no holes or sorry
+TowerProfiles	OAI.Paper320.towerBlocks_family_card	implicit	Lean: the statement must be closed and contain no holes or sorry

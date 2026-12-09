@@ -1,0 +1,269 @@
+rule	tier	what to check
+Reading	plumbing	The whole reading is one outline.
+RVar	plumbing	A variable listed by name.
+OneName	plumbing	A list with one name.
+MoreNames	plumbing	Lists read “x and y”, “x, y and z”.
+V	plumbing	A variable used as a term.
+Finally	plumbing	The last claim of a conclusion.
+TNat	type	“natural number”, ℕ.
+TFinset	type	“finite set of …” is Finset, not Set.
+TEquiv	type	A bijection is an Equiv, which carries its inverse.
+Mem	notation	∈ as membership.
+NotMem	notation	∉ as non-membership.
+Sub	notation	⊆ as inclusion; a finite set on the left is coerced to a set.
+NotSub	notation	⊈ as the negation of ⊆.
+Diff	notation	∖ as set difference; a finite set on the right is coerced.
+LengthAtLeast	notation	“has length at least n” means n ≤ length.
+HasLength	notation	“X has length n” means length X = n.
+FinsetRange	notation	{0, 1, …, n − 1} is Finset.range n, the finite set of the natural numbers below n. The type Fin n is written {0, …, n − 1}, without the 1.
+InfiniteType	structure	“X is an infinite type” is the class Infinite X as a claim: X has infinitely many elements.
+IsPrefix	notation	“p is a prefix of w” is List.IsPrefix p w.
+ValuesExactly	notation	“the set of values of f is exactly X” is range f = X: every value lies in X and every element of X occurs.
+ValuesIn	notation	“every value of f lies in X” is range f ⊆ X.
+Injective	notation	Injective.
+And	notation	“and” is ∧; a compound left conjunct is bracketed, and so is a right conjunct that is a negation (“A and (B does not hold)”, “A and (x is not *finite*)”) or has a quantifier after it (“A and (B for every i ∈ I)”).
+FilterSet	notation	{i ∈ X : P} for a finite X is a finite set (Finset.filter).
+LetTy	structure	“Let x ∈ ℕ.” / “Let x be a T.” binds x for the rest of the text.
+LetTyWith	structure	“Let x be a T with P.” binds x and assumes P for the rest of the text; a compound P is bracketed.
+LetIn	structure	“Let x ∈ X.” binds x with x ∈ X assumed.
+LetInWith	structure	As LetIn, with one further assumption; a compound one is bracketed.
+LetGe	structure	“Let t ≥ T.” binds a natural number t with T ≤ t assumed.
+LetGeWith	structure	“Let t ≥ T with P.” binds a natural number t with T ≤ t and then P assumed; P is bracketed when compound.
+AssumeDecEq	structure	“Assume that equality on A is decidable.” is an instance argument, not a hypothesis about A.
+AssumeInfinite	structure	“Assume that A is infinite.” is the instance argument [Infinite A]: the type A has infinitely many elements.
+Define	structure	“Let x be …” or “Let x = …” is a local definition, not an assumption.
+Suppose	hidden	“Suppose that P.” assumes P for the rest of the text. The proof of P has no name; a later term may use it through `by assumption`.
+ThereIs	hidden	“There is x ∈ ℕ, depending only on …, with the following property.” The rest of the text is the property. The dependency list is checked at elaboration (depends_only%), not by the kernel.
+Then	structure	“Then …” states the conclusion.
+Also	structure	“P. Also, Q.” is P ∧ Q.
+ForallIn	structure	“P for every x ∈ X” covers only P, a single relation or property that is not a negation; “for every x ∈ X, P” covers all of P.
+ForallAtLeast	structure	“for every t ≥ T, P” inside a claim; t is a natural number.
+ForallOne	structure	“P for every x ∈ ℕ” covers only the atomic claim P, which is not a negation; otherwise “for every x ∈ ℕ, P”.
+ForallMany	structure	“for all natural numbers x, y and z, P”.
+ExistsSuch	structure	“there is … such that P”.
+ExistsMany	structure	“there are q, w, h ∈ ℕ and an element M of … such that P” chooses several objects at once inside a proposition (Lean: ∃ q w h : ℕ, ∃ M : …, P).
+OneItem	plumbing	A list with one item.
+MoreItems	plumbing	Items of a bullet list, joined by ∧.
+OneTy	plumbing	One type argument.
+MoreTy	plumbing	Type arguments, listed in Lean's order.
+OneArg	plumbing	One argument.
+MoreArgs	plumbing	Arguments, comma-separated in Lean's order.
+NumT	plumbing	A numeral.
+TReal	type	ℝ.
+TInt	type	ℤ.
+TBool	type	Bool, the Booleans.
+TProp	type	Prop.
+TVar	type	A bound type variable α; an element of it is described in words: “an element x of α”.
+TSet	type	Set T; over ℕ or a type variable α it is a subset: “S ⊆ α”.
+TList	type	List T; over a type variable A it is a word: “a word over A”.
+TOption	type	Option T: an element of T or none.
+TFun	type	A function type A → B: “a function from A to B”. A domain or codomain that is a list, set or finite set is named in words (“lists of natural numbers”), and a product as A × B. In symbols a function codomain is bracketed, A → (B → C), since A → B → C is TFunMany.
+TwoDoms	plumbing	The last two domains of a curried function type: “A and B”.
+MoreDoms	plumbing	One more domain before them: “A, B and C”.
+TFunMany	type	A curried function type A → B → C: “a function from A and B to C”, which takes its arguments one at a time, f(a, b); every non-dependent arrow after the first is read this way.
+TProd	type	A × B.
+TSum	type	A ⊕ B.
+TEmbed	type	An injective function packaged as A ↪ B.
+TLbl	label	A type constant: “a *label*”.
+LblT	label	A constant with no explicit argument: “*label*”.
+LblApp	label	A function constant: “*label*(X₁, …, Xₖ)”, arguments in Lean's order.
+LblOf	label	A function constant of one argument whose row in Frames.tsv is “the {label} of {1}”: “the *label* of X”.
+IsLbl	label	A predicate constant with one argument: “X is *label*”, or “X *label*” when the label begins with a verb (has, is, can, …).
+IsNotLbl	label	Its negation: “X is not *label*”, or for a label that begins with a verb “X does not *have* …” (*has* …), “X does not *satisfy* …” (*satisfies* …), “X cannot *…*” (*can* …); “it is false that X *is …*” for a label that begins with “is” or “are”. A negation: no quantifier follows it (“for every x ∈ S, x is not *finite*”), and after “and” or “or” it is bracketed.
+LblHolds	label	A predicate constant with several arguments: “*label*(X₁, …, Xₖ)”.
+LblFails	label	Its negation: “*label*(X₁, …, Xₖ) does not hold”; no quantifier follows it.
+LblProp	label	A proposition constant: “*label* holds”.
+PredLbl	plumbing	A label as a predicate of a subject: “is *log space*”, “*halts*”.
+Preds2	structure	“M is *A* and *B*” is (A M) ∧ (B M): two predicates of one subject; a predicate is a label or a frame that starts with its subject (“*decides* X …”); “is” is not repeated after a predicate with a copula that ends with its label (“is *A* and *B*”), and is repeated after one that ends with an argument (“is *consistent* on F and is *responsive* on F”).
+Preds3	structure	“M is *A*, *B* and *decides* X” is (A M) ∧ ((B M) ∧ (decides M X)): three predicates of one subject.
+Preds4	structure	Four predicates of one subject, as Preds3.
+PredsThen2	structure	“M is *A* and *B*, and R” is (A M) ∧ ((B M) ∧ R): two predicates of M, then a statement R of its own (a frame with closing words, such as “M *decides* X regardless of its coin tape”), so that R's closing words cannot reach the predicates.
+PredsThen3	structure	“M is *A*, *B* and *C*, and R”: three predicates, then R, as PredsThen2.
+AssumeClass	label	An instance argument for a class constant: “Assume that α is *label*”, or “Assume that α *label*” when the label begins with a verb (is, has, …), as for IsLbl.
+AssumeClassTwo	label	“Assume that α and β are *label*.” is the two instance arguments [c α] [c β], in this order: the same as “Assume that α is *label*. Assume that β is *label*.”
+AssumeClassThree	label	“Assume that α, β and γ are *label*.” is the three instance arguments [c α] [c β] [c γ], in this order.
+AssumeClassTwoNoun	label	“Assume that G and H are both *groups*.” is the two instance arguments [c G] [c H], in this order, of a class named by a noun, whose plural follows “are both”.
+AssumeClassThreeNoun	label	“Assume that F, K and L are all *fields*.” is the three instance arguments [c F] [c K] [c L], in this order, of a class named by a noun, whose plural follows “are all”.
+AssumeIsTwo	label	“Assume that α is X and Y.” is the two instance arguments [X α] [Y α], in this order: the same as “Assume that α is X. Assume that α is Y.” X and Y are labels (a class named by a noun with its article: “a *field*”) or “infinite”.
+AssumeIsThree	label	“Assume that α is X, Y and Z.” is the three instance arguments [X α] [Y α] [Z α], in this order.
+ClassLbl	label	A class said of a type, by its label: “Let I be a type that is *finite*”, “Assume that α is X and Y.”; the label stands for the class constant.
+ClassInfinite	structure	“infinite” in “Assume that α is X and Y.” is the class Infinite: the type has infinitely many elements.
+Call	notation	f(X₁, …, Xₖ) applies a variable to arguments.
+VarHolds	notation	P(X₁, …, Xₖ) applies a predicate variable.
+VarFails	notation	Its negation: “P(X₁, …, Xₖ) does not hold”; no quantifier follows it.
+VarProp	notation	A propositional variable used as a claim.
+Union	notation	∪.
+Inter	notation	∩.
+Add	notation	+.
+Minus	notation	a − b is subtraction, written only where it is exact: not on ℕ (where (a − b)₊ is written), ℚ≥0, ℝ≥0 or [0, ∞].
+Mul	notation	· is multiplication.
+Div	notation	a / b is Lean's division of the type at hand, written only where it is exact (not on ℕ, where ⌊a / b⌋ is written, nor on ℤ); Lean's conventions hold, such as x / 0 = 0.
+Pow	notation	aᵇ, the power: the exponent is written raised (a superscript), so it needs no brackets; the base is bracketed unless simple.
+Neg	notation	Negation.
+Cast	notation	↑X is the cast of X to the type required by its context.
+As	notation	(X : T) is X as an element of the type T: a numeral, a pair, or a conversion of X to T. A reading writes it only where Lean cannot infer the type from the context (Tables/Fallbacks.tsv, mode typed or numerals).
+NatDiv	notation	⌊a / b⌋ is the division of natural numbers a / b, which rounds down (Lean: (a / b : ℕ)).
+NatSub	notation	(a − b)₊ is the subtraction of natural numbers a − b, which stops at 0: max(a − b, 0) (Lean: (a - b : ℕ)).
+FunUpdate	notation	“(f with a sent to b)” is Function.update f a b: f, except that a goes to b.
+Iterate	notation	“(f applied n times to x)” is Nat.iterate f n x = f^[n] x.
+PairFst	notation	“the first component of p” is Prod.fst p.
+PairSnd	notation	“the second component of p” is Prod.snd p.
+ListRange	notation	“[0, 1, …, n − 1]” is List.range n (empty for n = 0).
+ListMap	notation	“the list of b for the entries x of xs” is List.map (fun x => b) xs.
+Eq	notation	=
+Ne	notation	≠
+Le	notation	≤
+Lt	notation	<
+Ge	notation	≥
+Gt	notation	>
+Lam	notation	(x ↦ X) is a function; the type of x is the one its context requires.
+PVar	plumbing	A variable in a pair pattern.
+PPair	plumbing	A pair in a pair pattern, “(a, b)”; in Lean Function.uncurry around the λs of its parts.
+LamPair	notation	“((a, b), c) ↦ X” is the function on pairs with value X at ((a, b), c): in Lean Function.uncurry (Function.uncurry fun a b c => X), equal to fun p => X[p.1.1, p.1.2, p.2] once uncurry is unfolded; used when the pair's variable occurs only under projections.
+FieldVal	plumbing	A field's value in the constructor-by-fields form (“whose *f* is X”), or a slot away from the label in a frame of six or more slots, bracketed as an operand; a category without parameters, so that such a rule is one grammar rule, not 13^k.
+LamP	notation	“the property x ↦ P” is a predicate; the type of x is the one its context requires.
+LamPTy	notation	“the property x ∈ T ↦ P” is the predicate fun (x : T) => P; used when x occurs in P only under coercions, so its type cannot be inferred.
+SetOfTy	notation	{x ∈ T : P} is the set of x in the type T with P.
+SetOfOutside	notation	{x ∈ T ∖ S : P} is {x | x ∉ S ∧ P}.
+SupposeNamed	structure	“Suppose that P, and call this assumption h.” binds a proof h of P that later terms use.
+ThereIsFree	structure	“There is x … with the following property.” with no dependency list: used when the property does not open with a new variable (“Let …” or “for every …”), or when nothing has been introduced before, so the choice may depend on everything above (the conventions say the same).
+Claim	structure	A claim stated on its own, with nothing assumed in this text before it.
+AllHold	structure	“All of the following hold:” then a bullet per claim; the claims are joined by ∧.
+Equivalent	structure	“The following are equivalent:” then two bullets: the first ↔ the second.
+EitherOr	structure	“At least one of the following holds:” then two bullets: the first ∨ the second.
+ExactlyOne	structure	“Exactly one of the following holds:” is (P ∧ ¬Q) ∨ (¬P ∧ Q).
+Or	structure	“or” is inclusive; a different connective on the right is bracketed; a right disjunct that is a negation, or that has a quantifier after it, is bracketed.
+Iff	structure	“if and only if”; compound sides are bracketed.
+Imp	structure	“if P, then Q”.
+ImpNamed	structure	“if P (call this assumption h), then Q” is ∀ (h : P), Q, where Q uses the proof h by its name.
+Not	structure	“it is not the case that P”; its scope is the rest of the claim, and a list or a connective P is bracketed.
+NoneSuch	structure	“there is no … such that P” is ¬∃.
+ExistsIn	structure	“there is x ∈ X such that P” is ∃ x ∈ X, P.
+ExistsGe	structure	“there is x ≥ y such that P” is ∃ x ≥ y, P, with x a natural number.
+Frequently	structure	"for infinitely many n ∈ ℕ, P" is ∃ᶠ n : ℕ in Filter.atTop, P: P holds for infinitely many natural numbers n. Only for ℕ: on ℤ, ℚ or ℝ, ∃ᶠ x in atTop says "for arbitrarily large x" (z < 0 holds for infinitely many z ∈ ℤ, but not for arbitrarily large z), and the selector does not choose this rule.
+Eventually	structure	"for all sufficiently large x ∈ T, P" is ∀ᶠ x : T in Filter.atTop, P: P holds for all x beyond some point.
+AlmostEvery	structure	"for almost every x ∈ T under μ, P" is Filter.Eventually (fun (x : T) => P) (MeasureTheory.ae μ): the x where P fails lie in a set of μ-measure 0 (∀ᵐ x ∂μ, P). Check that "under μ" names the measure and that P is the whole proposition after the comma.
+LittleOTop	notation	"a = o(b) as x → ∞ in T" is Asymptotics.IsLittleO Filter.atTop (fun (x : T) => a) (fun (x : T) => b), for T one of ℕ, ℤ, ℚ, ℝ: for every ε > 0, ‖a‖ ≤ ε ‖b‖ for all sufficiently large x. Check that "=" is not read as an equation and that o is not read as a variable.
+TSeq	type	A sequence is a function on ℕ; its symbol is T with ℕ raised (a superscript).
+TType	type	“a type” is Type _ : the checker takes the universe from the declaration. Also for Type 0 when every type of the statement is in the lowest universe.
+TType0	type	“a type in universe 0” is Type 0; used when a statement mixes universes (otherwise “a type”).
+TTypeU	type	“a type in universe u” is Type u, for the declaration's universe parameter u (in scope when the reading is checked).
+TProof	type	“a proof that P” (as the type of a variable) is the proposition P itself, as a type: its elements are its proofs.
+TSort	type	“a sort” is Sort u: a type or a universe of propositions.
+FactNamed	structure	“P; call this fact h.” asserts P and names its proof h for later terms (∃ h : P, …).
+LetMany	structure	“Let x, y and z be Ts.” binds several variables of one type. “Let A and B be types.” are types in one universe, as the conventions say (the checker takes the universes from the declaration); types in different universes are named (“types in universes u_1 and u_2”, LetTypesIn).
+LetTypesIn	structure	“Let F, Input and Register be types in universes u_1, u_2 and u_3, respectively” is ∀ (F : Type u_1) (Input : Type u_2) (Register : Type u_3), …: each type in the universe at the same place.
+TwoTyU	plumbing	The last two types and their universes of such a list: “F and Input … in universes u_1 and u_2”.
+MoreTyU	plumbing	A type and its universe, followed by more.
+ThereAre	hidden	“There are x ∈ T and y ∈ U, depending only on …, with the following property.” chooses several objects at once; the dependency list is checked at elaboration.
+ThereAreFree	structure	As ThereAre, with no dependency list, under the same conditions as ThereIsFree.
+OneBind	plumbing	One chosen object.
+MoreBinds	plumbing	Chosen objects, listed in Lean's order.
+ManyBind	structure	Two or more chosen objects of one type: “q, w, h ∈ ℕ” or “words x and y”; the type is that of each.
+ManyBinds	structure	Such a group, followed by more chosen objects.
+Pair	notation	(X, Y) is the ordered pair of X and Y.
+UnitT	notation	() is the only element of the type with one element.
+ListNil	notation	[] is the empty list.
+Univ	notation	“the universal set” is Set.univ, the set of all elements of the type at hand; Lean infers the type from the context.
+ListOf	notation	[X₁, …, Xₖ] is the list of X₁, …, Xₖ in this order.
+Elem	hidden	⟨X⟩ is X as an element of a subtype, such as C(z) as an element of the range of C. The membership proof is left to Lean; by proof irrelevance any proof gives the same term.
+AssumeClassOver	label	“Assume that *label*(A, B).” is an instance argument [c A B] of a class with several arguments.
+TVarApp	type	“an element of L(i)”: the type given by applying a variable L to arguments.
+TFin	type	{0, …, k − 1} is Fin k, the natural numbers below k.
+TEuclid	type	ℝ with k raised (ℝ^k) is EuclideanSpace ℝ (Fin k): k-tuples of reals with the Euclidean norm and inner product (not the sup norm of Fin k → ℝ).
+TZeroToInfinity	type	[0, ∞] is ENNReal, the extended nonnegative reals: the nonnegative reals and ∞, with ∞ + a = ∞ and 0 · ∞ = 0.
+TFinUpTo	type	{0, …, m} is Fin (m + 1), the natural numbers up to m. Lean writes Fin (m + 1) or, for a numeral, Fin 3; a compound m is bracketed.
+LamTy	notation	(x ∈ T ↦ Y) is the function fun (x : T) => Y, with its domain written: used when Lean cannot infer the type of x from Y (Y does not mention x, or x occurs in Y only under conversions), or when a fallback mode writes the types.
+ByDefinitionThen	structure	“By definition, P if and only if the following holds.” followed by the rest of the text is P ↔ (the rest). In the glossary, P is a label applied to its parameters, and the statement is proved by Iff.rfl (Glossary.lean).
+Obtain	structure	“Let x ∈ A … Suppose that P … Together, these make an element of T.” is the type ∀ (x : A) … (_ : P) …, T of a constructor: what it takes to make an element of T.
+DefinedType	structure	“By definition, Ts are Us.” is the equation T = U of types; in the glossary, proved by rfl.
+DefinedTypeArgs	structure	“Elements of *T*(xs) are Us.” is the equation T xs = U of types (no longer selected: DefinedType reads “By definition, elements of *T*(xs) are Us.”).
+ByDefinitionConcl	structure	“By definition, P.” is a definition's claim P, as “Then P.” (or P alone, with no parameters before it): in the glossary, P is the definition unfolded once (proved by Iff.rfl or rfl).
+FinsetSet	notation	“the set F” is the finite set F as a set (Finset.toSet F, Lean's coercion).
+TMember	type	“a member x of S” is x : ↥S, an element of the set S as a type ({x // x ∈ S}).
+ForallBelow	structure	“P for every i < n” (atomic P) or “for every i < n, P” is ∀ i : ℕ, i < n → P.
+ExistsBelow	structure	“there is i < n such that P” is ∃ i : ℕ, i < n ∧ P.
+TComplex	type	ℂ, the complex numbers.
+RePart	notation	Re(x) is the real part Complex.re x.
+BoolOr	notation	a ∨ b is the Boolean or Bool.or a b (Lean's a || b): true when a or b is; ∨ groups to the left, so a ∨ b ∨ c is (a ∨ b) ∨ c.
+BoolAnd	notation	a ∧ b is the Boolean and Bool.and a b (Lean's a && b): true when a and b are; ∧ groups to the left.
+BoolNot	notation	¬a is the Boolean negation Bool.not a (Lean's !a): true when a is false.
+TLblArgs	type	"element of *label*(X, Y)" is the type c X Y, for a constant c applied to terms.
+TLblOver	type	"a *label* over A" is the type c A, for a type constant c that the project lists in Over.tsv (its label names what an element is) applied to one type.
+TLblOver2	type	"a *label* over A and over B" is the type c A B, for a type constant c in Over.tsv applied to two types.
+Apply	notation	f(x) for a function-like object f (a linear map, a character…): Lean's coercion DFunLike.coe f x. A function that is not itself an application is bracketed: (f)(x).
+TyT	notation	"the type T": a type used as a term.
+OneTyArg	plumbing	A type as the last argument of an application, by its symbol (ℂ) or as "the type T".
+MoreTyArgs	plumbing	A type as an argument of an application, followed by more arguments.
+SMul	notation	a • b is scalar multiplication HSMul.hSMul a b.
+Mod	notation	a mod b is a % b (HMod.hMod); for natural numbers the remainder.
+Dvd	notation	a ∣ b is divisibility Dvd.dvd a b.
+ModEq	notation	a ≡ b (mod n) is Nat.ModEq n a b.
+Card	notation	#s is the number of elements Finset.card s of a finite set s.
+Norm	notation	‖x‖ is Norm.norm x.
+Abs	notation	|x| is the absolute value abs x.
+Inv	notation	x⁻¹ is Inv.inv x (in a field, 0⁻¹ = 0).
+Sup	notation	"the supremum of b over all x ∈ T" is ⨆ x : T, b (iSup); for submodules, the sum of the submodules.
+SupIn	notation	"the supremum of b over all x ∈ A" is ⨆ x ∈ A, b.
+SetOfIn	notation	"the set of x ∈ A such that P" is {x ∈ A | P}, that is {x | x ∈ A ∧ P}.
+Image	notation	"the image of A under f" is Set.image f A, written f '' A.
+TopT	notation	⊤ is the top element Top.top (for submodules, the whole space).
+AssumeFact	hidden	"Assume the fact that P" is the instance argument [Fact P], a hypothesis P passed by type-class inference.
+FinSum	notation	"the sum of b over all x ∈ s" is ∑ x ∈ s, b, for a finite set s.
+FinProd	notation	"the product of b over all x ∈ s" is ∏ x ∈ s, b, for a finite set s.
+FinSumAll	notation	"the sum of b over all x ∈ T" (or "over all elements x of A") is ∑ x : T, b, over a finite type.
+FinProdAll	notation	"the product of b over all x ∈ T" is ∏ x : T, b, over a finite type.
+LowerIntegral	notation	"∫⁻ x ∈ T, b ∂μ" is MeasureTheory.lintegral μ (fun (x : T) => b): the lower Lebesgue integral of x ↦ b, with values in [0, ∞], against μ; it may be ∞, and it is defined for every function (the supremum of the integrals of the simple functions below it).
+FintypeCard	notation	"the number of elements of T" is Fintype.card T.
+SingletonT	notation	{a} is the singleton Singleton.singleton a.
+BotT	notation	⊥ is the bottom element Bot.bot (for submodules, the zero submodule).
+Comp	notation	f ∘ g is the composite Function.comp f g.
+ComplT	notation	"the complement of s" is Compl.compl s.
+TPi	type	"function assigning to each w ∈ T a U(w)" is the dependent function type (w : T) → U(w).
+AssumeClassEvery	hidden	"Assume that X(w) is *label* for every w ∈ T" is the instance argument [∀ w : T, c X(w)]; for a label that begins with a verb, "Assume that K(j) *is level* for every j ∈ ℕ".
+AssumeClassEveryOver	hidden	"Assume that *label*(A, B) for every element w of T" is the instance argument [∀ w : T, label A B].
+IfThenElse	notation	"(a if P, and b otherwise)" is Lean's if P then a else b. Lean side: if ir_h : P then a else b, so that a proof left to Lean in a branch can use the case (ite and dite of functions that ignore it are the same).
+IfElseCases	notation	"(a if P, and otherwise b)" is Lean's if P then a else b; it is used when b is itself a case split. Lean side: if ir_h : P then a else b, so that a proof left to Lean in a branch can use the case (ite and dite of functions that ignore it are the same).
+EntryCases	notation	"(v if b is the entry of xs at position k, and w if xs has no entry at position k)" is Lean's match xs[k]? with | some b => v | none => w; b is new.
+UsingInst	notation	“(X, using Y)” is X with Y as a local instance (letI := Y; X): an instance that X needs and that instance resolution does not find, as a p-adic place built from a variable.
+UsingInstP	notation	“(using Y: P)” is the statement P with Y as a local instance (letI := Y; P).
+TPiClass	notation	"a function assigning to each type m that is *label*, an element of U" is the type (m : T) → [label m] → U.
+Sqrt	notation	√x is Real.sqrt x.
+Max	notation	max(a, b) is Max.max a b.
+Min	notation	min(a, b) is Min.min a b.
+Append	notation	a ++ b is HAppend.hAppend a b, as the concatenation of two lists.
+IsElement	notation	"x is an element of T" is IRStatement.Glossary.IsElement T x, an inductive proposition (not unfolded, so the kernel compares T and x): the glossary reads a constructor k as what it makes, ∀ xs, IsElement T (k xs).
+CaseOf	plumbing	One case of a match: its pattern and its value.
+Match1	notation	"(v, where t = p)" is Lean's match t with | p => v; the variables of p are new.
+Match2	notation	"(v₁ if t = p₁, …, and vₖ if t = pₖ)" is Lean's match t with | p₁ => v₁ | … ; the variables of each pattern are new, and no value matches two patterns (Export.lean checks the constructors).
+Match3	notation	"(v₁ if t = p₁, …, and vₖ if t = pₖ)" is Lean's match t with | p₁ => v₁ | … ; the variables of each pattern are new, and no value matches two patterns (Export.lean checks the constructors).
+Match4	notation	"(v₁ if t = p₁, …, and vₖ if t = pₖ)" is Lean's match t with | p₁ => v₁ | … ; the variables of each pattern are new, and no value matches two patterns (Export.lean checks the constructors).
+Match5	notation	"(v₁ if t = p₁, …, and vₖ if t = pₖ)" is Lean's match t with | p₁ => v₁ | … ; the variables of each pattern are new, and no value matches two patterns (Export.lean checks the constructors).
+Match6	notation	"(v₁ if t = p₁, …, and vₖ if t = pₖ)" is Lean's match t with | p₁ => v₁ | … ; the variables of each pattern are new, and no value matches two patterns (Export.lean checks the constructors).
+MatchElse2	notation	"(v₁ if t = p₁, …, and v in all other cases)" is Lean's match t with | p₁ => v₁ | … | _ => v; the patterns before the last are disjoint, and v does not use the value t.
+MatchElse3	notation	"(v₁ if t = p₁, …, and v in all other cases)" is Lean's match t with | p₁ => v₁ | … | _ => v; the patterns before the last are disjoint, and v does not use the value t.
+MatchElse4	notation	"(v₁ if t = p₁, …, and v in all other cases)" is Lean's match t with | p₁ => v₁ | … | _ => v; the patterns before the last are disjoint, and v does not use the value t.
+MatchElse5	notation	"(v₁ if t = p₁, …, and v in all other cases)" is Lean's match t with | p₁ => v₁ | … | _ => v; the patterns before the last are disjoint, and v does not use the value t.
+MatchElse6	notation	"(v₁ if t = p₁, …, and v in all other cases)" is Lean's match t with | p₁ => v₁ | … | _ => v; the patterns before the last are disjoint, and v does not use the value t.
+FinSup	notation	"the maximum of b over all x ∈ s" is Finset.sup s (fun x => b).
+FinInf	notation	"the minimum of b over all x ∈ s" is Finset.inf s (fun x => b).
+FinSupAll	notation	"the maximum of b over all x" is Finset.sup Finset.univ (fun x => b).
+FinInfAll	notation	"the minimum of b over all x" is Finset.inf Finset.univ (fun x => b).
+CardWhere	notation	"the number of x ∈ T such that P" is Finset.card (Finset.filter (fun (x : T) => P) Finset.univ).
+LetFinType	structure	"Let I be a finite type" is ∀ (I : Type _) [Fintype I], ….
+LetFinTypeTwo	structure	"Let I and J be finite types" is ∀ (I : Type _) (J : Type _) [Fintype I] [Fintype J], ….
+TendstoTop	notation	"b → ∞ as x → ∞ in T" is Filter.Tendsto (fun (x : T) => b) Filter.atTop Filter.atTop.
+ConstFun	notation	"the constant function c" is fun _ => c, its domain inferred by Lean from the context.
+LetTypeThat	structure	“Let F be a type that is a *field*.” (or “… that is *inhabited*”) is ∀ (F : Type _) [C F], …: a type with an instance of the class C right after it.
+LetFinTypeThat	structure	“Let Γ be a finite type that is *inhabited*.” is ∀ (Γ : Type _) [C Γ] [Fintype Γ], …, in this order.
+LetInnerSpace	structure	“Let E be a real inner product space.” is ∀ (E : Type _) [NormedAddCommGroup E] [InnerProductSpace ℝ E], …, in this order: a real vector space with an inner product, normed by it (and complete or not: Mathlib's InnerProductSpace does not ask for completeness).
+LetFinInnerSpace	structure	“Let E be a finite-dimensional real inner product space.” is ∀ (E : Type _) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E], …, in this order.
+LetFinTypeDecEq	structure	“Let K be a finite type with decidable equality.” is ∀ (K : Type _) [Fintype K] [DecidableEq K], ….
+ClassNoun	label	A class named by a noun, said of a type with its article: “a *field*”, standing for the class constant.
+AssumeClassNoun	label	“Assume that F is a *comm ring*.” is the instance argument [C F] of a class named by a noun.
+AndThree	notation	“P, Q and R” is P ∧ Q ∧ R; a conjunct that is not simple is bracketed, a later one also when it is a negation.
+AndFour	notation	“P, Q, R and S” is P ∧ Q ∧ R ∧ S; a conjunct that is not simple is bracketed; a later conjunct is bracketed also when it is a negation.
+AndFive	notation	“P, Q, R, S and T” is P ∧ Q ∧ R ∧ S ∧ T; a conjunct that is not simple is bracketed; a later conjunct is bracketed also when it is a negation.
+DefineTy	structure	“Let M = v, an element of T.” is let M : T := v; …: a local definition with its type, which Lean checks (the entry of a structure with proof or instance fields); a value that may run on is bracketed.
+Make	structure	“Together, these make the T whose *f₁* is x₁ and whose *f₂* is x₂.” is IRStatement.Glossary.IsElement T (mk (f₁ := x₁) (f₂ := x₂)): a structure's entry when it has an explicit data field; those fields are passed by name, so the kernel checks each label against its argument; its proof fields are the hypotheses before it, passed by assumption, and its instance fields are left to Lean.
+MadeTerm	plumbing	A constructor applied to its fields by name (“the *S* whose *f₁* is x₁ and whose *f₂* is x₂”, S the structure's label: Lean names a constructor S.k) used as a term inside a reading, bracketed as an operand; Lean: mk (f₁ := x₁) (f₂ := x₂), the same application as in a structure's entry (Make).

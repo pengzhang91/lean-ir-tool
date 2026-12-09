@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to read the IR statements · Sensitivity proof in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">Sensitivity proof in IR</a>
+    <nav aria-label="Project"><a href="index.html">All pages</a><a href="about.html">About IR</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="../RULE-CARDS.md">Rule cards</a><a href="../Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">openai/math at 3344da5</p>
+      <h1>How to read the IR statements</h1>
+    </header>
+    <main class="about conventions-page">
+<!-- The tool's reading conventions, in sections: Scripts/web.py writes them on the project's conventions page
+     (conventions.html), and each page links there from its summary (conventions-summary.html). -->
+          <section id="sentences" aria-labelledby="sentences-title">
+            <h2 id="sentences-title">Sentences and binders</h2>
+            <ul>
+            <li>“Let …” introduces an object, “Let a = v.” gives the name a to the value v (“Let a = v, an element of T.”, or “Let a be (the …), an element of T.” for a value in words, adds the type of v, which Lean checks: a remark, not an assumption), “Let x be a T with P” introduces x and assumes P (P is bracketed when it is compound), and “Suppose that …” adds an assumption. Both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>“Then …” is what the theorem concludes.</li>
+            <li>“Let t ≥ T.”, “for every t ≥ T”, “for every i &lt; n”, “there is t ≥ T such that” and “there is i &lt; n such that” range over natural numbers.</li>
+            <li>“There is T ∈ ℕ, depending only on a and b, with the following property.” chooses T, and the rest of the text is the property (“with the following properties:” before a list); Lean checks the list of dependencies. The list is shown only when the property opens with a new variable (“Let …” or “for every …”), so that the reader sees that T does not depend on it; otherwise T may depend on everything above, and the list is left out.</li>
+            <li>“P does not hold”, “x is not <em>label</em>” and “X is not <em>label</em> Y” (a label of several arguments that reads as a sentence with “is”) are negations, bracketed when they are not the first of an “and” or “or” (“A and (B does not hold)”, “A and (x is not <em>finite</em>)”); “it is not the case that (A and B)” denies the bracket; and no quantifier follows them, since “P does not hold for every x” could deny the quantifier: “for every x ∈ S, x is not <em>finite</em>” says that no x ∈ S is finite.</li>
+            <li>The negation of a label that begins with a verb is “x does not <em>have</em> …” for <em>has</em> …, a negation like the others; a label that begins with “is” keeps “it is false that x <em>is</em> …”, since “x is not <em>P</em>” denies a label <em>P</em>.</li>
+            <li>A binder reaches to the end of the sentence or to the closing bracket around it: in “for every x …, P”, “there is x … such that P”, “there are x and y … such that P”, “for all sufficiently large y, P”, “for almost every y under μ, P”, “the set of x such that P” and “the number of x … such that P”, a later “, and Q” is still part of P unless a bracket closes the binder first.</li>
+            <li>In “(a if P, and b otherwise)”, P ends at the “, and” before b; a condition with commas or a binder of its own is bracketed.</li>
+            <li>“P for every x ∈ T”, written only after a single relation or property P (no “and”, “or”, negation or binder in it), says that P holds for every x ∈ T; after “with”, “if”, “and” or “or” it is bracketed (“A and (P for every x ∈ T)”).</li>
+            <li>“All of the following hold:”, “The following are equivalent:”, “At least one of the following holds:” and “Exactly one of the following holds:” are followed by bullets.</li>
+            <li>The entry of a definition by recursion or pattern matching lists all of Lean's equations for it; the variables they all share (the definition's parameters) are introduced once, before the list.</li>
+            <li>A statement that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</li>
+            </ul>
+          </section>
+          <section id="labels" aria-labelledby="labels-title">
+            <h2 id="labels-title">Labels</h2>
+            <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant, made from its name. Point at it to see the constant; click it to reach the page's table of labels, which links each constant's definition.</li>
+            <li>A label shows the implicit arguments that Lean cannot infer from the others.</li>
+            <li>A label of a property of one argument reads “X is <em>label</em>” (or “X <em>label</em>” when the label is a verb, as in “M <em>halts</em>”, whose negation is “M does not <em>halt</em>”); other labels, functions of one argument included, read <em>label</em>(X, Y, …) with Lean's argument order, as <em>state</em>(C).</li>
+            <li>A type that the project lists as named by what its elements are (Over.tsv) reads “a <em>label</em> over A”, or “a <em>label</em> over A and over B”: an element of the type <em>label</em>(A), which is a <em>label</em>; “over” only names the parameters, in Lean's order, as “a <em>language family</em> over α”.</li>
+            <li>Some labels read as a short sentence, such as “X is <em>coprime</em> to Y”. Several such statements about one X share it: “M is <em>deterministic</em>, <em>log space</em> and <em>decides</em> A” says that M is <em>deterministic</em>, that M is <em>log space</em> and that M <em>decides</em> A; “M is <em>deterministic</em> and <em>log space</em>, and P” says that and P besides.</li>
+            <li>A proof passed to a label is not shown when Lean can prove it from the assumptions.</li>
+            </ul>
+          </section>
+          <section id="numbers" aria-labelledby="numbers-title">
+            <h2 id="numbers-title">Numbers and arithmetic</h2>
+            <ul>
+            <li>Arithmetic is exact: a natural number, an integer or a real number used as a number of a larger type is written as it is, and so is an element of {0, …, n − 1} or of a subtype used as an element of its type.</li>
+            <li>The two operations of natural numbers that differ from exact arithmetic have their own notation: ⌊a / b⌋ rounds down, and (a − b)₊ = max(a − b, 0).</li>
+            <li>⟨x⟩ is x as an element of {0, …, n − 1} or of a subtype.</li>
+            <li>Where Lean needs the type, a reading writes it: (x : T) is x as an element of T.</li>
+            <li>ℚ≥0 and ℝ≥0 appear as the labels <em>NN rat</em> and <em>NN real</em>. [0, ∞] is the type of the extended nonnegative reals (Lean's ENNReal): the nonnegative reals and ∞.</li>
+            <li>“Let E be a real inner product space” is Mathlib's normed group E with an inner product over ℝ (NormedAddCommGroup E and InnerProductSpace ℝ E): a real vector space with an inner product and the norm it gives, not necessarily complete; “finite-dimensional” adds FiniteDimensional ℝ E.</li>
+            <li>ℝ<sup>k</sup> is Euclidean space of dimension k (Lean's EuclideanSpace ℝ (Fin k)): k-tuples of reals, indexed by 0, …, k − 1, with the Euclidean norm and inner product. A function from {0, …, k − 1} to ℝ is written so, not ℝ<sup>k</sup>: its norm is the largest absolute value of a component.</li>
+            <li>Rarely, ↑x is x converted to the type the context needs.</li>
+            <li>Re(s) is the real part of s, |x| the absolute value, ‖x‖ the norm (Lean's: on functions and pairs the largest norm of a component, on EuclideanSpace the Euclidean norm, on Lean's WithLp p V the L<sup>p</sup> norm), x⁻¹ the inverse, x<sup>y</sup> the power (the raised text is the whole exponent) and #t the number of elements of a finite set t.</li>
+            <li>d ∣ q says that q = d · c for some c in the ring they are in (in ℤ/5ℤ, 2 ∣ 1), a ≡ b (mod n) is a congruence, and “d₀ mod 8” is the remainder of d₀ on division by 8.</li>
+            <li>Lean's conventions are part of the meaning: x / 0 = 0 and 0⁻¹ = 0 in every field and every group with zero (such as ℚ≥0 and ℝ≥0); in [0, ∞], 0 · ∞ = 0, a / 0 = ∞ for a ≠ 0, 0 / 0 = ∞ / ∞ = 0, 0⁻¹ = ∞ and ∞⁻¹ = 0; √x = 0 for x &lt; 0; x<sup>y</sup> with a real exponent y is 0 for x = 0 and y ≠ 0, and |x|<sup>y</sup> · cos(πy) for x &lt; 0; in [0, ∞], 0<sup>y</sup> = ∞ and ∞<sup>y</sup> = 0 for y &lt; 0; on ℂ, x<sup>y</sup> = exp(y · log x) with the principal logarithm (argument in (−π, π]) and 0<sup>y</sup> = 0 for y ≠ 0; x<sup>n</sup> for an integer n &lt; 0 is (x<sup>−n</sup>)⁻¹; and x<sup>0</sup> = 1 for every x, 0 included.</li>
+            <li>On ℕ the two operations that differ from exact arithmetic are always written ⌊a / b⌋ and (a − b)₊ (so ⌊a / 0⌋ = 0), and n mod 0 = n; on ℤ, a mod b is the remainder in {0, …, |b| − 1} for b ≠ 0, and a mod 0 = a.</li>
+            <li>A reading writes +, −, ·, /, ⁻¹, powers a<sup>b</sup>, n • a, mod, ∑ and ∏ only where they are exact arithmetic: on ℕ, ℤ, ℚ, ℚ≥0, ℝ, ℂ, ℝ≥0 and [0, ∞] (− and negation not on ℕ, ℚ≥0, ℝ≥0 and [0, ∞]; / and ⁻¹ not on ℕ, where ⌊a / b⌋ is written, and not on ℤ; mod only on ℕ and ℤ); in a structure given by an assumption that makes them so: − and negation in an additive group (a ring, a field, …), / and ⁻¹ in a group, a group with zero or a division ring (a field, …), a<sup>n</sup> with a natural exponent in a monoid and with an integer exponent in a group, a group with zero or a division ring, r • x in an action, a module or an algebra, n • a = a + ⋯ + a (n times) for n ∈ ℕ, and n • a = −((−n) • a) for an integer n &lt; 0, in an additive monoid (n ∈ ℕ) or group (n ∈ ℤ), a module or an algebra (not when an action of ℕ or ℤ that is not a module or an algebra is assumed, on any type: its n • a need not agree with the addition), a / b = a · b⁻¹ in a group or a division ring, + and · for an assumed associative operation, so that a + b + c and a · b · c need no brackets (an assumed + or · need not be commutative) (not a bare subtraction or division, a truncated subtraction, or the division and remainder of a Euclidean domain); componentwise on pairs, functions and finitely supported functions; on EuclideanSpace and the other L<sup>p</sup> spaces (Lean's WithLp p V), the operations of the vectors of V; on measures, + and • setwise: (μ + ν)(s) = μ(s) + ν(s) and (c • μ)(s) = c · μ(s); on matrices, + and − entrywise, · the matrix product, A<sup>n</sup> its powers with natural exponents and r • A entrywise; on polynomials, + and − coefficientwise, · the product of polynomials and p<sup>n</sup> its powers with natural exponents (not /, ⁻¹, mod and integer powers on these: A<sup>−1</sup> would be Lean's matrix inverse); in a structure that an instance gives, as in one that an assumption gives (a ring, a field, a group, a module, …), its operations; on a subset with the operations of its type (a subring, a subgroup, …), the operations of the type, and on the units of a monoid, its multiplication, with u⁻¹ the inverse unit; on ℤ/nℤ, the operations of residue classes; on linear maps, + and − pointwise, r • f pointwise, f · g = f ∘ g and f<sup>n</sup> the n-fold composition; on permutations and automorphisms, σ · τ = σ ∘ τ (first τ, then σ) and σ<sup>n</sup> the n-fold composition; an endomorphism, a permutation or an automorphism f acting on an element x: f • x = f(x); and on types the project names on its conventions page.</li>
+            <li>“In ℝ, a ≤ b” (and with =, ≠, &lt;, ≥, &gt;, and “in ℤ” or “in ℂ”; never in a type whose arithmetic wraps around, such as {0, …, n − 1}) is the relation between the real numbers a and b: each natural number or integer in a and b counts as a real number, so that “/” is the exact division and a<sup>α</sup> may have a real exponent. It is written where the numbers alone would be natural numbers. “In ℝ” covers one relation only: before “and” or “or” the relation is bracketed, and as the last part of a sentence it reaches to the end, like “for every x”. Likewise “in ℝ, b → ∞ as m → ∞ in ℕ” says that the values of b, taken as real numbers, tend to ∞.</li>
+            <li>A numeral k in a ring other than these number types is k · 1 = 1 + ⋯ + 1 (k terms), so it is 0 when the ring's characteristic divides k (in a finite field, say). Likewise a rational number q = m/n in lowest terms, in a division ring or acting on one (q • x = q · x), is m / n computed there, so it is 0 when the characteristic divides n: in ℤ/3ℤ, (1/3) • x = 0.</li>
+            <li>A statement with another operation (on {0, …, n − 1}, where they wrap around, or ℤ's division, or truncated subtraction, or a matrix's inverse, …) has no reading yet; the page says why.</li>
+            </ul>
+          </section>
+          <section id="notation" aria-labelledby="notation-title">
+            <h2 id="notation-title">Notation, functions and limits</h2>
+            <ul>
+            <li>{0, …, n − 1} is Lean's Fin n, and {0, …, m} is Fin (m + 1).</li>
+            <li><em>Z mod</em>(n) is ℤ/nℤ, the integers modulo n (Lean's ZMod n; ℤ/0ℤ is ℤ): its elements are residue classes, which add, subtract and multiply as classes; a numeral k, or a natural number or an integer k used as an element of ℤ/nℤ, is the class of k, which is 0 when n divides k.</li>
+            <li>An optional element of T is either <em>none</em> or <em>some</em>(x) for an x ∈ T (Lean's Option).</li>
+            <li>“((a, b), c) ↦ X” is the function on pairs whose first component is a pair (a, b) and whose second is c, with value X.</li>
+            <li>Arrows group to the right: A → B → C is A → (B → C), a function that takes an element of A and returns a function from B to C; “a function from A, B and C to D” is a function A → B → C → D, which takes its arguments one at a time: f(a, b, c).</li>
+            <li>Types whose universe is not named are all in one and the same universe: universe 0, or an arbitrary one when the statement is about every universe. A statement whose types may be in different universes names them: “a type in universe 0”, “a type in universe u”, “types in universes u_1 and u_2, respectively”, and “a sort” for the others. Universe names are parameters: the statement holds for every choice of them, and two names may stand for the same universe.</li>
+            <li>↥S is a set or subspace S used as a type (“a member of S” is an element of ↥S, and “the set F” is a finite set F used as a set), and “the type T” marks a type passed as an argument; where a type is named rather than described in words (a function's domain or codomain, “x ∈ S ↦ …”, “the type S”), a set or subspace S that is a variable or a label stands for ↥S.</li>
+            <li>⊤ is the largest element (for subspaces, the whole space).</li>
+            <li>(ι ↦ e) is the function that sends ι to e.</li>
+            <li>On the web pages, a call whose only argument is a function is written with one pair of brackets: f(i ↦ e) is f applied to the function (i ↦ e).</li>
+            <li>max(a, b), min(a, b) and √x are as usual.</li>
+            <li>A ∖ B is Lean's difference: for sets and finite sets the elements of A that are not in B, for lists and multisets A with one occurrence removed for each element of B.</li>
+            <li>“∫⁻ x ∈ T, b ∂μ” is the lower Lebesgue integral of x ↦ b, a function with values in [0, ∞], against the measure μ (Lean's ∫⁻ x, b ∂μ): the supremum of the integrals of the simple functions below it. It is defined for every function, measurable or not, and may be ∞.</li>
+            <li>“the supremum of b over all x ∈ T” is Lean's ⨆, the least upper bound (in a complete lattice such as [0, ∞] it always exists; in ℕ and ℝ a family that is empty or has no upper bound has supremum 0, and in “over all x ∈ S” each x outside S also counts, with the value 0, so in ℝ the supremum over a set S that is not the whole type is never below 0).</li>
+            <li>“(X, using Y)” is X computed with the structure Y (a ring, an order, …) given explicitly instead of the one Lean would find, and “(using Y: P)” is the claim P read with it.</li>
+            <li>a ++ b is the list a followed by the list b (their concatenation; papers often write ab).</li>
+            <li>On Booleans, a ∨ b, a ∧ b and ¬a are or, and and not (Lean's ||, && and !); ∨ and ∧ group to the left, so a ∨ b ∨ c is (a ∨ b) ∨ c.</li>
+            <li>On the web pages, sums and products are set as in a paper: ∑ with “x ∈ S” below it and then b is the sum of b over all x ∈ S (also over all elements x of S, members x of S or pairs x in S); ∑ with “j = 0” below it and m above it is the sum over all j ∈ {0, …, m} or j ∈ {0, 1, …, m}; ∏ is the same for products. Pointing at the sign shows the range in words. b is the term right after the range (a single term, or a bracketed one). The brackets around a sum or product are left out when it is followed by nothing, a relation sign, a comma, a closing bracket or a word other than “if”, “otherwise” and “in”.</li>
+            <li>“For all sufficiently large y ∈ ℝ, …” means that there is y₀ such that … holds for every y ≥ y₀.</li>
+            <li>“For infinitely many n ∈ ℕ, …” (Lean's ∃ᶠ n in atTop) means that … holds for infinitely many natural numbers n. It is written only over ℕ: over ℤ, ℚ or ℝ, Lean's ∃ᶠ x in atTop says that … holds for arbitrarily large x, which is not the same (x &lt; 0 holds for infinitely many integers x, but not for arbitrarily large ones).</li>
+            <li>“For almost every x ∈ T under μ, P” (Lean's ∀ᵐ x ∂μ, P) means that the x for which P fails lie in a set of μ-measure 0; it says nothing about whether the set where P holds is measurable.</li>
+            <li>“a = o(b) as x → ∞ in ℕ” (Lean's a =o[atTop] b, for x in ℕ, ℤ, ℚ or ℝ) means that for every ε &gt; 0, ‖a‖ ≤ ε ‖b‖ for all sufficiently large x (in ℤ, ℚ and ℝ: as x → +∞); here “=” and o( ) are notation, not an equation and not a function o (no variable is named o). It is not “a / b → 0”, which differs where b = 0.</li>
+            <li>“b → ∞ as x → ∞ in ℕ” (Lean's Tendsto (x ↦ b) atTop atTop) means that b exceeds every bound for all sufficiently large x; where b's type has a largest element ⊤ (such as [0, ∞]), it means that b = ⊤ for all sufficiently large x.</li>
+            <li>“The constant function c” sends every argument to c; its domain is the one the context needs.</li>
+            <li>“(f with a sent to b)” is the function that agrees with f except that it sends a to b.</li>
+            <li>“(f applied n times to x)” is f(f(… f(x) …)) with n applications of f (x itself for n = 0).</li>
+            <li>[0, 1, …, n − 1] is the list of the natural numbers below n in increasing order (empty for n = 0).</li>
+            <li>“the list of b for the entries x of xs” is the list of the values b, one for each entry x of the list xs, in the same order.</li>
+            <li>the first and second components of a pair (u, v) are u and v.</li>
+            </ul>
+          </section>
+          <section id="cases" aria-labelledby="cases-title">
+            <h2 id="cases-title">Case analyses</h2>
+            <ul>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not; when b is itself a case analysis it reads “(a if P, and otherwise (…))”.</li>
+            <li>On the web pages, an equation whose right side is a case analysis is set as cases, one per line after a brace, as in a paper: it is the same text without the brackets and the “, and”.</li>
+            <li>A formula that is a whole sentence leaves out the brackets around the whole right side of its relation (not a pair (a, b) or a typed term (x : T)), which then reaches to the end of the sentence.</li>
+            <li>“(<em>true</em> if P, and <em>false</em> otherwise)” is Lean's decide P.</li>
+            <li>“t = <em>true</em> exactly when P” says that the Boolean t is <em>true</em> if P holds and <em>false</em> if it does not (t = decide P). A condition P that is not a single relation or label is bracketed.</li>
+            <li>“the maximum of v over all x (and y, …) such that P, or 0 if there is none” is a natural number: the largest value of v over the x with P, and 0 when no x has P (Lean's Finset.sup over the whole type of (v if P, and 0 otherwise)). A condition P that is not a single relation or label is bracketed, so the “, or 0 …” never belongs to it.</li>
+            <li>“(v₁ if t = p₁, and v₂ if t = p₂)” is a case analysis of t (Lean's match): the variables of each pattern pᵢ are new, except those already in scope (such as the parameters of t's type), which are the existing ones, and no value of t has two of the patterns. “… and v in all other cases” ends such a case analysis with the value for every t that has none of the patterns before.</li>
+            <li>“(v, where t = p)” takes t apart by its one pattern p.</li>
+            <li>“The maximum of g(x) over all x ∈ s” (or over all x of a finite type) is Lean's Finset.sup: the largest value in a linear order such as ℕ, the least upper bound in a lattice, and the least element (0 for ℕ) if there are no values. “The minimum” is Finset.inf, the same with the smallest value and the greatest element.</li>
+            <li>“The number of x ∈ T such that P” counts the elements of the finite type T with P.</li>
+            <li>“(v if b is the entry of xs at position k, and w if xs has no entry at position k)” is v when xs (a list, say) has an entry at position k, with b that entry (b is new), and w when k is past its end (Lean's match on xs[k]?). Positions count from 0: a list of length n has its entries at positions 0, …, n − 1.</li>
+            <li>A new variable never has the name of a variable already in scope.</li>
+            </ul>
+          </section>
+          <section id="types" aria-labelledby="types-title">
+            <h2 id="types-title">Types, structures and inductive definitions</h2>
+            <ul>
+            <li>“Let I be a finite type” introduces a type with the finite set of all its elements (Lean's Fintype), which Lean supplies by itself when the theorem is used.</li>
+            <li>“Let K be a finite type with decidable equality” adds that equality on K can be decided.</li>
+            <li>“Let F be a type that is a <em>field</em>”, “Let Γ be a finite type that is <em>inhabited</em>”, “Assume the fact that d is <em>nat prime</em>” and “Assume that V is a <em>normed add comm group</em>” introduce a type with a structure, or state an assumption, that Lean supplies by itself when the theorem is used (instance arguments): F with Lean's field operations, V with its norm and addition. Logically they are assumptions like the others.</li>
+            <li>The entry of an inductive type of data lists what each of its constructors makes, one per item. Every element of the type is made in these ways only, by finitely many uses of them (by well-founded uses when a constructor takes a function into the type); different constructors, or one constructor with different arguments, make different elements. There, “X is a T” says that the constructor makes X, an element of T.</li>
+            <li>A type with only constructors without arguments is stated as the list of its elements, which are different.</li>
+            <li>The entry of a property defined inductively lists the ways it holds, one per item; it holds only in these ways, used finitely many times when a way assumes the property itself.</li>
+            <li>An element of a structure is its constructor applied to the values of its fields, so its fields determine it; “the <em>configuration</em> whose <em>state</em> is X and whose <em>input pos</em> is Y” is the element of the structure <em>configuration</em> that its constructor makes from X and Y: its field <em>state</em> is X and its field <em>input pos</em> is Y.</li>
+            <li>A structure's entry ends “Together, these make the T whose <em>state</em> is X and …”: from any values of its fields, introduced before, the constructor makes the element of T with these values. The assumptions before it are those of the structure's parameters and its proof and instance fields, which Lean supplies to the constructor; an instance field can carry data (an <em>inhabited</em> type fixes a default element), which is part of the element although the constructor's list does not show it.</li>
+            <li>Prop is the type of propositions: a function to Prop is a property.</li>
+            <li>A variable P that is a proposition, used as a claim, reads “P holds”.</li>
+            </ul>
+          </section>
+
+    </main>
+  </div>
+</body>
+</html>
