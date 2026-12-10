@@ -4,6 +4,8 @@ IR (Intermediate Representation) Tool reads a Lean statement and writes it in sh
 The Lean kernel checks every IR statement: the tool parses the
 English back, turns it into a Lean proposition, and the kernel compares that proposition with the original Lean theorem.
 
+![IR Tool demo showing a Lean theorem translated into English, parsed back into Lean, and checked by the Lean kernel](figures/ir-tool-demo.gif)
+
 ![Lean statement and IR statement, linked by the Lean kernel](figures/layers.svg)
 
 This project was developed by [Guanyang Wang](https://guanyangwang.github.io/) and [Peng Zhang](https://sites.google.com/site/pengzhang27182/).
@@ -36,6 +38,12 @@ The example also edits the first IR statement so that it swaps the two quantifie
 text as `one_for_all`. It accepts the same text as `one_for_each`, because that is what the text says.
 
 Run `examples/first/run.sh` to see all of this. It takes about two minutes, once the tools of [Install](#install) are there.
+
+## Other examples
+
+- [Sensitivity by OpenAI](https://pengzhang91.github.io/lean-ir-tool/examples/sensitivity/Web/index.html)
+- [Feige's 1/e conjecture](https://pengzhang91.github.io/lean-ir-tool/examples/feige/Web/index.html)
+- [GenLimitLib](https://pengzhang91.github.io/generation-in-the-limit-lib/IRStatement/)
 
 ## Where IR is useful
 
