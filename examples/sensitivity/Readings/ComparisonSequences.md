@@ -8,7 +8,7 @@ Let ε and L be real numbers.
 
 Then *first comparison sequence*(ε, L, 0) = L.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L21) · `OAI.Paper320.comparisonU_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L21) · `OAI.Paper320.comparisonU_zero`
 
 ## `comparisonV_zero`
 
@@ -16,7 +16,7 @@ Let ε and L be real numbers.
 
 Then *second comparison sequence*(ε, L, 0) = 0.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L22) · `OAI.Paper320.comparisonV_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L22) · `OAI.Paper320.comparisonV_zero`
 
 ## `comparisonU_succ`
 
@@ -24,7 +24,7 @@ Let ε and L be real numbers. Let n ∈ ℕ.
 
 Then *first comparison sequence*(ε, L, n + 1) = (1 + ε) · *first comparison sequence*(ε, L, n) + 3 · *second comparison sequence*(ε, L, n).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L23) · `OAI.Paper320.comparisonU_succ`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L23) · `OAI.Paper320.comparisonU_succ`
 
 ## `comparisonV_succ`
 
@@ -32,7 +32,7 @@ Let ε and L be real numbers. Let n ∈ ℕ.
 
 Then *second comparison sequence*(ε, L, n + 1) = ε · *first comparison sequence*(ε, L, n) + 3 · *second comparison sequence*(ε, L, n).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L25) · `OAI.Paper320.comparisonV_succ`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L25) · `OAI.Paper320.comparisonV_succ`
 
 ## `comparison_nonneg`
 
@@ -44,7 +44,7 @@ Let n ∈ ℕ.
 
 Then 0 ≤ *first comparison sequence*(ε, L, n) and 0 ≤ *second comparison sequence*(ε, L, n).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L28) · `OAI.Paper320.comparison_nonneg`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L28) · `OAI.Paper320.comparison_nonneg`
 
 ## `profiles_le_comparison`
 
@@ -56,7 +56,7 @@ Let n ∈ ℕ with n ≤ d.
 
 Then u(n) ≤ *first comparison sequence*(ε, L, n) and v(n) ≤ *second comparison sequence*(ε, L, n).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L37) · `OAI.Paper320.profiles_le_comparison`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L37) · `OAI.Paper320.profiles_le_comparison`
 
 ## `comparison_bounds`
 
@@ -68,7 +68,7 @@ Let n ∈ ℕ with n ≤ d.
 
 Then *first comparison sequence*(ε, L, n) ≤ 2 · L and *second comparison sequence*(ε, L, n) ≤ ε · L · (3<sup>n</sup> − 1).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L57) · `OAI.Paper320.comparison_bounds`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L57) · `OAI.Paper320.comparison_bounds`
 
 ## `comparisonU_sum`
 
@@ -76,7 +76,7 @@ Let ε and L be real numbers. Let n ∈ ℕ.
 
 Then *first comparison sequence*(ε, L, n) = L + (the sum of (ε · *first comparison sequence*(ε, L, j) + 3 · *second comparison sequence*(ε, L, j)) over all j ∈ {0, 1, …, n − 1}).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L67) · `OAI.Paper320.comparisonU_sum`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L67) · `OAI.Paper320.comparisonU_sum`
 
 ## `geometric_sum_sub_one`
 
@@ -84,7 +84,7 @@ Let n ∈ ℕ.
 
 Then in ℝ, (the sum of (3<sup>j</sup> − 1) over all j ∈ {0, 1, …, n − 1}) = (3<sup>n</sup> − 1) / 2 − n.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L76) · `OAI.Paper320.geometric_sum_sub_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L76) · `OAI.Paper320.geometric_sum_sub_one`
 
 ## `comparisonU_sum_bound`
 
@@ -94,7 +94,7 @@ Suppose that 0 ≤ ε. Suppose that 0 ≤ L. Suppose that ε · 3<sup>d + 1</sup
 
 Then *first comparison sequence*(ε, L, n) ≤ L + 2 · ε · L · n + 3 · ε · L · (the sum of (3<sup>j</sup> − 1) over all j ∈ {0, 1, …, n − 1}).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L85) · `OAI.Paper320.comparisonU_sum_bound`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L85) · `OAI.Paper320.comparisonU_sum_bound`
 
 ## `comparisonU_refined`
 
@@ -104,7 +104,7 @@ Suppose that 0 ≤ ε. Suppose that 0 ≤ L. Suppose that ε · 3<sup>d + 1</sup
 
 Then *first comparison sequence*(ε, L, n) ≤ L + ε · L · ((3 / 2) · (3<sup>n</sup> − 1) − n).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L106) · `OAI.Paper320.comparisonU_refined`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L106) · `OAI.Paper320.comparisonU_refined`
 
 ## `refined_error_lt_one`
 
@@ -114,7 +114,7 @@ Suppose that 0 ≤ ε. Suppose that ε · 3<sup>d + 1</sup> ≤ 2.
 
 Then ε · ((3 / 2) · (3<sup>n</sup> − 1) − n) < 1.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L113) · `OAI.Paper320.refined_error_lt_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L113) · `OAI.Paper320.refined_error_lt_one`
 
 ## `comparisonU_lt_two`
 
@@ -124,11 +124,11 @@ Suppose that 0 ≤ ε. Suppose that 0 < L. Suppose that ε · 3<sup>d + 1</sup> 
 
 Then *first comparison sequence*(ε, L, n) < 2 · L.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L125) · `OAI.Paper320.comparisonU_lt_two`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L125) · `OAI.Paper320.comparisonU_lt_two`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

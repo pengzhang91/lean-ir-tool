@@ -17,7 +17,7 @@ All of the following hold:
 - ((p₁, p₂) ↦ the property q ↦ *Cartesian product*(C(p₁), D(p₂)) is *disjoint* from *Cartesian product*(C((the first component of q)), D((the second component of q)))) *holds pairwise*.
 - *block composition*(f, g, *flip*((the constant function *false*), *Cartesian product*(C((the first component of p)), D((the second component of p))))) ≠ *block composition*(f, g, (the constant function *false*)) for every pair p in K × L.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/CompositionFamilies.lean#L14) · `OAI.Paper320.compose_block_family`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/CompositionFamilies.lean#L14) · `OAI.Paper320.compose_block_family`
 
 ## `compose_block_family_card`
 
@@ -31,11 +31,11 @@ Suppose that C(k) is *nonempty* for every element k of K. Suppose that D(l) is *
 
 Then (the number of elements of K) · (the number of elements of L) ≤ *local block sensitivity*(*block composition*(f, g), (the constant function *false*)).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/CompositionFamilies.lean#L40) · `OAI.Paper320.compose_block_family_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/CompositionFamilies.lean#L40) · `OAI.Paper320.compose_block_family_card`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

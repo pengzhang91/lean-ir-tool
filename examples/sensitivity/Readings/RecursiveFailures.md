@@ -18,7 +18,7 @@ The following are equivalent:
 - *failed target set*(F, x, i) = *empty set*.
 - Let c ∈ {0, …, r − 1}. Then F(*top element*(h), *child input*(x, i, c)) = *true*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L44) · `OAI.Paper320.targetFailures_empty_iff`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L44) · `OAI.Paper320.targetFailures_empty_iff`
 
 ## `gateFailures_empty_iff`
 
@@ -28,7 +28,7 @@ The following are equivalent:
 - *failed gate set*(T, label, F, q, x, i) = *empty set*.
 - Let j ∈ {0, …, k − 1}. Suppose that the *underlying digraph* of T has an *edge* from i to j. Then F(*reversed index*(q), *child input*(x, j, label(i, j))) = *false*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L50) · `OAI.Paper320.gateFailures_empty_iff`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L50) · `OAI.Paper320.gateFailures_empty_iff`
 
 ## `targetFailures_singleton`
 
@@ -40,7 +40,7 @@ Let i ∈ *target candidate set*(T, label, F, q, x).
 
 Then *failed target set*(F, x, i) = {*chosen failed target*(F, x, i)}.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L57) · `OAI.Paper320.targetFailures_singleton`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L57) · `OAI.Paper320.targetFailures_singleton`
 
 ## `gateFailures_singleton`
 
@@ -48,7 +48,7 @@ Then *failed target set*(F, x, i) = {*chosen failed target*(F, x, i)}.
 
 Then *failed gate set*(T, label, F, q, x, i) = {*chosen failed gate*(T, label, F, q, x, i)}.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L71) · `OAI.Paper320.gateFailures_singleton`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L71) · `OAI.Paper320.gateFailures_singleton`
 
 ## `targetCandidates_card`
 
@@ -62,7 +62,7 @@ Suppose that 0 < r.
 
 Then #*target candidate set*(T, the *labeling map* of A, F, q, x) < 16.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L85) · `OAI.Paper320.targetCandidates_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L85) · `OAI.Paper320.targetCandidates_card`
 
 ## `gateCandidates_neighbor`
 
@@ -76,7 +76,7 @@ Suppose that i ∈ *gate candidate set*(T, label, F, q, x). Suppose that j ∈ *
 
 Then j = *chosen failed gate*(T, label, F, q, x, i).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L97) · `OAI.Paper320.gateCandidates_neighbor`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L97) · `OAI.Paper320.gateCandidates_neighbor`
 
 ## `gateCandidates_card`
 
@@ -88,11 +88,11 @@ Let q ∈ {0, …, h − 1}. Let x be a function from ({0, …, k − 1} × {0, 
 
 Then #*gate candidate set*(T, label, F, q, x) ≤ 3.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L108) · `OAI.Paper320.gateCandidates_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveFailures.lean#L108) · `OAI.Paper320.gateCandidates_card`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *labeling map* of X” stands for *labeling map*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *labeling map* of X” stands for *labeling map*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

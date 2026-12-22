@@ -20,7 +20,7 @@ The following are equivalent:
 - A ∈ *labeling event*(T, v, m).
 - Let i and j be elements of {0, …, n − 1}. Suppose that the *underlying digraph* of T has an *edge* from v(i) to v(j). Then A((v(i), v(j))) = m(j).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L21) · `OAI.Paper320.Tournament.mem_labelingEvent_iff`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L21) · `OAI.Paper320.Tournament.mem_labelingEvent_iff`
 
 ## `labelingEvent_eq`
 
@@ -30,7 +30,7 @@ Suppose that v is injective.
 
 Then *labeling event*(T, v, m) = {A ∈ *full set* : A(p) = m(*chosen inverse*(v, (the second component of p))) for every p ∈ *internal edge set*(T, *image*(v, *full set*))}.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L26) · `OAI.Paper320.Tournament.labelingEvent_eq`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L26) · `OAI.Paper320.Tournament.labelingEvent_eq`
 
 ## `card_labelingEvent`
 
@@ -38,17 +38,17 @@ Then *labeling event*(T, v, m) = {A ∈ *full set* : A(p) = m(*chosen inverse*(v
 
 Suppose that v is injective.
 
-Then #*labeling event*(T, v, m) = r<sup>((k · k) − *binomial coefficient*(n, 2))₊</sup>.
+Then #*labeling event*(T, v, m) = r<sup>(k · k − (n choose 2))₊</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L36) · `OAI.Paper320.Tournament.card_labelingEvent`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L36) · `OAI.Paper320.Tournament.card_labelingEvent`
 
 ## `card_labelingEvent_le`
 
 *Setting A.*
 
-Then #*labeling event*(T, v, m) ≤ r<sup>((k · k) − *binomial coefficient*(n, 2))₊</sup>.
+Then #*labeling event*(T, v, m) ≤ r<sup>(k · k − (n choose 2))₊</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L49) · `OAI.Paper320.Tournament.card_labelingEvent_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L49) · `OAI.Paper320.Tournament.card_labelingEvent_le`
 
 ## `labelingEvent_subset_bad`
 
@@ -56,23 +56,22 @@ Let k, r and n be natural numbers. Let T be an element of *tournament*(k). Let v
 
 Then *labeling event*(T, v, m) ≤ *union of labeling events*(T, n, r).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L59) · `OAI.Paper320.Tournament.labelingEvent_subset_bad`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L59) · `OAI.Paper320.Tournament.labelingEvent_subset_bad`
 
 ## `card_badLabelings_le`
 
 Let k, r and n be natural numbers. Let T be an element of *tournament*(k). Assume that n is a *nonzero number*.
 
-Then #*union of labeling events*(T, n, r) ≤ k<sup>n</sup> · r<sup>n</sup> · r<sup>((k · k) − *binomial coefficient*(n, 2))₊</sup>.
+Then #*union of labeling events*(T, n, r) ≤ k<sup>n</sup> · r<sup>n</sup> · r<sup>(k · k − (n choose 2))₊</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L65) · `OAI.Paper320.Tournament.card_badLabelings_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L65) · `OAI.Paper320.Tournament.card_badLabelings_le`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|
-| *binomial coefficient* | `Nat.choose` |
 | *chosen inverse* | `Function.invFun` |
 | *edge* | `Digraph.Adj` |
 | *full set* | `Finset.univ` |

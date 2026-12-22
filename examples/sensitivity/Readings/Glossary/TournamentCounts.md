@@ -8,7 +8,7 @@ Let k ∈ ℕ. Let T be an element of *tournament*(k). Let I be a finite set of 
 
 By definition, *internal edge set*(T, I) = {p ∈ *Cartesian product*(I, I) : the *underlying digraph* of T has an *edge* from (the first component of p) to (the second component of p)}.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/TournamentCounts.lean#L16) · `OAI.Paper320.Tournament.internalEdges`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/TournamentCounts.lean#L16) · `OAI.Paper320.Tournament.internalEdges`
 
 ## *tournament*
 
@@ -18,19 +18,19 @@ Suppose that for every i ∈ {0, …, k − 1}, G does not have an *edge* from i
 
 Together, these make the element of *tournament*(k) whose *underlying digraph* is G.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
 
 ## *underlying digraph*
 
 *underlying digraph* is a field of *tournament*: the entry of *tournament* states its value on each element.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
 
 ## *mk*
 
 *mk* is the constructor of *tournament*: the entry of *tournament* states what it takes and what it makes.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
 
 ## Labels
 

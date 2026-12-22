@@ -1,6 +1,6 @@
 """Compare two rounds' reviews by dimension (review2.json), correcting for the reviewers' drift.
 
-    python3 drift.py round-7/tcs round-8/tcs
+    python3 drift.py round-7/my-project round-8/my-project
 
 Items are matched by page, kind and constant. The drift is the mean change on the items whose text did not change; a
 changed item's relative change is its change minus the drift. Changed items are split into readings and pointer entries

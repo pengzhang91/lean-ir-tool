@@ -8,7 +8,7 @@ Let I and C be finite types. Assume that C is *nonempty*. Let centers be a funct
 
 By definition, *distance to nearest center*(centers, x) = *minimum over*(*full set*, (c ↦ *Hamming distance*(x, centers(c)))).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L133) · `OAI.Paper320.nearestDistance`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L133) · `OAI.Paper320.nearestDistance`
 
 ## *flip*
 
@@ -16,7 +16,7 @@ Let I be a type. Let x be a function from I to Bool. Let B be a finite set of el
 
 By definition, *flip*(x, B, i) = (¬x(i) if i ∈ B, and x(i) otherwise).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Model.lean#L13) · `OAI.Paper320.flip`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Model.lean#L13) · `OAI.Paper320.flip`
 
 ## *Hamming ball indicator*
 
@@ -24,7 +24,7 @@ Let I and C be finite types. Let centers be a function from C and I to Bool. Let
 
 By definition, *Hamming ball indicator*(centers, R, x) = *true* exactly when (there is an element c of C such that *Hamming distance*(x, centers(c)) ≤ R).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L50) · `OAI.Paper320.ballPredicate`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L50) · `OAI.Paper320.ballPredicate`
 
 ## *local sensitivity*
 
@@ -32,7 +32,7 @@ Let I be a finite type. Let f be a function from (I → Bool) to Bool. Let x be 
 
 By definition, *local sensitivity*(f, x) = (the number of elements i of I such that f(*flip*(x, {i})) ≠ f(x)).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Model.lean#L17) · `OAI.Paper320.sensitivityAt`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Model.lean#L17) · `OAI.Paper320.sensitivityAt`
 
 ## Labels
 

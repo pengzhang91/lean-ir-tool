@@ -118,6 +118,10 @@ details > .source { padding-top:.4rem; }
 .ir-setting:target, .definition:target { background:#fbfaf3; }
 .reading details.full { margin:.5rem 0 .2rem; font-size:.95rem; }
 .reading details.full .reading { padding-left:0; }
+/* An item of an inductive type's entry: its constructor's name and the project's description, shown, not read. */
+.reading .rule { display:block; margin-bottom:.15rem; font-size:.9rem; color:var(--muted, #5f6368); }
+.reading .rule code { font-size:.9rem; color:inherit; background:none; padding:0; }
+.reading .rule .rule-note { font-style:italic; }
 .decisions { list-style:none; padding:0; margin:0; }
 .decisions > li { padding:.45rem 0; }
 .decisions > li p { margin:0 0 .25rem; }

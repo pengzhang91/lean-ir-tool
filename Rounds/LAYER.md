@@ -48,7 +48,9 @@ in one project a quarter of the proposed frames were refused):
   later ones), before the row without a page. The plural is made from the head word, the word before the first
   preposition (*methods of presentation*, *multiclass hypotheses*); the `plural` column gives it where that is wrong.
 - A display name is one word: letters and digits, Unicode subscripts (₁, ₘ, ₐ; there is no subscript for most
-  letters, such as g or C), a final '; not ⋆, ^, _, and not a reserved name (a, i, n, c, it, …).
+  letters, such as g or C), a final '; not ⋆, ^, _, not a reserved name (a, i, n, c, it, …), and not a Greek letter
+  that an opened namespace of Mathlib makes notation (π, φ, θ, ψ, μ, σ, ζ, ω, Ω, Λ: Lean reads π back as Real.pi
+  under `open Real`; `checkrows.py` refuses them).
 - A label row and a frame row of one constant are **one change**: propose, check, audit and drop them together.
 - Rows of `Labels.tsv`, `Frames.tsv` and `Over.tsv` end with `reviewed by`, which only the person fills in (a name and
   the row's digest, from `RULE-CARDS.md`); a proposal leaves it empty, and a changed row is unsigned again.

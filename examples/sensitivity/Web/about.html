@@ -23,16 +23,22 @@ href="https://github.com/openai/math/blob/main/lean/docs/132.md">its
 Lean page</a>), <code>lean/OAI/Combinatorics/Sensitivity</code> at
 commit 3344da5: 268 theorems on 49 pages, one page per file of the
 proof, in IR. The Lean kernel checks each reading. The project's words
-were chosen in rounds (the tool's <code>Rounds/README.md</code>).</p>
+were chosen in rounds (the tool's <code>Rounds/README.md</code>). To
+build it again, put a Lean project with Mathlib d13f23b and
+openai/math's <code>lean/OAI</code> at commit 3344da5 in
+<code>examples/lean/</code>, build it, and run the commands of the
+tool's README from this folder; <code>python3 adapter.py --check</code>
+should find the 49 pages and 268 declarations of
+<code>Tables/</code>.</p>
 <p><strong>Tool version.</strong> The readings were made with ir-tool
-v0.1 and tool changes that are not yet in a release, made in rounds 4–6
-of this project's rounds test: 14 new grammar rules, for filters, maxima
-with a condition, Boolean definitions by cases, lists of conditions, and
-comparisons and limits "in ℝ".</p>
-<p><strong>Signatures.</strong> The core rules of ir-tool v0.1 are all
-reviewed by the author. What is particular to this project is not signed
-yet: the 14 new rules (approved by an LLM audit) and the project's words
-(87 labels and 12 frames).</p>
+v0.2. The version of this example in the v0.1 release, kept under the
+tag v0.1, was made with v0.1 and 14 grammar rules that were not yet in a
+release: for filters, maxima with a condition, Boolean definitions by
+cases, lists of conditions, and comparisons and limits "in ℝ". They are
+part of v0.2.</p>
+<p><strong>Signatures.</strong> The core rules of ir-tool v0.2, the 14
+above among them, are all reviewed by the author. Not signed yet: the
+project's words (87 labels and 12 frames).</p>
 
     </main>
   </div>

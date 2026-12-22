@@ -6,11 +6,12 @@ Run from the project's folder (the one with ir.toml):
     python3 path/to/ir-tool/Rounds/plan.py apply ROUND   # after the person's edits: drops the rows of unticked changes
 
 A change is one constant's label words and frame (L…), one page's display names (N-page), or one page's decisions to
-unfold or keep (U-page). The audit's latest verdict on a label or frame (ROUND/project-audit*.json, matched to the
-constant by the headings "## Rk. `constant`" of ROUND/project-changes*.md) is shown; a rejected change starts
-unticked. `apply` keeps the proposed rows in ROUND/<table>-rows.planned.tsv, writes the rows of the ticked changes to
-ROUND/<table>-rows.tsv, and copies what the person wrote under "Your changes and comments" to ROUND/person.md: the
-next step turns it into rows, checks them (checkrows.py) and has them audited before the round is built.
+unfold or keep (U-page). The audit's latest verdict on each (ROUND/project-audit*.json, matched by the headings
+"## C1: `constant`" and "## C2: display names on page P" of the ROUND/project-changes*.md it audited) is shown; only
+an approved change starts ticked. `apply` keeps the proposed rows in ROUND/<table>-rows.planned.tsv, writes the rows
+of the ticked changes to ROUND/<table>-rows.tsv, and copies what the person wrote under "Your changes and comments"
+to ROUND/person.md: the next step turns it into rows, checks them (checkrows.py) and has them audited before the
+round is built.
 """
 import json
 import re
@@ -26,17 +27,31 @@ YOURS = "## Your changes and comments"
 
 
 def verdicts(round_dir):
-    """{constant: (verdict, reason)} from the round's audits, the latest audit of a change winning."""
-    ids = {}
-    for f in sorted(round_dir.glob("project-changes*.md"), key=lambda f: (len(f.name), f.name)):
-        ids.update(dict(re.findall(r"^## (R[\w.]+)\. `([^`]+)`", f.read_text(), re.M)))
+    """{constant or ("names", page): (verdict, reason)} from the round's audits, the latest audit of a change winning.
+    The changes are those of changes.py, "## C1: `constant`" and "## C2: display names on page P" (page "" for
+    "(every page)"); each file's ids hold for the audits of that file only, so the ids are read file by file."""
     out = {}
-    for f in sorted(round_dir.glob("project-audit*.json"), key=lambda f: (len(f.name), f.name)):  # first audit first
-        for k, v in json.loads(f.read_text()).items():
-            k = k if k.startswith("R") else "R" + k
+    # First audit first; the parts of an audit split by split.py are in its merged file.
+    for f in sorted(round_dir.glob("project-changes*.md"), key=lambda f: (len(f.name), f.name)):
+        if "-part-" in f.name:
+            continue
+        text = f.read_text()
+        ids = {k: c for k, c in re.findall(r"^## (C\d+): `([^`]+)`", text, re.M)}
+        ids |= {k: ("names", "" if p == "(every page)" else p)
+                for k, p in re.findall(r"^## (C\d+): display names on page (.+)$", text, re.M)}
+        audit = f.with_name(f.name.replace("project-changes", "project-audit").replace(".md", ".json"))
+        if not audit.exists():
+            continue
+        for k, v in json.loads(audit.read_text()).items():
+            k = k if k.startswith("C") else "C" + k
             if k in ids:
                 out[ids[k]] = (v.get("verdict", ""), v.get("reasons", "") if v.get("verdict") == "reject" else v.get("note", ""))
     return out
+
+
+def tick(verdict):
+    """Ticked only when the audit approved the change: a rejected change, and one without a verdict, start unticked."""
+    return "x" if verdict.startswith("approve") else " "
 
 
 def rows(round_dir, stem):
@@ -62,8 +77,8 @@ def make(round_dir):
                 + (f" (plural *{r['plural']}*)" if r.get("plural") else "") for r in labels.get(c, [])] + \
                ([f"frame “{frames[c]['frame']}”"] if c in frames else [])
         verdict, why = seen.get(c, ("not audited", ""))
-        tick = " " if verdict == "reject" else "x"
-        lines.append(f"- [{tick}] {cid} `{c}`: {'; '.join(what)}. Audit: {verdict}" + (f" ({why[:200]})" if why else "") + ".")
+        lines.append(f"- [{tick(verdict)}] {cid} `{c}`: {'; '.join(what)}. Audit: {verdict}"
+                     + (f" ({why[:200]})" if why else "") + ".")
     for stem, prefix, title in (("renaming", "N", "Display names (one page each)"),
                                 ("unfolding", "U", "Unfold or keep (one page each)")):
         by_page = {}
@@ -76,10 +91,14 @@ def make(round_dir):
             changes[cid] = {stem: [page]}
             if stem == "renaming":
                 desc = "; ".join(f"{r['display name']} for {r['Lean name']}" for r in rs)
+                verdict = seen.get(("names", page), ("not audited", ""))[0]
             else:
                 unfold = [r["constant"].rsplit(".", 1)[-1] for r in rs if r["decision"] == "unfold"]
                 desc = (f"unfold {', '.join(unfold)}; " if unfold else "") + f"keep {len(rs) - len(unfold)}"
-            lines.append(f"- [x] {cid} {page}: {desc}")
+                # A page's decisions go ahead together: approved only when the audit approved each of them.
+                each = [seen.get(r["constant"], ("not audited", ""))[0] for r in rs]
+                verdict = next((v for v in each if not v.startswith("approve")), each[0])
+            lines.append(f"- [{tick(verdict)}] {cid} {page}: {desc}. Audit: {verdict}.")
     lines += ["", YOURS, "", ""]
     (round_dir / "plan.md").write_text("\n".join(lines))
     (round_dir / "plan.json").write_text(json.dumps(changes, indent=1))

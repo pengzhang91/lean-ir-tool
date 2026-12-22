@@ -9,12 +9,19 @@ concrete IRLean of IR = {
     -- s: arguments of an application; c: the same, separated by commas, for a list literal.
     Args = {s, c : Str} ;
     Binds = Str ;
+    -- ex: the conditions after ∃ x, as ∃ (_ : P), …; all: after ∀ x, as ∀ (_ : P), ….
+    Conds = {ex, all : Str} ;
+    -- A comparison without its left side: the relation and the right side apart, for a chain a < b ≤ c.
+    Cmp = {op, b : Str} ;
+    -- s: the conjunction of the comparisons; c: the comparison that each variable makes.
+    Each = {s : Str ; c : {op, b : Str}} ;
     -- A predicate is its application with a hole for the subject: lhs ++ subject ++ rhs.
     Pred = {lhs, rhs : Str} ;
     TyUs = Str ;
     Doms = Str ;
-    -- A pattern is the λs that take its components, around the body: Function.uncurry for each pair.
-    Pat = {opening, closing : Str} ;
+    -- A pattern is the λs that take its components, around the body: Function.uncurry for each pair; s is the pattern
+    -- itself, (a, b, c), and tail, for the second part of a pair, its parts without brackets (v0.2).
+    Pat = {opening, closing, s, tail : Str} ;
   oper
     par : Str -> Str = \s -> "(" ++ s ++ ")" ;
     hyp : Str -> Str -> Str = \p,d -> "∀ ( _ :" ++ p ++ ") ," ++ d ;
@@ -28,6 +35,9 @@ concrete IRLean of IR = {
     TwoTyU x u y v = "(" ++ x ++ ":" ++ "Type" ++ u ++ ")" ++ "(" ++ y ++ ":" ++ "Type" ++ v ++ ")" ;
     MoreTyU x u r = "(" ++ x ++ ":" ++ "Type" ++ u ++ ")" ++ r ;
     LetTyWith x t p d = "∀ (" ++ x ++ ":" ++ t ++ ") ," ++ hyp p d ;
+    -- The equation's type is written, so that the λ's variables take their types from f's.
+    LetFunDef f t xs b d = "∀ (" ++ f ++ ":" ++ t ++ ") ," ++ hyp ("@Eq" ++ t ++ f ++ par ("fun" ++ xs.sp ++ "=>" ++ b)) d ;
+    CallIf g x t q d = "∀ (" ++ g ++ ": (" ++ t ++ "→ Prop ) ) ," ++ hyp ("∀ (" ++ x ++ ":" ++ t ++ ") ," ++ par (g ++ x ++ "↔" ++ q)) d ;
     LetIn x a d = "∀" ++ x ++ "∈" ++ a ++ "," ++ d ;
     LetInWith x a p d = "∀" ++ x ++ "∈" ++ a ++ "," ++ hyp p d ;
     -- "Let t ≥ T" binds a natural number.
@@ -74,6 +84,13 @@ concrete IRLean of IR = {
     ExactlyOne p q = par (par p ++ "∧ ¬" ++ par q) ++ "∨" ++ par ("¬" ++ par p ++ "∧" ++ par q) ;
     ByDefinitionThen p d = par p ++ "↔" ++ par d ;
     ByDefinitionConcl c = c ;
+    ByDefinitionMax t x xs v = par (t ++ "= ( Finset.sup Finset.univ ( fun" ++ x ++ "=> if ir_h :" ++ par xs ++ "then" ++ v
+                                    ++ "else ( 0 : Nat ) ) )") ;
+    ByDefinitionMax2 t x y xs v = par (t ++ "= ( Finset.sup Finset.univ ( fun" ++ x ++ "=> Finset.sup Finset.univ ( fun"
+                                       ++ y ++ "=> if ir_h :" ++ par xs ++ "then" ++ v ++ "else ( 0 : Nat ) ) ) )") ;
+    ByDefinitionMax3 t x y z xs v = par (t ++ "= ( Finset.sup Finset.univ ( fun" ++ x ++ "=> Finset.sup Finset.univ ( fun"
+                                         ++ y ++ "=> Finset.sup Finset.univ ( fun" ++ z ++ "=> if ir_h :" ++ par xs
+                                         ++ "then" ++ v ++ "else ( 0 : Nat ) ) ) ) )") ;
     DefinedType a b = par (a ++ "=" ++ b) ;
     DefinedTypeArgs l xs b = par (par (l ++ xs.s) ++ "=" ++ b) ;
     OneItem o = o ;
@@ -108,6 +125,7 @@ concrete IRLean of IR = {
     MoreDoms a ds = a ++ "→" ++ ds ;
     TFunMany ds b = "(" ++ ds ++ "→" ++ b ++ ")" ;
     TProd a b = "(" ++ a ++ "×" ++ b ++ ")" ;
+    TTuple a b c = "(" ++ a ++ "× (" ++ b ++ "×" ++ c ++ "))" ;
     TSum a b = "(" ++ a ++ "⊕" ++ b ++ ")" ;
     TEmbed a b = "(" ++ a ++ "↪" ++ b ++ ")" ;
     TLbl l = l ;
@@ -144,9 +162,18 @@ concrete IRLean of IR = {
     -- Lean converts X to T where its type is another.
     As a t = par (a ++ ":" ++ t) ;
     Lam x b = par ("fun" ++ x ++ "=>" ++ b) ;
-    PVar x = {opening = "(fun" ++ x ++ "=>" ; closing = ")"} ;
-    PPair p q = {opening = "(Function.uncurry" ++ p.opening ++ q.opening ; closing = q.closing ++ p.closing ++ ")"} ;
+    PVar x = {opening = "(fun" ++ x ++ "=>" ; closing = ")" ; s = x ; tail = x} ;
+    PPair p q = {opening = "(Function.uncurry" ++ p.opening ++ q.opening ; closing = q.closing ++ p.closing ++ ")" ;
+                 s = "(" ++ p.s ++ "," ++ q.tail ++ ")" ; tail = p.s ++ "," ++ q.tail} ;
     LamPair p q b = "(Function.uncurry" ++ p.opening ++ q.opening ++ b ++ q.closing ++ p.closing ++ ")" ;
+    -- Mathlib's set-builder notation with a pattern is {x : T | match x with | (a, b) => P}; `fun (a, b) => P` is
+    -- fun x => match x with | (a, b) => P.
+    SetOfPat p q t c = "{ (" ++ p.s ++ "," ++ q.tail ++ ") :" ++ t ++ "|" ++ c ++ "}" ;
+    FilterSetPat p q a c = par ("Finset.filter ( fun (" ++ p.s ++ "," ++ q.tail ++ ") =>" ++ c ++ ")" ++ a) ;
+    LamPPat p q c = par ("fun (" ++ p.s ++ "," ++ q.tail ++ ") =>" ++ c) ;
+    WithPat p q t c = par ("match" ++ t ++ "with | (" ++ p.s ++ "," ++ q.tail ++ ") =>" ++ c) ;
+    IsLeastSuch a x t p = par ("IsLeast {" ++ x ++ ":" ++ t ++ "|" ++ p ++ "}" ++ a) ;
+    IsGreatestSuch a x t p = par ("IsGreatest {" ++ x ++ ":" ++ t ++ "|" ++ p ++ "}" ++ a) ;
     FieldVal x = x ;
     LamTy x t b = par ("fun (" ++ x ++ ":" ++ t ++ ") =>" ++ b) ;
     LamP x p = par ("fun" ++ x ++ "=>" ++ p) ;
@@ -157,6 +184,7 @@ concrete IRLean of IR = {
     SetOfOutside x t a p = "{" ++ x ++ ":" ++ t ++ "| (" ++ x ++ "∉" ++ a ++ ") ∧" ++ par p ++ "}" ;
     FilterSet i a p = par ("Finset.filter ( fun" ++ i ++ "=>" ++ p ++ ")" ++ a) ;
     Pair a b = "(" ++ a ++ "," ++ b ++ ")" ;
+    Tuple a b xs = "(" ++ a ++ "," ++ b ++ "," ++ xs.c ++ ")" ;
     UnitT = "()" ;
     ListNil = "[]" ;
     Univ = "Set.univ" ;
@@ -178,6 +206,12 @@ concrete IRLean of IR = {
     Lt = op "<" ;
     Ge = op "≥" ;
     Gt = op ">" ;
+    InEq t a b = op "=" (par (a ++ ":" ++ t)) (par (b ++ ":" ++ t)) ;
+    InNe t a b = op "≠" (par (a ++ ":" ++ t)) (par (b ++ ":" ++ t)) ;
+    InLe t a b = op "≤" (par (a ++ ":" ++ t)) (par (b ++ ":" ++ t)) ;
+    InLt t a b = op "<" (par (a ++ ":" ++ t)) (par (b ++ ":" ++ t)) ;
+    InGe t a b = op "≥" (par (a ++ ":" ++ t)) (par (b ++ ":" ++ t)) ;
+    InGt t a b = op ">" (par (a ++ ":" ++ t)) (par (b ++ ":" ++ t)) ;
     LengthAtLeast c n = par (n ++ "≤ List.length" ++ c) ;
     HasLength c n = par ("List.length" ++ c ++ "=" ++ n) ;
     IsPrefix p w = par ("List.IsPrefix" ++ p ++ w) ;
@@ -201,6 +235,8 @@ concrete IRLean of IR = {
                                 ++ "∧" ++ s) ;
     VarHolds f xs = par (f ++ xs.s) ;
     VarFails f xs = par ("¬" ++ par (f ++ xs.s)) ;
+    IsCalled g a = par (g ++ a) ;
+    IsNotCalled g a = par ("¬" ++ par (g ++ a)) ;
     VarProp v = v ;
     And p q = par (p ++ "∧" ++ q) ;
     AndThree p q r = par (par p ++ "∧" ++ par q ++ "∧" ++ par r) ;
@@ -227,6 +263,9 @@ concrete IRLean of IR = {
     Frequently x t p = par ("∃ᶠ (" ++ x ++ ":" ++ t ++ ") in Filter.atTop ," ++ p) ;
     Eventually x t p = par ("∀ᶠ (" ++ x ++ ":" ++ t ++ ") in Filter.atTop ," ++ p) ;
     TendstoTop x t b = par ("Filter.Tendsto ( fun (" ++ x ++ ":" ++ t ++ ") =>" ++ b ++ ") Filter.atTop Filter.atTop") ;
+    InTendstoTop u x t b = par ("Filter.Tendsto ( fun (" ++ x ++ ":" ++ t ++ ") => (" ++ b ++ ":" ++ u
+                                ++ ") ) Filter.atTop Filter.atTop") ;
+    TendstoNhdsTop x t b a = par ("Filter.Tendsto ( fun (" ++ x ++ ":" ++ t ++ ") =>" ++ b ++ ") Filter.atTop ( nhds" ++ a ++ ")") ;
     AlmostEvery x t m p = par ("Filter.Eventually ( fun (" ++ x ++ ":" ++ t ++ ") =>" ++ p ++ ") ( MeasureTheory.ae" ++ m ++ ")") ;
     LittleOTop x t a b = par ("Asymptotics.IsLittleO Filter.atTop ( fun (" ++ x ++ ":" ++ t ++ ") =>" ++ a ++ ") ( fun ("
                               ++ x ++ ":" ++ t ++ ") =>" ++ b ++ ")") ;
@@ -272,7 +311,17 @@ concrete IRLean of IR = {
     FinInf x s b = par ("Finset.inf" ++ s ++ "( fun" ++ x ++ "=>" ++ b ++ ")") ;
     FinSupAll x b = par ("Finset.sup Finset.univ ( fun" ++ x ++ "=>" ++ b ++ ")") ;
     FinInfAll x b = par ("Finset.inf Finset.univ ( fun" ++ x ++ "=>" ++ b ++ ")") ;
+    FinSupAllWhere x p b = par ("Finset.sup Finset.univ ( fun" ++ x ++ "=> if ir_h :" ++ p ++ "then" ++ b
+                                ++ "else ( 0 : Nat ) )") ;
+    FinSupAllWhere2 x y p b = par ("Finset.sup Finset.univ ( fun" ++ x ++ "=> Finset.sup Finset.univ ( fun" ++ y
+                                   ++ "=> if ir_h :" ++ p ++ "then" ++ b ++ "else ( 0 : Nat ) ) )") ;
+    FinSupAllWhere3 x y z p b = par ("Finset.sup Finset.univ ( fun" ++ x ++ "=> Finset.sup Finset.univ ( fun" ++ y
+                                     ++ "=> Finset.sup Finset.univ ( fun" ++ z ++ "=> if ir_h :" ++ p ++ "then" ++ b
+                                     ++ "else ( 0 : Nat ) ) ) )") ;
+    EqTrueWhen t p = par (t ++ "= ( if ir_h :" ++ p ++ "then Bool.true else Bool.false )") ;
     CardWhere x t p = par ("Finset.card ( Finset.filter ( fun (" ++ x ++ ":" ++ t ++ ") =>" ++ p ++ ") Finset.univ )") ;
+    CardWherePat a b t p = par ("Finset.card ( Finset.filter ( fun ( (" ++ a.s ++ "," ++ b.tail ++ ") :" ++ t ++ ") =>"
+                                ++ p ++ ") Finset.univ )") ;
     LetFinType x d = "∀ (" ++ x ++ ": Type _ ) [ Fintype" ++ x ++ "] ," ++ d ;
     LetFinTypeTwo x y d = "∀ (" ++ x ++ ": Type _ ) (" ++ y ++ ": Type _ ) [ Fintype" ++ x ++ "] [ Fintype" ++ y ++ "] ," ++ d ;
     LetTypeThat x c d = "∀ (" ++ x ++ ": Type _ ) [" ++ c ++ x ++ "] ," ++ d ;
@@ -309,5 +358,50 @@ concrete IRLean of IR = {
     MatchElse4 t c1 c2 c3 v = par ("match" ++ t ++ "with" ++ c1 ++ c2 ++ c3 ++ "|" ++ "_" ++ "=>" ++ v) ;
     MatchElse5 t c1 c2 c3 c4 v = par ("match" ++ t ++ "with" ++ c1 ++ c2 ++ c3 ++ c4 ++ "|" ++ "_" ++ "=>" ++ v) ;
     MatchElse6 t c1 c2 c3 c4 c5 v = par ("match" ++ t ++ "with" ++ c1 ++ c2 ++ c3 ++ c4 ++ c5 ++ "|" ++ "_" ++ "=>" ++ v) ;
+
+    -- v0.2.
+    TRat = "ℚ" ;
+    TNonnegReal = "NNReal" ;
+    TPosNat = "PNat" ;
+    LetTyBe x t v d = "∀ (" ++ x ++ ":" ++ t ++ ") ," ++ hyp ("@Eq" ++ t ++ x ++ par v) d ;
+    OneCond p = {ex = "∃ ( _ :" ++ p ++ ") ," ; all = "∀ ( _ :" ++ p ++ ") ,"} ;
+    MoreConds p cs = {ex = "∃ ( _ :" ++ p ++ ") ," ++ cs.ex ; all = "∀ ( _ :" ++ p ++ ") ," ++ cs.all} ;
+    ExistsWith x t cs p = par ("∃" ++ x ++ ":" ++ t ++ "," ++ cs.ex ++ p) ;
+    ExistsManyWith bs cs p = par (bs ++ cs.ex ++ p) ;
+    Floor x = par ("Int.floor" ++ x) ;
+    Ceil x = par ("Int.ceil" ++ x) ;
+    Factorial n = par ("Nat.factorial" ++ n) ;
+    Choose n k = par ("Nat.choose" ++ n ++ k) ;
+    Logb b x = par ("Real.logb" ++ b ++ x) ;
+    ImPart x = par ("Complex.im" ++ x) ;
+    IntervalCC a b = par ("Set.Icc" ++ a ++ b) ;
+    IntervalCO a b = par ("Set.Ico" ++ a ++ b) ;
+    IntervalOC a b = par ("Set.Ioc" ++ a ++ b) ;
+    IntervalOO a b = par ("Set.Ioo" ++ a ++ b) ;
+    SetLit a xs = "{" ++ a ++ "," ++ xs.c ++ "}" ;
+    Preimage f a = par ("Set.preimage" ++ f ++ a) ;
+    PolyEval x p = par ("Polynomial.eval" ++ x ++ p) ;
+    PolyCoeff p k = par ("Polynomial.coeff" ++ p ++ k) ;
+    PolyDeriv p = par ("Polynomial.derivative" ++ p) ;
+
+    -- Guarded quantifiers, shared comparisons and chains.
+    ForallWith x t cs p = par ("∀" ++ x ++ ":" ++ t ++ "," ++ cs.all ++ p) ;
+    CmpLt b = {op = "<" ; b = b} ;
+    CmpLe b = {op = "≤" ; b = b} ;
+    CmpGt b = {op = ">" ; b = b} ;
+    CmpGe b = {op = "≥" ; b = b} ;
+    CmpNe b = {op = "≠" ; b = b} ;
+    CmpMem b = {op = "∈" ; b = b} ;
+    -- x > 0 ∧ y > 0 ∧ z > 0, which ∧ groups to the right; EachAnd continues it: x > 0 ∧ y > 0 ∧ P.
+    EachTwo x y c = {s = op c.op x c.b ++ "∧" ++ op c.op y c.b ; c = c} ;
+    EachMore x e = {s = op e.c.op x e.c.b ++ "∧" ++ e.s ; c = e.c} ;
+    AllEach e = par e.s ;
+    EachAnd e p = par (e.s ++ "∧" ++ p) ;
+    Chain a c d = par (op c.op a c.b ++ "∧" ++ op d.op c.b d.b) ;
+    ChainAnd a c d p = par (op c.op a c.b ++ "∧" ++ op d.op c.b d.b ++ "∧" ++ p) ;
+    FinsetRangeUpTo m = par ("Finset.range" ++ par (m ++ "+ 1")) ;
+    ListRangeUpTo m = par ("List.range" ++ par (m ++ "+ 1")) ;
+    FinSumIcc x t a b f = par ("∑" ++ x ++ "∈" ++ "Finset.Icc" ++ par (a ++ ":" ++ t) ++ b ++ "," ++ f) ;
+    FinProdIcc x t a b f = par ("∏" ++ x ++ "∈" ++ "Finset.Icc" ++ par (a ++ ":" ++ t) ++ b ++ "," ++ f) ;
 
 }

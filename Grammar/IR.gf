@@ -8,7 +8,7 @@
 abstract IR = {
   flags startcat = Doc ;
   cat Doc ; Outline ; Concl ; Items ; Prop ; Term ; Args ; Ty ; TyArgs ;
-      Var ; Lbl ; Numeral ; Ref ; Names ; Binds ; ClassAdj ; Case ; Pred ; TyUs ; Pat ; Doms ; Val ; Made ;
+      Var ; Lbl ; Numeral ; Ref ; Names ; Binds ; ClassAdj ; Case ; Pred ; TyUs ; Pat ; Doms ; Val ; Made ; Conds ; Cmp ; Each ;
   fun
     Reading : Outline -> Doc ;
 
@@ -21,6 +21,12 @@ abstract IR = {
     TwoTyU : Var -> Var -> Var -> Var -> TyUs ;   -- two at least: one type is LetTy
     MoreTyU : Var -> Var -> TyUs -> TyUs ;
     LetTyWith : Var -> Ty -> Prop -> Outline -> Outline ;
+    -- "Let f be the function from ℝ to ℝ defined by f(x) = b.": ∀ (f : T), f = (fun x => b) → …, T a function or
+    -- sequence type with values that are data; the names are the λ's variables, one for each argument it takes.
+    LetFunDef : Var -> Ty -> Names -> Term -> Outline -> Outline ;
+    -- "Call a set S of integers good if Q.": ∀ (good : T → Prop), (∀ (S : T), good S ↔ Q) → …, good not in Q. The
+    -- property, its argument's name, the argument's type, Q. Afterwards good of one argument reads "X is good".
+    CallIf : Var -> Var -> Ty -> Prop -> Outline -> Outline ;
     LetIn : Var -> Term -> Outline -> Outline ;
     LetInWith : Var -> Term -> Prop -> Outline -> Outline ;
     LetGe : Var -> Term -> Outline -> Outline ;
@@ -72,6 +78,11 @@ abstract IR = {
     ByDefinitionThen : Prop -> Outline -> Outline ;
     -- A definition's own claim, opened by "By definition," (the glossary): after its parameters, or on its own.
     ByDefinitionConcl : Concl -> Outline ;
+    -- A definition X = (FinSupAllWhere…) whose condition has two or more conjuncts: "By definition, X is the maximum
+    -- of v over all x with the following properties, or 0 if they hold for no x:" and one bullet per conjunct.
+    ByDefinitionMax : Term -> Var -> Items -> Term -> Outline ;
+    ByDefinitionMax2 : Term -> Var -> Var -> Items -> Term -> Outline ;
+    ByDefinitionMax3 : Term -> Var -> Var -> Var -> Items -> Term -> Outline ;
     Obtain : Ty -> Outline ;
     -- A structure's entry: its constructor with the fields' labels (Glossary.lean), read “Together, these make the T
     -- whose *f* is x and whose *g* is y.” Made is only what a constructor-by-fields rule (sf_, generated per reading)
@@ -103,6 +114,7 @@ abstract IR = {
     TZeroToInfinity : Ty ;
     TFinUpTo : Term -> Ty ;
     TEquiv, TFun, TProd, TSum, TEmbed : Ty -> Ty -> Ty ;
+    TTuple : Ty -> Ty -> Ty -> Ty ;   -- A × (B × C) written A × B × C, as in Lean
     TLbl : Lbl -> Ty ;
     -- A curried function type, A → B → C → D: "a function from A, B and C to D".
     TwoDoms : Ty -> Ty -> Doms ;
@@ -141,6 +153,17 @@ abstract IR = {
     PVar : Var -> Pat ;
     PPair : Pat -> Pat -> Pat ;
     LamPair : Pat -> Pat -> Term -> Term ;   -- a pair at the top: "(a, b) ↦ X" is not "a ↦ X"
+    -- A set, a finite set, a property or a claim by the components of a tuple (v0.2): Lean's `match x with | (a, b) =>
+    -- P` with one case whose pattern is a tuple of new variables, which every value of x matches. Like LamPair, each
+    -- takes the two parts of the pair at the top, so that one variable is never a pattern ({x ∈ T : P} is SetOfTy).
+    SetOfPat : Pat -> Pat -> Ty -> Prop -> Term ;       -- {(a, b, c) ∈ ℤ × ℤ × ℤ : P}
+    FilterSetPat : Pat -> Pat -> Term -> Prop -> Term ; -- {(a, b) ∈ s : P} for a finite s
+    LamPPat : Pat -> Pat -> Prop -> Term ;              -- the property (a, b) ↦ P
+    WithPat : Pat -> Pat -> Term -> Prop -> Prop ;      -- with (a, b) = t, P
+    CardWherePat : Pat -> Pat -> Ty -> Prop -> Term ;   -- the number of (a, b) ∈ T such that P
+    -- "a is the least x ∈ T such that P" (v0.2): IsLeast {x : T | P} a, which says that a is in the set and below
+    -- each of its elements, in T's order; likewise "the greatest".
+    IsLeastSuch, IsGreatestSuch : Term -> Var -> Ty -> Prop -> Prop ;
     -- A field's value in a constructor-by-fields rule (sf_, generated per reading): a category without parameters,
     -- so that a rule with k fields compiles to one rule, not one per bracket class of each value (10^k).
     FieldVal : Term -> Val ;
@@ -151,6 +174,7 @@ abstract IR = {
     SetOfOutside : Var -> Ty -> Term -> Prop -> Term ;
     FilterSet : Var -> Term -> Prop -> Term ;
     Pair : Term -> Term -> Term ;
+    Tuple : Term -> Term -> Args -> Term ;   -- (a, b, c) for (a, (b, c)), as in Lean
     UnitT, ListNil, Univ : Term ;
     ListOf : Args -> Term ;
     Elem : Term -> Term ;
@@ -161,6 +185,9 @@ abstract IR = {
     -- Propositions.
     Mem, NotMem, Sub, NotSub, LengthAtLeast, HasLength, IsPrefix : Term -> Term -> Prop ;
     Eq, Ne, Le, Lt, Ge, Gt : Term -> Term -> Prop ;
+    -- A relation in a type T that Lean would not find from its sides alone (numbers of ℕ converted to ℝ): "in ℝ,
+    -- a ≤ b", (a : T) ≤ (b : T), where Lean converts each number of the sides to T itself.
+    InEq, InNe, InLe, InLt, InGe, InGt : Ty -> Term -> Term -> Prop ;
     ValuesExactly, ValuesIn : Var -> Term -> Prop ;
     Injective : Var -> Prop ;
     InfiniteType : Term -> Prop ;
@@ -180,6 +207,7 @@ abstract IR = {
     PredsThen2 : Term -> Pred -> Pred -> Prop -> Prop ;
     PredsThen3 : Term -> Pred -> Pred -> Pred -> Prop -> Prop ;
     VarHolds, VarFails : Var -> Args -> Prop ;
+    IsCalled, IsNotCalled : Var -> Term -> Prop ;   -- "S is good", "S is not good": a property that CallIf named
     VarProp : Var -> Prop ;
     And, Or, Iff, Imp : Prop -> Prop -> Prop ;
     ImpNamed : Var -> Prop -> Prop -> Prop ;
@@ -196,6 +224,10 @@ abstract IR = {
     Frequently, Eventually : Var -> Ty -> Prop -> Prop ;
     -- Filter.Tendsto (fun x => b) atTop atTop: "b → ∞ as x → ∞ in T".
     TendstoTop : Var -> Ty -> Term -> Prop ;
+    -- The same with values in a type U given to b (numbers of ℕ converted to ℝ): "in U, b → ∞ as x → ∞ in T".
+    InTendstoTop : Ty -> Var -> Ty -> Term -> Prop ;
+    -- Filter.Tendsto (fun x => b) atTop (nhds a): "b → a as x → ∞ in T".
+    TendstoNhdsTop : Var -> Ty -> Term -> Term -> Prop ;
     -- Filter.Eventually (fun x => P) (MeasureTheory.ae μ): "for almost every x ∈ T under μ, P".
     AlmostEvery : Var -> Ty -> Term -> Prop -> Prop ;
     -- Asymptotics.IsLittleO atTop (fun x => a) (fun x => b): "a = o(b) as x → ∞ in T".
@@ -233,6 +265,15 @@ abstract IR = {
     -- a whole type; of no values they are the least or the greatest element (0 for ℕ).
     FinSup, FinInf : Var -> Term -> Term -> Term ;
     FinSupAll, FinInfAll : Var -> Term -> Term ;
+    -- A maximum over a whole type (up to three nested ones, read as one) of a body "(v if P, and 0 otherwise)" whose
+    -- 0 is a natural number: "the maximum of v over all q, q′ and x such that P, or 0 if there are none" (on ℕ the
+    -- least element is 0, and the maximum of no values is 0). Without the condition the maxima stay nested: for
+    -- another type than ℕ, Finset.sup is a least upper bound, not always one of the values.
+    FinSupAllWhere : Var -> Prop -> Term -> Term ;
+    FinSupAllWhere2 : Var -> Var -> Prop -> Term -> Term ;
+    FinSupAllWhere3 : Var -> Var -> Var -> Prop -> Term -> Term ;
+    -- A Boolean equal to a case split on P: "t = *true* exactly when P" (t = if P then true else false, or decide P).
+    EqTrueWhen : Term -> Prop -> Prop ;
     -- The number of elements of a finite type with a property: #(Finset.filter p univ).
     CardWhere : Var -> Ty -> Prop -> Term ;
     -- A type with a Fintype instance, one or two at a time: (I : Type _) [Fintype I], (I J : Type _) [Fintype I] [Fintype J].
@@ -278,5 +319,51 @@ abstract IR = {
     MatchElse6 : Term -> Case -> Case -> Case -> Case -> Case -> Term -> Term ;
     UsingInst : Term -> Term -> Term ;   -- a term that needs an instance instance resolution does not find
     UsingInstP : Prop -> Term -> Prop ;
+
+    -- v0.2.
+    -- ℚ, ℝ≥0 (NNReal) and ℕ+ (PNat), with symbols like ℝ.
+    TRat, TNonnegReal, TPosNat : Ty ;
+    -- "Let x ∈ ℕ be 16.": ∀ (x : T), x = v → …, x not in v.
+    LetTyBe : Var -> Ty -> Term -> Outline -> Outline ;
+    -- Conditions that are existentials over proofs, ∃ (_ : P), ∃ (_ : Q), …, as a set-builder {f x | (x : T) (h : P x)}
+    -- elaborates to: "there is x ∈ T with P and Q such that R" (∃ x : T, ∃ (_ : P), ∃ (_ : Q), R).
+    OneCond : Prop -> Conds ;
+    MoreConds : Prop -> Conds -> Conds ;
+    ExistsWith : Var -> Ty -> Conds -> Prop -> Prop ;
+    ExistsManyWith : Binds -> Conds -> Prop -> Prop ;
+    -- Library notation: ⌊x⌋ and ⌈x⌉ (Int.floor, Int.ceil), n! (Nat.factorial), (n choose k) (Nat.choose),
+    -- log<sub>b</sub>(x) (Real.logb), Im(z) (Complex.im).
+    Floor, Ceil, Factorial, ImPart : Term -> Term ;
+    Choose, Logb : Term -> Term -> Term ;
+    -- Intervals of an order: Set.Icc, Set.Ico, Set.Ioc and Set.Ioo a b.
+    IntervalCC, IntervalCO, IntervalOC, IntervalOO : Term -> Term -> Term ;
+    -- {a, b, c}: insert a (insert b {c}), two elements or more.
+    SetLit : Term -> Args -> Term ;
+    -- Set.preimage f S: "the preimage of S under f".
+    Preimage : Term -> Term -> Term ;
+    -- Polynomials (v0.2): Polynomial.eval x P, "the value of P at x"; Polynomial.coeff P k, "the coefficient of degree
+    -- k in P"; Polynomial.derivative P, "the derivative of P".
+    PolyEval, PolyCoeff : Term -> Term -> Term ;
+    PolyDeriv : Term -> Term ;
+
+    -- Guarded quantifiers, shared comparisons and chains.
+    -- "for every x ∈ ℝ with x > 0, P": ∀ x : T, C → P, for conditions that compare x (or say x ∈ S).
+    ForallWith : Var -> Ty -> Conds -> Prop -> Prop ;
+    -- A comparison with its left side left out (> 0, ≤ b, ≠ c, ∈ S), for the two rules below.
+    CmpLt, CmpLe, CmpGt, CmpGe, CmpNe, CmpMem : Term -> Cmp ;
+    -- "x, y, z > 0": x > 0 ∧ y > 0 ∧ z > 0 (also for 0 < x ∧ 0 < y ∧ 0 < z, which is the same proposition), two
+    -- variables or more; "x, y > 0 and P": x > 0 ∧ y > 0 ∧ P, the rest of a conjunction that groups to the right.
+    EachTwo : Ref -> Ref -> Cmp -> Each ;
+    EachMore : Ref -> Each -> Each ;
+    AllEach : Each -> Prop ;
+    EachAnd : Each -> Prop -> Prop ;
+    -- "1 ≤ a ≤ 9": 1 ≤ a ∧ a ≤ 9; "1 ≤ a ≤ 9 and P": 1 ≤ a ∧ a ≤ 9 ∧ P.
+    Chain : Term -> Cmp -> Cmp -> Prop ;
+    ChainAnd : Term -> Cmp -> Cmp -> Prop -> Prop ;
+    -- Finset.range (m + 1) and List.range (m + 1), and with a numeral: {0, 1, …, m}, [0, 1, …, m].
+    FinsetRangeUpTo, ListRangeUpTo : Term -> Term ;
+    -- ∑ x ∈ Finset.Icc (a : T) b, f and ∏: "the sum of f over all x ∈ T with a ≤ x ≤ b", whose type T Lean needs
+    -- when f uses x in another type.
+    FinSumIcc, FinProdIcc : Var -> Ty -> Term -> Term -> Term -> Term ;
 
 }

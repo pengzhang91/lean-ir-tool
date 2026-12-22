@@ -16,7 +16,7 @@ Let I and J be types. Let e be a bijection from elements of I to elements of J. 
 
 Then (i ↦ *flip*(x, *image under embedding*(the *underlying embedding* of e, B), e(i))) = *flip*((i ↦ x(e(i))), B).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L17) · `OAI.Paper320.flip_reindex`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L17) · `OAI.Paper320.flip_reindex`
 
 ## `flip_reindex_singleton`
 
@@ -24,7 +24,7 @@ Let I and J be types. Let e be a bijection from elements of I to elements of J. 
 
 Then (a ↦ *flip*(x, {e(i)}, e(a))) = *flip*((a ↦ x(e(a))), {i}).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L23) · `OAI.Paper320.flip_reindex_singleton`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L23) · `OAI.Paper320.flip_reindex_singleton`
 
 ## `reindex_symm`
 
@@ -32,7 +32,7 @@ Let I and J be types. Let e be a bijection from elements of I to elements of J. 
 
 Then *coordinate renaming*(the *inverse* of e, *coordinate renaming*(e, f)) = f.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L27) · `OAI.Paper320.reindex_symm`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L27) · `OAI.Paper320.reindex_symm`
 
 ## `sensitivityAt_reindex`
 
@@ -40,7 +40,7 @@ Then *coordinate renaming*(the *inverse* of e, *coordinate renaming*(e, f)) = f.
 
 Then *local sensitivity*(*coordinate renaming*(e, f), x) = *local sensitivity*(f, (i ↦ x(e(i)))).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L35) · `OAI.Paper320.sensitivityAt_reindex`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L35) · `OAI.Paper320.sensitivityAt_reindex`
 
 ## `sensitivity_reindex`
 
@@ -48,7 +48,7 @@ Then *local sensitivity*(*coordinate renaming*(e, f), x) = *local sensitivity*(f
 
 Then *sensitivity*(*coordinate renaming*(e, f)) = *sensitivity*(f).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L48) · `OAI.Paper320.sensitivity_reindex`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L48) · `OAI.Paper320.sensitivity_reindex`
 
 ## `blockSensitivityAt_le_reindex`
 
@@ -56,7 +56,7 @@ Then *sensitivity*(*coordinate renaming*(e, f)) = *sensitivity*(f).
 
 Then *local block sensitivity*(f, (i ↦ x(e(i)))) ≤ *local block sensitivity*(*coordinate renaming*(e, f), x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L61) · `OAI.Paper320.blockSensitivityAt_le_reindex`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L61) · `OAI.Paper320.blockSensitivityAt_le_reindex`
 
 ## `blockSensitivityAt_reindex`
 
@@ -64,7 +64,7 @@ Then *local block sensitivity*(f, (i ↦ x(e(i)))) ≤ *local block sensitivity*
 
 Then *local block sensitivity*(*coordinate renaming*(e, f), x) = *local block sensitivity*(f, (i ↦ x(e(i)))).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L80) · `OAI.Paper320.blockSensitivityAt_reindex`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L80) · `OAI.Paper320.blockSensitivityAt_reindex`
 
 ## `blockSensitivity_reindex`
 
@@ -72,11 +72,11 @@ Then *local block sensitivity*(*coordinate renaming*(e, f), x) = *local block se
 
 Then *block sensitivity*(*coordinate renaming*(e, f)) = *block sensitivity*(f).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L88) · `OAI.Paper320.blockSensitivity_reindex`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Reindex.lean#L88) · `OAI.Paper320.blockSensitivity_reindex`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some functions read as a noun phrase: “the *inverse* of X” stands for *inverse*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some functions read as a noun phrase: “the *inverse* of X” stands for *inverse*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

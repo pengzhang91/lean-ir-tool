@@ -176,7 +176,8 @@ def export(work, key, consts, modules):
             elif data[0] == "definition":
                 found.setdefault(c, {}).update(kind=data[2], module=data[3], line=data[4], target=data[5],
                                                ctors=data[6] if len(data) > 6 else [],
-                                               part=data[7] if len(data) > 7 else "")
+                                               part=data[7] if len(data) > 7 else "",
+                                               rules=data[8] if len(data) > 8 else [])
             else:
                 found.setdefault(c, {})["tree"] = data[1]
     good = {c: v for c, v in found.items() if c not in why and "tree" in v and "kind" in v}
@@ -228,6 +229,19 @@ def expand_part(body, owner_body, owner_label):
     return prefix + rest
 
 
+def page_data_names(entries):
+    """For each type of data on a page (an entry with constructors), its constructors' names (useful_names)."""
+    return [[k.rsplit(".", 1)[-1] for k in e["ctors"]] for e in entries if e.get("ctors")]
+
+
+def rule_names(e, data_names):
+    """The names shown before the items of the entry e (write_page): its constructors', when e is an inductive
+    property whose names tell the reader something (throughout.useful_names); else []. verify checks the saved names
+    against these: it takes out only these names, in their places."""
+    rules = [k.rsplit(".", 1)[-1] for k in e.get("rules") or []]
+    return rules if rules and not e.get("ctors") and throughout.useful_names(rules, data_names) else []
+
+
 def write_page(key, entries, names, missing):
     parts = [f"# Glossary · {PAGES[key]['title']}\n\n"
              f"Definitions of the labels in [the {key} readings](../{page_path(key).name}), "
@@ -247,16 +261,41 @@ def write_page(key, entries, names, missing):
              "[Glossary log](RUN-LOG.md)"]
     listed = {e["const"] for e in entries}
     bodies = {e["const"]: e["body"] for e in entries}
+    data_names = page_data_names(entries)
+    shown = {}
     for e in entries:
-        link = os.path.relpath(source_path(e["module"]), GLOSSARY)
         # A constructor or a field of a type on this page is shown under that type (web.py), and begins with
         # "*As in* *T*." where it shares the type's leading sentences.
         role, _, owner = e.get("part", "").partition(":")
+        # The mark is off: `as_in` is not among the settings that runner.py accepts, since in an LLM review entries
+        # that begin with it read worse alone than with the type's sentences repeated (-0.42 on 42 items).
+        body = (shorten_part(e["body"], bodies[owner], names[owner]) if owner in listed and GLOSSARY_CONFIG.get("as_in")
+                else e["body"])
+        # The entry of an inductive property with several constructors: each item begins with its constructor's name
+        # (such as insert, delete and substitute, the rules of a single edit), where the names tell the reader
+        # something (throughout.useful_names). A type of data gets none: its items already name its
+        # constructors by their labels.
+        rules = rule_names(e, data_names)
+        if rules:
+            body = throughout.name_rules(body, rules)
+        shown[e["const"]] = body
+    # Leading sentences that several definitions share are stated once, under “Throughout”, lettered after the
+    # settings of the page's statements.
+    page = page_path(key)
+    start = len(throughout.split(page.read_text())[1]) if page.exists() else 0
+    settings = throughout.choose(shown, throughout.MIN_GAIN_DEFINITIONS)
+    if start + len(settings) > 26:
+        settings = settings[:max(0, 26 - start)]
+    for letter, (text, users) in zip(throughout.letters(settings, start), settings):
+        for c in users:
+            shown[c] = throughout.shorten(shown[c], text, letter)
+    if settings:
+        parts.append(throughout.section(settings, start, throughout.GLOSSARY_INTRO))
+    for e in entries:
+        link = os.path.relpath(source_path(e["module"]), GLOSSARY)
+        role, _, owner = e.get("part", "").partition(":")
         of = f" · {role} of `{owner}`" if owner in listed else ""
-        # The mark is off unless `[glossary] as_in = true`: in round 1 of the LLM review, entries that begin with it
-        # read worse alone than with the type's sentences repeated (-0.42 on 42 items).
-        body = shorten_part(e["body"], bodies[owner], names[owner]) if of and GLOSSARY_CONFIG.get("as_in") else e["body"]
-        parts.append(f"## {heading(names[e['const']])}\n\n{body}\n\n"
+        parts.append(f"## {heading(names[e['const']])}\n\n{shown[e['const']]}\n\n"
                      f"[Lean definition]({link}#L{e['line']}) · `{e['const']}`{of}")
     if missing:
         parts.append("## Labels without a checked definition\n\n" +
@@ -275,16 +314,31 @@ def write_page(key, entries, names, missing):
     return "\n\n".join(parts) + "\n"
 
 
-def saved(path):
-    """[(constant, body)] from a saved glossary page, with the marks *As in* *T* replaced by T's leading sentences."""
-    text = path.read_text().split("\n## Labels without a checked definition\n")[0].split("\n## Labels\n")[0]
-    found = []
+def unnamed(body, names):
+    """body without the constructors' names before its items, when they are exactly `names` (rule_names) in Lean's
+    order, one per item, where name_rules puts them; else body as it is, names and all, which then fails the checks
+    of verify like any other text that is not the reading's own (a name moved, swapped, added or made up)."""
+    stripped = throughout.unname_rules(body)
+    return stripped if names and stripped != body and throughout.name_rules(stripped, names) == body else body
+
+
+def saved(path, expected={}):
+    """[(constant, body)] from a saved glossary page, with the marks *Setting A.* replaced by the settings' text, the
+    names of constructors before the items of their type's entry taken out (only the names `expected[constant]`, where
+    write_page puts them: `unnamed`), and the marks *As in* *T* replaced by T's leading sentences."""
+    text, settings = throughout.split(path.read_text())
+    text = text.split("\n## Labels without a checked definition\n")[0].split("\n## Labels\n")[0]
+    found, used = [], set()
     for head, section in zip(*[iter(re.split(r"^## (.+)$", text, flags=re.M)[1:])] * 2):
         body, ref = section.strip("\n").rsplit("\n\n", 1)
         m = re.fullmatch(r"\[Lean definition\]\([^)]+\) · `([^`]+)`(?: · (?:constructor|field) of `([^`]+)`)?", ref)
         if not m:
             raise ValueError(f"Missing definition reference: {ref!r}")
-        found.append((m[1], body, m[2], head.strip().strip("*")))
+        body, letter = throughout.expand(body, settings)
+        used.add(letter)
+        found.append((m[1], unnamed(body, expected.get(m[1], [])), m[2], head.strip().strip("*")))
+    if set(settings) - used:
+        raise ValueError(f"{path.name}: a setting that no definition uses")
     entries = {c: (body, label) for c, body, _, label in found}
     out = []
     for c, body, owner, _ in found:
@@ -296,10 +350,13 @@ def saved(path):
     return out
 
 
-def verify(work, key, path, readings, modules, targets, described={}):
+def verify(work, key, path, readings, modules, targets, described={}, found={}):
     """Parse each saved body, compare trees, render P′ and ask the kernel. Returns {c: status}. The entry of an
-    inductive type (`described`) is the tool's sentence about its constructors, and must be exactly that."""
-    sections = saved(path)
+    inductive type (`described`) is the tool's sentence about its constructors, and must be exactly that. `found`:
+    each constant's export (its constructors), for the names before the items (rule_names)."""
+    shown = [found[c] for c in [*readings, *described] if c in found]
+    data_names = page_data_names(shown)
+    sections = saved(path, {c: rule_names(found[c], data_names) for c in [*readings, *described] if c in found})
     for c, body in sections:
         if c in described and body != described[c]:
             raise ValueError(f"{path.name}: the entry of {c} must be the sentence about its constructors")
@@ -414,7 +471,7 @@ def check_bodies_run(work, stem, checks, modules, plain=frozenset(), targets=Non
             # The statements before it count too: the definitions before the one Lean was on (or that one alone, when
             # it was the first) and the others are checked in two runs.
             cut = max(made, 1)
-            print(f"{stem}: Lean's memory ran away at the definition statement of {consts[made]}; checking the "
+            print(f"{stem}: Lean was stopped (memory or time) at the definition statement of {consts[made]}; checking the "
                   "definitions again in two runs", flush=True)
             first = [j for j, (c, _) in enumerate(checks) if c in consts[:cut]]
             second = [j for j, (c, _) in enumerate(checks) if c not in consts[:cut]]
@@ -422,23 +479,23 @@ def check_bodies_run(work, stem, checks, modules, plain=frozenset(), targets=Non
             return [found[j] for j in range(len(checks))]
         if made < len(consts):
             # The statement of the run's only definition made Lean run away: its checks are rejected.
-            print(f"{stem}: Lean's memory ran away at the definition statement of {consts[0]}", flush=True)
+            print(f"{stem}: Lean was stopped (memory or time) at the definition statement of {consts[0]}", flush=True)
             return [[f"{stop}: stopped while stating this definition"] for _ in checks]
         collect(out, k)
         done = [head[consts.index(c)] + errors[j] for j, (c, _) in enumerate(checks[:k])]
         if k:
-            print(f"{stem}: Lean's memory ran away at check {k + 1} of {len(checks)}; checking it and the rest again",
+            print(f"{stem}: Lean was stopped (memory or time) at check {k + 1} of {len(checks)}; checking it and the rest again",
                   flush=True)
             return done + again(f"r{k + 1}", list(range(k, len(checks))))
         bad = checks[0][0]
         if len(consts) > 1:
             # The first check, after the statements of all the run's definitions: it runs again with its own only.
-            print(f"{stem}: Lean's memory ran away at check 1 of {len(checks)} ({bad}); checking it alone", flush=True)
+            print(f"{stem}: Lean was stopped (memory or time) at check 1 of {len(checks)} ({bad}); checking it alone", flush=True)
             first = again("a1", [0])[0]
             if not any("stopped while" in e for e in first):
                 return [first] + again("r1", list(range(1, len(checks))))
         else:
-            print(f"{stem}: Lean's memory ran away at check 1 of {len(checks)} ({bad})", flush=True)
+            print(f"{stem}: Lean was stopped (memory or time) at check 1 of {len(checks)} ({bad})", flush=True)
             first = [f"{stop}: stopped while checking this definition"]
         # The check made Lean run away on its own: the other modes of its definition are rejected with it.
         keep = [j for j in range(1, len(checks)) if checks[j][0] != bad]
@@ -586,7 +643,7 @@ def one_page(work, key, write, log, shard=None):
         if shard is None:
             save_glossary_modes(key, {c: m for c, (_, _, m) in picks.items()}, failed)
         else:
-            # Only this shard's definitions, each with its mode ("plain": none), for the merge (local/jetstream).
+            # Only this shard's definitions, each with its mode ("plain": none), for the merge.
             rows = [f"{key}\t{c}\t{' '.join(sorted(picks[c][2])) or 'plain'}" for c in consts if mine(c) and c in picks]
             rows += [f"{key}\t{c}\t-\t{VERSION}" for c in consts if mine(c) and c not in picks and c in failed]
             (FALLBACKS.parent / f"GlossaryFallbacks.shard-{shard[0]}-of-{shard[1]}.tsv").write_text(
@@ -617,7 +674,7 @@ def one_page(work, key, write, log, shard=None):
         path.write_text(write_page(key, entries, names, missing))
     if write:
         # A definition Lean rejects is listed with the reason, and the page is published with the rest.
-        trial = verify(work, key, path, readings, modules, targets, described)
+        trial = verify(work, key, path, readings, modules, targets, described, found)
         rejected = [c for c, st in trial.items() if st["lean"] != "accepted"]
         for c in rejected:
             missing[c] = f"no checked reading yet ({reader.why_rejected(trial[c])})"
@@ -628,11 +685,14 @@ def one_page(work, key, write, log, shard=None):
     if not write:
         # A definition the saved page lists without a checked reading (Lean rejected it in every mode when the page was
         # written) has no saved body, as in reader.py.
-        listed = set(re.findall(r"^- \*[^*\n]*\* `([^`]+)`: no checked reading yet", path.read_text(), re.M))
-        for c in listed & set(readings):
+        listed = dict(re.findall(r"^- \*[^*\n]*\* `([^`]+)`: (no checked reading yet.*)$", path.read_text(), re.M))
+        for c in listed.keys() & set(readings):
             del readings[c]
+        # It is counted as without a definition, with the page's reason, as in the run that wrote the page.
+        for c, why in listed.items():
+            missing.setdefault(c, why)
     log.append(f"## {key}\n\nSHA-256 of the checked page: `{hashlib.sha256(path.read_bytes()).hexdigest()}`\n")
-    status = verify(work, key, path, readings, modules, targets, described)
+    status = verify(work, key, path, readings, modules, targets, described, found)
     recovered = total = 0
     for c, r in readings.items():
         count, failures = roundtrip(r["g"], folder, r["gname"], sizes=SAMPLE)

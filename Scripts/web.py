@@ -160,7 +160,45 @@ def checked(key, page_bytes):
             return None
         terms[name] = re.search(r"```lean\n(.+?)\n```", block, re.S)[1]
     summary = re.search(rf"^- ({key}: .+)$", text, re.M)
+    failed = failed_tests(summary[1]) if summary else []
+    if failed:
+        print(f"{key}: the check log records a failed test ({'; '.join(failed)})", flush=True)
+        FAILED.add(key)
+        return None
     return (summary[1] if summary else ""), terms, part
+
+
+# Pages not built because their check log, or their glossary's, records a failed test (main exits with an error).
+FAILED = set()
+
+
+def failed_tests(line):
+    """The tests of a log's summary line that did not all pass: its negative controls, variants and random trees
+    ("3/4 negative controls rejected …", "49/50 random trees recovered"), as written there. A page whose readings
+    pass but whose controls or random trees do not is not built: its footer would say they passed."""
+    return [m[0] for m in re.finditer(r"(\d+)/(\d+) (?:negative controls|variants|random trees)[^;]*", line)
+            if m[1] != m[2]]
+
+
+def log_failed(key):
+    """Whether the check log's summary line for a page records a failed test (its controls or random trees)."""
+    summary = re.search(rf"^- ({re.escape(key)}: .+)$", LOG.read_text(), re.M) if LOG.exists() else None
+    failed = failed_tests(summary[1]) if summary else []
+    if failed:
+        print(f"{key}: the check log records a failed test ({'; '.join(failed)})", flush=True)
+        FAILED.add(key)
+    return bool(failed)
+
+
+def glossary_failed(key):
+    """Whether the glossary log's summary line for a page records a failed test (its random trees)."""
+    log = GLOSSARY / "RUN-LOG.md"
+    summary = re.search(rf"^- ({re.escape(key)}: .+)$", log.read_text(), re.M) if log.exists() else None
+    failed = failed_tests(summary[1]) if summary else []
+    if failed:
+        print(f"{key}: the glossary log records a failed test ({'; '.join(failed)})", flush=True)
+        FAILED.add(key)
+    return bool(failed)
 
 
 KERNEL_REJECTS = """Each still parses, and the kernel rejects each one. A text that only parses is not enough
@@ -193,26 +231,38 @@ GLOSSARY = READINGS / "Glossary"
 POINTER = ": the entry of *"
 
 
+def anchor_name(const):
+    """A constant's name in an HTML id, one id per name: a dot is written -, a letter, digit or _ stays, and a name
+    with any other character (GetElem?.getElem?, Turing.FinTM2.Γ, f') is written with - for those characters and
+    the first 6 hex digits of its hash, so that it shares no id with GetElem.getElem, Turing.FinTM2 or f."""
+    if re.fullmatch(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*", const):
+        return const.replace(".", "-")
+    slug = re.sub(r"[^A-Za-z0-9_]+", "-", const).strip("-")
+    return f"{slug}-{hashlib.sha1(const.encode()).hexdigest()[:6]}"
+
+
 def def_anchor(const):
-    return "def-" + re.sub(r"[^A-Za-z0-9]+", "-", const).strip("-")
+    return "def-" + anchor_name(const)
 
 
 def glossary(key):
-    """[(label, constant, body, link, line, part)] and the glossary's label table, from Readings/Glossary/<page>.md, if
-    the glossary log records a pass for that page's exact bytes; otherwise ([], {})."""
+    """[(label, constant, body, link, line, part, shown, setting)], the glossary's label table and its settings
+    ({letter: text}), from Readings/Glossary/<page>.md, if the glossary log records a pass for that page's exact bytes;
+    otherwise ([], {}, {}). The body is the full text, with its setting in place of the mark (`shown` has the mark,
+    `setting` its letter or None); an item of an inductive type's entry may begin with its constructor's name."""
     path, log = GLOSSARY / f"{key}.md", GLOSSARY / "RUN-LOG.md"
     if not path.exists() or not log.exists() or f"\n## {key}\n" not in log.read_text():
-        return [], {}
+        return [], {}, {}
     data = path.read_bytes()
     text = log.read_text()
     start = text.index(f"\n## {key}\n")
     part = text[start:].split("\n## ", 2)[1]
     if f"`{hashlib.sha256(data).hexdigest()}`" not in part:
-        return [], {}
+        return [], {}, {}
     for block in re.split(r"^### ", part, flags=re.M)[1:]:
         if "- Lean: accepted\n" not in block or ": 1 complete\n" not in block or block.count(": True") != 2:
             raise ValueError(f"The glossary log does not record a pass for {block.splitlines()[0]}")
-    page = data.decode()
+    page, settings = throughout.split(data.decode())
     labels = dict(re.findall(r"^\| \*(.+?)\* \| `([^`]+)` \|$", page.partition("\n## Labels\n")[2], re.M))
     body = page.split("\n## Labels without a checked definition\n")[0].split("\n## Labels\n")[0]
     out = []
@@ -220,9 +270,10 @@ def glossary(key):
         heading, rest = section.split("\n\n", 1)
         text_, ref = rest.rstrip().rsplit("\n\n", 1)
         m = re.fullmatch(r"\[Lean definition\]\(([^)#]+)#L(\d+)\) · `([^`]+)`(?: · (constructor|field) of `([^`]+)`)?", ref)
-        out.append((heading.strip("*"), m[3], text_, (GLOSSARY / m[1]).resolve(), int(m[2]),
-                    (m[4], m[5]) if m[4] else None))
-    return out, labels
+        full, letter = throughout.expand(text_, settings)
+        out.append((heading.strip("*"), m[3], full, (GLOSSARY / m[1]).resolve(), int(m[2]),
+                    (m[4], m[5]) if m[4] else None, text_, letter))
+    return out, labels, settings
 
 
 def control_declarations(key):
@@ -306,13 +357,33 @@ def place(path):
 # ---------- Lean source ----------
 
 def signature(lines, index, short):
-    if not (DECL.match(lines[index]) and re.search(rf"\b{re.escape(short)}\b", lines[index])):
+    # The name, not inside a longer one: \b would miss a name that ends in a prime (foo' : …), and accept foo in foo'.
+    if not (DECL.match(lines[index]) and re.search(rf"(?<![\w']){re.escape(short)}(?![\w'])", lines[index])):
         raise ValueError(f"Line {index + 1} does not declare {short}")
     text = "\n".join(lines[index:index + 80])
-    m = re.search(r"\s:=(?=\s|$)", text)
-    if not m:
+    end = signature_end(text)
+    if end is None:
         raise ValueError(f"No end of signature for {short}")
-    return text[:m.start()].rstrip()
+    return text[:end].rstrip()
+
+
+def signature_end(text):
+    """Where a declaration's signature ends: at the first := outside brackets that no let or have of the statement
+    takes. A statement may hold its own := in `(∀ᶠ n in atTop, let p := …)`, `let A := …; P A` or `(x : ℕ := 3)`."""
+    depth, lets = 0, 0
+    for m in re.finditer(r"[(\[{⟨⦃]|[)\]}⟩⦄]|(?<![\w'.])(?:let|have)(?![\w'])|\s:=(?=\s|$)", text):
+        token = m.group().strip()
+        if token in "([{⟨⦃":
+            depth += 1
+        elif token in ")]}⟩⦄":
+            depth = max(depth - 1, 0)
+        elif token in ("let", "have"):
+            lets += depth == 0
+        elif depth == 0:
+            if not lets:
+                return m.start()
+            lets -= 1
+    return None
 
 
 def docstring(lines, index):
@@ -401,7 +472,7 @@ def definition_body(text):
 
 def expansions(ready, defs):
     """{declaration: (constant, expanded signature)} for the theorems whose whole type is one definition of
-    Tables/Unfold.tsv, such as `theorem riemannHypothesis : RiemannHypothesis`. The expanded signature puts the
+    Tables/Unfold.tsv, such as `theorem main_result : MainClaim`. The expanded signature puts the
     definition's body in place of its name; the kernel checks that it states the same proposition, in one Lean
     run for all pages, and only checked expansions are returned."""
     import reader
@@ -701,6 +772,13 @@ def big_op(text):
     if not over or not rest[:over.start()].strip():
         return None
     body, where = rest[:over.start()], rest[over.end():]
+    icc = re.fullmatch(r"(\S+) ∈ ℕ with (.+) ≤ (\S+) ≤ (.+)", where, re.S)
+    if icc and icc[1] == icc[3] and not re.search(r"[()\[\]{}⟨⟩,]", icc[1]) and symbolic(icc[2]) and symbolic(icc[4]) \
+            and " ≤ " not in outside(icc[2]) + outside(icc[4]):
+        # "over all k ∈ ℕ with 1 ≤ k ≤ 35" (FinSumIcc): "k = 1" below the sign and 35 above it, as in a paper.
+        op = {"sign": BIG_OPS[lead], "body": body, "below": f"{icc[1]} = {icc[2]}", "above": icc[4],
+              "words": "over all " + where}
+        return op if f"{lead}{body} {op['words']}" == text else None
     for pattern, words in RANGES:
         m = pattern.fullmatch(where)
         if m:
@@ -722,6 +800,16 @@ def big_op(text):
     return op
 
 
+def plain_powers(text):
+    """text with each raised exponent, innermost first, written after ^: bracketed unless it is one name or number."""
+    while True:
+        new = re.sub(r"<sup>((?:(?!</?sup>).)*)</sup>",
+                     lambda m: "^" + (m[1] if re.fullmatch(r"\w+", m[1]) else f"({m[1]})"), text, flags=re.S)
+        if new == text:
+            return new
+        text = new
+
+
 def show_op(op, display):
     """∑ or ∏ with its range: below and above the sign in a displayed formula, else at its side; the title gives the
     range in words. Then a thin space and the body (a single term, or bracketed: the reading's own `tight`), unless
@@ -729,7 +817,9 @@ def show_op(op, display):
     above = f'<span class="above">{notation(op["above"], display, False)}</span>' if op["above"] else ""
     below = f'<span class="below">{notation(op["below"], display, False)}</span>'
     sign = f'<span class="sign">{op["sign"]}</span>'
-    title = escape(re.sub(r"</?sup>|\*", "", op["words"]), quote=True)
+    # Plain text: a raised exponent is written with ^, 2<sup>n</sup> as 2^n and 2<sup>n + 1</sup> as 2^(n + 1), not
+    # 2n.
+    title = escape(re.sub(r"\*", "", plain_powers(op["words"])), quote=True)
     if display:
         shown = f'<span class="bigop big" title="{title}">{above}{sign}{below}</span>'
     else:
@@ -849,8 +939,10 @@ def typeset_line(line):
     return [(kind, shown) for kind, shown, _ in pieces]
 
 
-def reading(body):
-    """The saved Markdown body: paragraphs, each a line of text and possibly nested bullets."""
+def reading(body, rules=None):
+    """The saved Markdown body: paragraphs, each a line of text and possibly nested bullets. An item at the left
+    margin of an inductive type's entry may begin with its constructor's name (“- `insert`: …”, glossary.py): shown as
+    code, then the project's description of it from `rules` ({name: description}) where there is one."""
     def one(line, wrap):
         shown = {"display": display, "cases": display_cases}
         return "".join(shown[kind](t) if kind in shown else (f"<p>{typeset(t)}</p>" if wrap else typeset(t))
@@ -869,6 +961,14 @@ def reading(body):
             else:
                 html.append("</li></ul>" * (depth - level) + "</li><li>")
             depth = level
+            name = throughout.RULE_NAME.match(stripped) if level == 1 else None
+            if name:
+                note = (rules or {}).get(name[1], "")
+                note = re.sub(r"[*]([^*]+)[*]", r"<em>\1</em>", escape(note, quote=False))
+                html.append(f'<span class="rule"><code>{escape(name[1])}</code>'
+                            + (f' <span class="rule-note">{note}</span>' if note else "") + "</span> ")
+                html.append(one(stripped[name.end():], False))
+                continue
             html.append(one(stripped[2:], False))
         html.append("</li></ul>" * depth)
         blocks.append("".join(html))
@@ -876,7 +976,7 @@ def reading(body):
 
 
 def label_anchor(const):
-    return "label-" + re.sub(r"[^A-Za-z0-9]+", "-", const).strip("-")
+    return "label-" + anchor_name(const)
 
 
 def with_plurals(labels):
@@ -953,15 +1053,16 @@ def status(summary, key):
                  f" Negative controls: {m[4]} of {m[5]} edits of {edited(key, 'reading')} that change its meaning are "
                  "rejected by Lean as expected (see the end of the page).")
     if m[7]:
-        foot += (f" Variants: {m[7]} of {m[8]} rewordings of {edited(key, 'reading')} that keep its meaning are "
-                 "accepted by the kernel.")
+        foot += (f" Variants: {m[7]} of {m[8]} rewordings of {edited(key, 'reading')} are accepted by the kernel "
+                 "as the statement they are checked against (see the end of the page).")
     return side, foot, int(m[1]), int(m[2])
 
 
 def article(r, labels, defined=frozenset()):
     anchor = r["anchor"]
     title = r["title"]
-    toc = f'<a href="#{anchor}"><span>·</span>{escape(title) if title else f"<code>{escape(r["short"])}</code>"}</a>'
+    label = escape(title) if title else f'<code>{escape(r["short"])}</code>'
+    toc = f'<a href="#{anchor}"><span>·</span>{label}</a>'
     same = "".join(f'<a href="#{o["anchor"]}"><code>{escape(o["short"])}</code></a>' for o in r["same_as"])
     same = (f'<p class="same">Word for word the same as {same}. The two Lean statements are written differently '
             '(compare them under “Lean statement”), and the kernel accepted this one text for both: they state the '
@@ -1015,13 +1116,16 @@ def article(r, labels, defined=frozenset()):
     return toc, html
 
 
-def definitions_section(definitions, glossary_labels, labels, defined, rev, first, terms=None, paper=None):
+def definitions_section(definitions, glossary_labels, labels, defined, rev, first, terms=None, paper=None,
+                        meanings=None):
     """The readings of the definitions of a page's labels: folded after the statements, or, for a page that reads
     them first (`[web] definitions_first`), open before them in the order of the Lean file. The constructors and
     fields of a type on the page are shown inside that type's entry, folded: each is checked, but says little more
     than the type's own reading. `paper(constant)` gives the paper's definition of the notion ({"where", "html"}, or
-    None), shown above the reading as the statements show the paper's statement."""
+    None), shown above the reading as the statements show the paper's statement. An item of an inductive property's
+    entry may show its constructor's name and, from `meanings` (the project's label lexicon), its description."""
     terms = terms or {}
+    meanings = meanings or {}
     # A definition may use labels that occur only inside definitions; the glossary page names them.
     glabels = {**with_plurals(glossary_labels), **labels}
     consts = {d[1] for d in definitions}
@@ -1056,8 +1160,17 @@ def definitions_section(definitions, glossary_labels, labels, defined, rev, firs
             </details>'''
 
     def entry(d, inner=""):
-        label, const, body, path, line, _ = d
-        shown = f'<div class="reading">{link_labels(reading(body), glabels, defined, skip=const)}</div>'
+        label, const, body, path, line, _, shown_body, letter = d
+        rules = {n: meanings.get(f"{const}.{n}", "") for n in throughout.RULE_NAME.findall(body)}
+        html = reading(shown_body, rules)
+        if letter:   # a leading setting mark links to the setting, and the full text is one click away
+            mark = f"<em>Setting {letter}.</em>"
+            if not html.startswith("<p>" + mark):
+                raise ValueError(f"Unexpected rendering of the mark of Setting {letter}")
+            html = (html.replace(mark, f'<a class="mark" href="#{setting_anchor(letter)}">Setting {letter}.</a>', 1)
+                    + f'<details class="full"><summary>Full definition, with Setting {letter} in place</summary>'
+                    f'<div class="reading">{reading(body, rules)}</div></details>')
+        shown = f'<div class="reading">{link_labels(html, glabels, defined, skip=const)}</div>'
         quoted = quoted_of.get(const)
         if quoted:
             shown = f'''<section class="form paper" aria-label="The paper's definition">
@@ -1092,15 +1205,23 @@ def definitions_section(definitions, glossary_labels, labels, defined, rev, firs
             {"".join(entry(m) for m in parts[d[1]])}
             </details>''')
         entries.append(entry(d, inner))
-    where = ("that the statements below use, directly or through other definitions, in the order of the Lean file: "
-             "Lean declares a constant before any use, so each label is read before the statements and definitions "
-             "that use it" if first else "read like the statements above")
+    where = (" that the statements below use, directly or through other definitions, in the order of the Lean files "
+             "and their lines: in one file Lean declares a constant before any use, but a definition may use a label of "
+             "another file that comes later here" if first else ", read like the statements above")
     paper_hint = (" Where the paper defines the notion a label names, its definition is quoted above the reading "
                   "(“In the paper”), as the project copied it; neither the tool nor Lean checks the quotation."
                   if any(quoted_of.values()) else "")
+    rule_hint = (" An item of the entry of an inductive property may begin with its constructor's name in Lean, in code, and"
+                 " the project's description of it where the project gives one; neither is part of the reading, and"
+                 " the checker takes them out before it reads the entry."
+                 if any(throughout.RULE_NAME.search(d[2]) for d in definitions) else "")
+    setting_hint = (" A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under"
+                    " “Throughout”; the checker puts them in place of the mark."
+                    if any(d[7] for d in definitions) else "")
     return f'''<details class="definitions folded" id="definitions"{" open" if first or OPEN else ""}>
           <summary><h2 id="definitions-title">Definitions of the labels ({len(entries)})</h2></summary>
-          <p class="hint">The definition of each label of {escape(NAME)}, {where}. A definition
+          <p class="hint">The checked definitions of the labels of {escape(NAME)}{where}. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
           reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
           definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
           fields being the conditions; a structure of data reads an element made by its constructor and the value of
@@ -1108,7 +1229,7 @@ def definitions_section(definitions, glossary_labels, labels, defined, rev, firs
           of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
           field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
           entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
-          the label table links their sources.{paper_hint}</p>
+          the label table links their sources.{paper_hint}{rule_hint}{setting_hint}</p>
           {"".join(entries)}
         </details>'''
 
@@ -1164,9 +1285,13 @@ def build_page(key, order, rev, describer, defs, expanded):
                      '<a href="index.html">All pages</a>',
                      f'<a href="{order[k + 1]}.html">{order[k + 1]} →</a>' if k + 1 < len(order) else "<span></span>"])
     nav, articles = [], []
-    if settings:
+    definitions, glossary_labels, glossary_settings = glossary(key)
+    # The glossary's settings are lettered after the statements' (glossary.py): one Throughout section shows both.
+    if set(settings) & set(glossary_settings):
+        raise ValueError(f"{key}: a setting of the statements and one of the definitions have the same letter; "
+                         "run glossary.py again after reader.py")
+    if settings or glossary_settings:
         nav.append('<a href="#throughout"><span>∀</span>Throughout</a>')
-    definitions, glossary_labels = glossary(key)
     # The paper's definition of a label's notion: the plugin's, else Papers/<page>.json (or another page's file).
     paper = ((lambda c: describer.define(key, c)) if describer and hasattr(describer, "define")
              else (lambda c: papers.define(key, c)))
@@ -1179,7 +1304,7 @@ def build_page(key, order, rev, describer, defs, expanded):
         definitions = sorted(definitions, key=lambda d: (str(d[3]), d[4], len(d[1])))
         nav.append('<a href="#definitions"><span>≡</span>Definitions of the labels</a>')
         articles.append(definitions_section(definitions, glossary_labels, labels, defined, rev, first, glossary_terms(key),
-                                            paper))
+                                            paper, label_meanings(key)))
     for r in rows:
         toc, html = article(r, labels, defined)
         nav.append(toc)
@@ -1243,15 +1368,15 @@ def build_page(key, order, rev, describer, defs, expanded):
           </div>''' for t, english, o, _, a in variants)
         articles.append(f'''<details class="definitions folded" id="variants">
           <summary><h2 id="variants-title">Variants ({len(variants)})</h2></summary>
-          <p class="hint">Each text below is {edited(key, "IR statement")} worded differently without changing what
-          it says. Each parses, and the kernel accepts it as the same statement: a test of how the scope conventions
-          read.</p>
+          <p class="hint">Each text below is {edited(key, "IR statement")} worded differently. Each parses, and the
+          kernel accepts it as the statement of the same declaration, or of the one it names: a test of how the scope
+          conventions read.</p>
           {blocks}
         </details>''')
     if definitions and not first:
         nav.append('<a href="#definitions"><span>≡</span>Definitions of the labels</a>')
         articles.append(definitions_section(definitions, glossary_labels, labels, defined, rev, first, glossary_terms(key),
-                                            paper))
+                                            paper, label_meanings(key)))
     # The readings' labels, and the labels that occur only inside the definitions of labels.
     page_labels = sections(page_bytes.decode())[1]
     only_in_definitions = {l: c for l, c in glossary_labels.items() if c not in set(page_labels.values())}
@@ -1271,7 +1396,7 @@ def build_page(key, order, rev, describer, defs, expanded):
         with_meaning = any(c in meanings for _, c in used)
         meaning_head = '<th scope="col">Meaning</th>' if with_meaning else ""
         meaning_hint = (" The meaning, where the project gives one, says in words what the label stands for; it is the "
-                        "project's own description, reviewed but not checked by Lean." if with_meaning else "")
+                        "project's own description, which Lean does not check." if with_meaning else "")
         for label, c in used:
             link = ""
             if c in defs:
@@ -1293,30 +1418,38 @@ def build_page(key, order, rev, describer, defs, expanded):
                              f'<td><code>{shown_c}</code>{note}</td><td>{link}</td></tr>')
         articles.append(f'''<details class="definitions folded labels" id="labels">
           <summary><h2 id="labels-title">Labels ({len(used)})</h2></summary>
-          <p class="hint">Each label in italics stands for one Lean constant, named by a fixed rule from the constant's
-          name. The label is a name, not a definition: what the constant means is its Lean definition, linked here at
-          the pinned commit where the source has a declaring line for it. A label's arguments are the constant's
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
           explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
           the table names those. The table also lists the labels that occur only in the definitions of labels.{meaning_hint}</p>
           <table class="label-table"><thead><tr><th scope="col">Label</th>{meaning_head}<th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
           <tbody>{"".join(rows_html)}</tbody></table>
         </details>''')
     setting = ""
-    if settings:
+    if settings or glossary_settings:
         blocks = []
-        for letter, text in settings.items():
+        glabels = {**with_plurals(glossary_labels), **labels}
+        for letter, text in [*settings.items(), *glossary_settings.items()]:
+            words = labels if letter in settings else glabels
             blocks.append(f'''<div class="ir-setting" id="{setting_anchor(letter)}">
             <h3>Setting {letter}</h3>
-            <div class="reading">{link_labels(reading(text), labels, defined)}</div>
+            <div class="reading">{link_labels(reading(text), words, defined)}</div>
           </div>''')
+        which = ("A statement or a definition" if settings and glossary_settings
+                 else "A statement" if settings else "A definition")
         setting = f'''<section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
           <h2 id="throughout-title">Throughout</h2>
-          <p class="hint">A statement that begins with “Setting A.” begins with these sentences.</p>
+          <p class="hint">{which} that begins with “Setting A.” begins with these sentences.</p>
           {"".join(blocks)}
         </section>'''
     meta = PAGES[key]
-    # A summary of the conventions; all of them, the project's own too, are on the conventions page (build_conventions).
+    # A summary of the conventions, then the project's own (`[web] conventions`), which are few and specific to it, so
+    # that a reader of the page (and a review, which reads this summary: Rounds/extract.py) meets them without
+    # following the link; all of them are on the conventions page (build_conventions).
     conventions = (TEMPLATES / "conventions-summary.html").read_text() + (
+        (BASE / WEB_CONFIG["conventions"]).read_text().rstrip("\n") + "\n" if "conventions" in WEB_CONFIG else "") + (
         '            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and '
         "Lean's conventions, notation, case analyses, and types, structures and inductive definitions"
         + (", and this project's own" if "conventions" in WEB_CONFIG else "") + ".</li>\n")
@@ -1333,7 +1466,7 @@ def build_page(key, order, rev, describer, defs, expanded):
         conventions=conventions, name=escape(NAME, quote=False), quotations=quotations,
         key=key, title=escape(meta["title"]), source=code(meta["source"]),
         **commit_links(),
-        count=f"{len(rows)} statement{'s' if len(rows) != 1 else ''}",
+        count="1 statement," if len(rows) == 1 else f"{len(rows)} statements, each",
         nav="\n".join(nav), setting=setting, articles="\n".join(articles),
         summary=escape(side), tests=tests, page_link=escape(os.path.relpath(page, WEB)),
         page_sha=hashlib.sha256(page_bytes).hexdigest()[:12], pager=pager, **project_links())
@@ -1455,7 +1588,10 @@ def main():
     rev = mathlib_rev()
     sys.modules.setdefault("web", sys.modules[__name__])   # a plugin may import from this module, also when run
     describer = plugin()
-    ready = [k for k in KEYS if (READINGS / f"{k}.md").exists()
+    # A page whose check log or glossary log records a failed test is not built, and main ends with an error, whatever
+    # the page's file: a page that failed when it was written is not saved, and an older one may be there.
+    failing = {k for k in KEYS if log_failed(k) | glossary_failed(k)}
+    ready = [k for k in KEYS if k not in failing and (READINGS / f"{k}.md").exists()
              and checked(k, (READINGS / f"{k}.md").read_bytes()) is not None]
     # Where each label's constant and each unfolded definition is declared, looked up once for all pages.
     consts = {u["definition"] for u in table("Unfold.tsv")}
@@ -1472,10 +1608,10 @@ def main():
         print(f"{key}: {r['count']} of {r['total']} statements"
               + (f", {r['unread']} without an IR statement" if r["unread"] else ""), flush=True)
     for key in KEYS:
-        if key not in results:
+        if key not in results and key not in FAILED:
             print(f"{key}: no page (the check log records no pass for the current page)", flush=True)
     # The web folder holds only the pages built now: a page that is not checked, or no longer exists, is removed.
-    keep = {*results, "index", "about"}
+    keep = {*results, "index", "about", "conventions"}
     for old in WEB.glob("*.html"):
         if old.stem not in keep:
             old.unlink()
@@ -1485,6 +1621,8 @@ def main():
     build_conventions()
     shutil.copyfile(TEMPLATES / "style.css", WEB / "style.css")
     print(f"Built {len(results)} pages, the index and the about page in {WEB}")
+    if FAILED:
+        raise SystemExit(f"Not built, as a test failed (see above): {', '.join(sorted(FAILED))}")
 
 
 if __name__ == "__main__":

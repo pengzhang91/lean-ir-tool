@@ -16,7 +16,7 @@ Let I be a type. Let x be a function from I to Bool.
 
 Then *flip*(x, *empty set*) = x.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L14) · `OAI.Paper320.flip_empty`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L14) · `OAI.Paper320.flip_empty`
 
 ## `flip_singleton_self`
 
@@ -24,7 +24,7 @@ Let I be a type. Let x be a function from I to Bool. Let i be an element of I.
 
 Then *flip*(x, {i}, i) = ¬x(i).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L18) · `OAI.Paper320.flip_singleton_self`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L18) · `OAI.Paper320.flip_singleton_self`
 
 ## `flip_singleton_other`
 
@@ -34,7 +34,7 @@ Suppose that j ≠ i.
 
 Then *flip*(x, {i}, j) = x(j).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L22) · `OAI.Paper320.flip_singleton_other`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L22) · `OAI.Paper320.flip_singleton_other`
 
 ## `flip_flip`
 
@@ -42,7 +42,7 @@ Let I be a type. Let x be a function from I to Bool. Let B be a finite set of el
 
 Then *flip*(*flip*(x, B), B) = x.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L26) · `OAI.Paper320.flip_flip`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L26) · `OAI.Paper320.flip_flip`
 
 ## `flip_insert`
 
@@ -52,7 +52,7 @@ Suppose that i ∉ B.
 
 Then *flip*(x, *insertion*(i, B)) = *flip*(*flip*(x, B), {i}).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L30) · `OAI.Paper320.flip_insert`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L30) · `OAI.Paper320.flip_insert`
 
 ## `flip_prod_same`
 
@@ -60,7 +60,7 @@ Let I and J be types. Let x be a function from J × I to Bool. Let j be an eleme
 
 Then (a ↦ *flip*(x, {(j, i)}, (j, a))) = *flip*((a ↦ x((j, a))), {i}).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L38) · `OAI.Paper320.flip_prod_same`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L38) · `OAI.Paper320.flip_prod_same`
 
 ## `flip_prod_other`
 
@@ -70,7 +70,7 @@ Suppose that k ≠ j.
 
 Then (a ↦ *flip*(x, {(j, i)}, (k, a))) = (a ↦ x((k, a))).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L43) · `OAI.Paper320.flip_prod_other`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L43) · `OAI.Paper320.flip_prod_other`
 
 ## `flip_false`
 
@@ -78,7 +78,7 @@ Let I be a type. Let B be a finite set of elements of I. Let i be an element of 
 
 Then *flip*((the constant function *false*), B, i) = *true* exactly when i ∈ B.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L48) · `OAI.Paper320.flip_false`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L48) · `OAI.Paper320.flip_false`
 
 ## `flip_differences`
 
@@ -86,7 +86,7 @@ Let I be a finite type. Let x be a function from I to Bool. Let y be a function 
 
 Then *flip*(x, {i ∈ *full set* : x(i) ≠ y(i)}) = y.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L56) · `OAI.Paper320.flip_differences`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L56) · `OAI.Paper320.flip_differences`
 
 ## `sensitivityAt_le_card`
 
@@ -94,7 +94,7 @@ Then *flip*(x, {i ∈ *full set* : x(i) ≠ y(i)}) = y.
 
 Then *local sensitivity*(f, x) ≤ (the number of elements of I).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L61) · `OAI.Paper320.sensitivityAt_le_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L61) · `OAI.Paper320.sensitivityAt_le_card`
 
 ## `sensitivityAt_le_sensitivity`
 
@@ -102,7 +102,7 @@ Then *local sensitivity*(f, x) ≤ (the number of elements of I).
 
 Then *local sensitivity*(f, x) ≤ *sensitivity*(f).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L65) · `OAI.Paper320.sensitivityAt_le_sensitivity`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L65) · `OAI.Paper320.sensitivityAt_le_sensitivity`
 
 ## `sensitivity_le`
 
@@ -112,7 +112,7 @@ Suppose that *local sensitivity*(f, x) ≤ n for every function x from I to Bool
 
 Then *sensitivity*(f) ≤ n.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L69) · `OAI.Paper320.sensitivity_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L69) · `OAI.Paper320.sensitivity_le`
 
 ## `sensitivityAt_eq_zero_iff`
 
@@ -122,7 +122,7 @@ The following are equivalent:
 - *local sensitivity*(f, x) = 0.
 - Let i be an element of I. Then f(*flip*(x, {i})) = f(x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L73) · `OAI.Paper320.sensitivityAt_eq_zero_iff`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L73) · `OAI.Paper320.sensitivityAt_eq_zero_iff`
 
 ## `sensitivityAt_pos`
 
@@ -132,7 +132,7 @@ Suppose that f(*flip*(x, {i})) ≠ f(x).
 
 Then 0 < *local sensitivity*(f, x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L77) · `OAI.Paper320.sensitivityAt_pos`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L77) · `OAI.Paper320.sensitivityAt_pos`
 
 ## `exists_sensitivityAt_eq`
 
@@ -140,7 +140,7 @@ Then 0 < *local sensitivity*(f, x).
 
 Then there is a function x from I to Bool such that *local sensitivity*(f, x) = *sensitivity*(f).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L81) · `OAI.Paper320.exists_sensitivityAt_eq`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L81) · `OAI.Paper320.exists_sensitivityAt_eq`
 
 ## `blockSensitivityAt_le_blockSensitivity`
 
@@ -148,7 +148,7 @@ Then there is a function x from I to Bool such that *local sensitivity*(f, x) = 
 
 Then *local block sensitivity*(f, x) ≤ *block sensitivity*(f).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L87) · `OAI.Paper320.blockSensitivityAt_le_blockSensitivity`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L87) · `OAI.Paper320.blockSensitivityAt_le_blockSensitivity`
 
 ## `blockSensitivity_le`
 
@@ -158,7 +158,7 @@ Suppose that *local block sensitivity*(f, x) ≤ n for every function x from I t
 
 Then *block sensitivity*(f) ≤ n.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L91) · `OAI.Paper320.blockSensitivity_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L91) · `OAI.Paper320.blockSensitivity_le`
 
 ## `le_blockSensitivityAt`
 
@@ -168,7 +168,7 @@ Suppose that for every A ∈ blocks, for every B ∈ blocks, if A ≠ B, then A 
 
 Then #blocks ≤ *local block sensitivity*(f, x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L95) · `OAI.Paper320.le_blockSensitivityAt`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L95) · `OAI.Paper320.le_blockSensitivityAt`
 
 ## `blockSensitivityAt_le`
 
@@ -178,7 +178,7 @@ Suppose that for every finite set blocks of finite sets of elements of I, if (fo
 
 Then *local block sensitivity*(f, x) ≤ n.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L109) · `OAI.Paper320.blockSensitivityAt_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L109) · `OAI.Paper320.blockSensitivityAt_le`
 
 ## `exists_blockSensitivityAt_family`
 
@@ -189,7 +189,7 @@ There is a finite set blocks of finite sets of elements of I with the following 
 - Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is *disjoint* from B.
 - Let B ∈ blocks. Then B is *nonempty* and f(*flip*(x, B)) ≠ f(x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L120) · `OAI.Paper320.exists_blockSensitivityAt_family`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L120) · `OAI.Paper320.exists_blockSensitivityAt_family`
 
 ## `le_blockSensitivityAt_of_family`
 
@@ -199,7 +199,7 @@ Suppose that blocks(k) is *nonempty* for every element k of K. Suppose that (k �
 
 Then (the number of elements of K) ≤ *local block sensitivity*(f, x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L137) · `OAI.Paper320.le_blockSensitivityAt_of_family`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L137) · `OAI.Paper320.le_blockSensitivityAt_of_family`
 
 ## `eq_of_singleton_invariant`
 
@@ -211,7 +211,7 @@ Let x be a function from I to Bool. Let y be a function from I to Bool.
 
 Then f(x) = f(y).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L160) · `OAI.Paper320.eq_of_singleton_invariant`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L160) · `OAI.Paper320.eq_of_singleton_invariant`
 
 ## `sensitivity_pos_of_nonconstant`
 
@@ -221,11 +221,11 @@ Suppose that there are a function x from I to Bool and a function y from I to Bo
 
 Then 0 < *sensitivity*(f).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Basic.lean#L168) · `OAI.Paper320.sensitivity_pos_of_nonconstant`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Basic.lean#L168) · `OAI.Paper320.sensitivity_pos_of_nonconstant`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

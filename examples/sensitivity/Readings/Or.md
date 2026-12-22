@@ -10,7 +10,7 @@ The following are equivalent:
 - *disjunction*(x) = *true*.
 - There is an element k of K such that x(k) = *true*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Or.lean#L16) · `OAI.Paper320.orBits_eq_true`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Or.lean#L16) · `OAI.Paper320.orBits_eq_true`
 
 ## `orBits_eq_false`
 
@@ -20,7 +20,7 @@ The following are equivalent:
 - *disjunction*(x) = *false*.
 - Let k be an element of K. Then x(k) = *false*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Or.lean#L19) · `OAI.Paper320.orBits_eq_false`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Or.lean#L19) · `OAI.Paper320.orBits_eq_false`
 
 ## `orBits_zero`
 
@@ -28,7 +28,7 @@ Let K be a finite type.
 
 Then *disjunction*((k ∈ K ↦ *false*)) = *false*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Or.lean#L22) · `OAI.Paper320.orBits_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Or.lean#L22) · `OAI.Paper320.orBits_zero`
 
 ## `orBits_flip_of_witness`
 
@@ -38,7 +38,7 @@ Suppose that j ≠ i. Suppose that x(j) = *true*.
 
 Then *disjunction*(*flip*(x, {i})) = *disjunction*(x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Or.lean#L25) · `OAI.Paper320.orBits_flip_of_witness`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Or.lean#L25) · `OAI.Paper320.orBits_flip_of_witness`
 
 ## `orCopies_zero`
 
@@ -48,7 +48,7 @@ Suppose that f((x ∈ I ↦ *false*)) = *false*.
 
 Then *disjunction of disjoint copies*(f, (p ∈ (K × I) ↦ *false*)) = *false*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Or.lean#L34) · `OAI.Paper320.orCopies_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Or.lean#L34) · `OAI.Paper320.orCopies_zero`
 
 ## `sensitivity_orCopies_le`
 
@@ -58,7 +58,7 @@ Suppose that for every function x from I to Bool, if f(x) = *false*, then *local
 
 Then *sensitivity*((x ∈ ((K × I) → Bool) ↦ *disjunction of disjoint copies*(f, x))) ≤ max((the number of elements of K) · S₀, S₁).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Or.lean#L40) · `OAI.Paper320.sensitivity_orCopies_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Or.lean#L40) · `OAI.Paper320.sensitivity_orCopies_le`
 
 ## `card_le_blockSensitivityAt_orBits_zero`
 
@@ -66,7 +66,7 @@ Let K be a finite type.
 
 Then (the number of elements of K) ≤ *local block sensitivity*((x ∈ (K → Bool) ↦ *disjunction*(x)), (the constant function *false*)).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Or.lean#L73) · `OAI.Paper320.card_le_blockSensitivityAt_orBits_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Or.lean#L73) · `OAI.Paper320.card_le_blockSensitivityAt_orBits_zero`
 
 ## `blockSensitivityAt_orCopies_zero`
 
@@ -76,11 +76,11 @@ Suppose that f((the constant function *false*)) = *false*.
 
 Then (the number of elements of K) · *local block sensitivity*(f, (the constant function *false*)) ≤ *local block sensitivity*((x ∈ ((K × I) → Bool) ↦ *disjunction of disjoint copies*(f, x)), (the constant function *false*)).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Or.lean#L85) · `OAI.Paper320.blockSensitivityAt_orCopies_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Or.lean#L85) · `OAI.Paper320.blockSensitivityAt_orCopies_zero`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

@@ -14,7 +14,10 @@ concrete IREng of IR = {
     -- Infix: a ∖ b, a mod b; Sum, Prod, Power: arithmetic a + b, a · b, a ^ b, with the usual precedence;
     -- Phrase: “the *label* of x”, a noun phrase that ends in a simple term; Described: other noun phrases.
     -- BOr, BAnd, BNot: Boolean a ∨ b, a ∧ b, ¬a.
-    TPrec = Simple | Applied | Named | Infix | Sum | Prod | Quot | Power | BOr | BAnd | BNot | Phrase | Described ;
+    -- Negated: a negation −a; NegProd, NegQuot: a product or quotient whose first factor is a negation, −2 · x, −b / c.
+    -- Valued: “the value of P at x”, a Phrase that is bracketed beside a relation as well (relSide).
+    TPrec = Simple | Applied | Named | Infix | Sum | Prod | Quot | Power | BOr | BAnd | BNot | Phrase | Described
+          | Negated | NegProd | NegQuot | Valued ;
     -- A type with a symbol (ℕ, α) is bound as "x ∈ ℕ" or "S ⊆ α"; other types in words.
     Sym = HasSym | NoSym ;
     -- A label that begins with a verb (has, is, can, …) takes no copula: "H has …", not "H is has …".
@@ -24,16 +27,21 @@ concrete IREng of IR = {
     NegForm = DoesNot | ItIsFalse ;
     -- Where a predicate ends: at its label ("*log space*") or after an argument ("*disjoint* from B").
     Ends = AtLabel | AtArgument ;
-    -- What a type constructor needs to know about its argument to choose its wording.
-    TyKind = KNat | KVar | KFun | KOther ;
+    -- What a type constructor needs to know about its argument to choose its wording (KProd: a product, A × B).
+    TyKind = KNat | KVar | KFun | KProd | KOther ;
   lincat
-    Doc, Var, Ref, Concl, Numeral, Args, Items, ClassAdj, Pat, Val = Str ;
+    Doc, Var, Ref, Concl, Numeral, Args, Items, ClassAdj, Val = Str ;
+    -- A pattern (s) and, for the second part of a pair, its parts without brackets (tail): (a, b, c) is (a, (b, c)).
+    Pat = {s, tail : Str} ;
     -- A structure's element by its fields: s “*T* whose *f* is X and whose *g* is Y” (a term: “the …”), w the fields
     -- alone “whose *f* is X and whose *g* is Y” (a structure's entry, after its type).
     Made = {s, w : Str} ;
     Doms = {s, sym : Str} ;
     Lbl = {s, pl, art, neg : Str ; v : Verbal ; nk : NegForm} ;   -- neg: “does not *have* …” (IsNotLbl)
     Binds = {s : Str ; n : Count} ;
+    -- a: the conditions joined by "and" alone (ForallWith), where a comma ends them.
+    Conds = {s, a : Str ; n : Count} ;
+    Cmp, Each = {s : Str} ;
     Term = {s : Str ; p : TPrec} ;
     -- inl: the same sentences on one line (inside a bullet); afterSup: the form right after
     -- an assumption ("Then there is …"); items: the bullets alone, for a list that follows a choice
@@ -128,13 +136,15 @@ concrete IREng of IR = {
     -- Arithmetic with the usual precedence, as Lean parses it: + and − bind loosest and group to the left, then · and /
     -- (also to the left), then ^, whose base and exponent are bracketed unless simple. So 2 · M ^ 2 + 1 is
     -- (2 · (M ^ 2)) + 1, and a − (b + c), a / (b · c) and (a + b) ^ d keep their brackets.
+    -- A negation is bracketed after an operator and as the base of a power, a − (−b), a − (−2 · x), y · (−2), (−1)ⁿ, but
+    -- not at the start of a sum or a product, −2 · x − 3 · y, −b / (2 · a); −(x²) is the negation of a power.
     sumOp : Str -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} = \op,a,b ->
       {s = sumSide a ++ op ++ prodSide b ; p = Sum} ;
     -- A quotient is bracketed as an operand of · or /: (a / b) · c and (a / b) / c, never a / b · c.
     prodOp : Str -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} = \op,a,b ->
-      {s = prodSide a ++ op ++ powSide b ; p = Prod} ;
+      {s = prodLeft a ++ op ++ powSide b ; p = case a.p of { Negated | NegProd => NegProd ; _ => Prod }} ;
     quotOp : Str -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} = \op,a,b ->
-      {s = prodSide a ++ op ++ powSide b ; p = Quot} ;
+      {s = prodLeft a ++ op ++ powSide b ; p = case a.p of { Negated | NegProd => NegQuot ; _ => Quot }} ;
     -- A power is written with its exponent raised, a<sup>b</sup>: the raised text is the whole exponent, so it needs
     -- no brackets; the base keeps them unless simple, (a + b)<sup>2</sup>.
     powOp : {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} = \a,b ->
@@ -149,23 +159,37 @@ concrete IREng of IR = {
     notSide : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Simple | Applied | Named | BNot => t.s ; _ => paren t.s } ;
     raised : Str -> Str -> Str = \a,b -> glue (glue (glue a "<sup>") b) "</sup>" ;
     sumSide : {s : Str ; p : TPrec} -> Str = \t -> case t.p of {
-      Simple | Applied | Named | Sum | Prod | Quot | Power => t.s ; _ => paren t.s } ;
+      Simple | Applied | Named | Sum | Prod | Quot | Power | Negated | NegProd | NegQuot => t.s ; _ => paren t.s } ;
+    -- The right operand of + and −: a product or a quotient as it is, a + b · c, a − b / c (v0.2: a quotient was
+    -- bracketed, a / b + (b / a)).
     prodSide : {s : Str ; p : TPrec} -> Str = \t -> case t.p of {
-      Simple | Applied | Named | Prod | Power => t.s ; _ => paren t.s } ;
+      Simple | Applied | Named | Prod | Quot | Power => t.s ; _ => paren t.s } ;
+    -- The left operand of · and /.
+    prodLeft : {s : Str ; p : TPrec} -> Str = \t -> case t.p of {
+      Simple | Applied | Named | Prod | Power | Negated | NegProd => t.s ; _ => paren t.s } ;
     powSide : {s : Str ; p : TPrec} -> Str = \t -> case t.p of {
       Simple | Applied | Named | Power => t.s ; _ => paren t.s } ;
     -- Operands of a relation bracket a noun phrase that may run on (Described); operands of an operator
     -- bracket anything compound.
     operand : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Described => paren t.s ; _ => t.s } ;
     tight : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Simple | Applied | Named => t.s ; _ => paren t.s } ;
+    -- The object of a noun phrase ("the constant function −N", "the sum of −a over all x"): as tight, but a negation
+    -- stays unbracketed there, as in v0.1; only an operator or a symbol before it brackets it.
+    npObj : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Simple | Applied | Named | Negated => t.s ; _ => paren t.s } ;
     applied : Str -> {s : Str ; p : TPrec} = \s -> {s = s ; p = Applied} ;
     -- An argument of a sentence frame next to the frame's own label: a label alone is bracketed too,
     -- so that two frames cannot both read “*A* *B* for X”.
     beside : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Described | Named => paren t.s ; _ => t.s } ;
+    -- The two sides of a relation (=, <, ∣, …, and → or = o( ) in a limit): as operand, and “the value of P at x” is
+    -- bracketed too, "(the value of P at x) = 0", so that "at x = 0" is not read together. Elsewhere it stays
+    -- unbracketed, |the value of P at x|, ⌊the value of P at x⌋.
+    relSide : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Described | Valued => paren t.s ; _ => t.s } ;
     relation : Str -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} -> {s, c : Str ; k : PKind} = \op,a,b ->
-      atom (operand a ++ op ++ operand b) ;
+      atom (relSide a ++ op ++ relSide b) ;
+    inRel : Str -> {sym : Str} -> {s : Str ; p : TPrec} -> {s : Str ; p : TPrec} -> {s, c : Str ; k : PKind} = \op,t,a,b ->
+      worded "in" "In" (t.sym ++ comma ++ relSide a ++ op ++ relSide b) Quant ;
     -- "Let x be <noun phrase>" but "Let x = <formula>".
-    be : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Phrase | Described => "be" ++ t.s ; _ => "=" ++ t.s } ;
+    be : {s : Str ; p : TPrec} -> Str = \t -> case t.p of { Phrase | Described | Valued => "be" ++ t.s ; _ => "=" ++ t.s } ;
     -- "Let z ∈ ℕ" or "Let x be a sequence of natural numbers".
     being : Str -> {sg, pl, compl, sym, bind, art : Str ; has : Sym ; kind : TyKind} -> Str = \x,t ->
       case t.has of { HasSym => x ++ t.bind ; NoSym => x ++ "be" ++ t.art ++ t.sg ++ t.compl } ;
@@ -215,6 +239,11 @@ concrete IREng of IR = {
     MoreTyU x u r = {names = listed x {s = r.names ; n = r.n} ; univs = listed u {s = r.univs ; n = r.n} ; n = Many} ;
     -- The condition after "with" is bracketed when it is compound ("with (for every y, P)"), like a case's.
     LetTyWith x t p d = sentence KLet ("Let" ++ being x t ++ "with" ++ condition p) d ;
+    -- "Let f be the function from ℝ to ℝ defined by f(x) = 2 / (x + 1)."; "… defined by S(x, y) = …" for two arguments.
+    LetFunDef f t xs b d = sentence KLet ("Let" ++ f ++ "be" ++ "the" ++ t.sg ++ t.compl ++ "defined" ++ "by"
+                                          ++ glue f (paren xs.c) ++ "=" ++ operand b) d ;
+    -- "Call a set S of integers good if (for every a ∈ S, a > 0)."; a compound Q is bracketed, as after "with".
+    CallIf g x t q d = sentence KLet ("Call" ++ some x t ++ g ++ "if" ++ condition q) d ;
     LetIn x a d = sentence KLet ("Let" ++ x ++ "∈" ++ operand a) d ;
     LetInWith x a p d = sentence KLet ("Let" ++ x ++ "∈" ++ operand a ++ "with" ++ condition p) d ;
     LetGe x lo d = sentence KLet ("Let" ++ x ++ "≥" ++ operand lo) d ;
@@ -280,6 +309,22 @@ concrete IREng of IR = {
        items = [] ; k = KThen} ;
     -- A definition's own claim (the glossary): "By definition, *f*(x) = …", "By definition, H is *X* if and only if …".
     ByDefinitionConcl c = final ("By" ++ "definition" ++ comma ++ c) ;
+    -- "By definition, X is the maximum of v over all x with the following properties, or 0 if they hold for no x:"
+    -- and the bullets (the conditions of FinSupAllWhere…, one per bullet). Not "or 0 if there are none", which may be
+    -- read as "if no property is listed"; nor "if no x satisfies all of them", which
+    -- reads as broken English when the variable's name is a plural word ("no blocks satisfies").
+    ByDefinitionMax t x xs v = final ("By" ++ "definition" ++ comma ++ operand t ++ "is the maximum of" ++ npObj v
+                                      ++ "over all" ++ x ++ "with the following properties" ++ comma
+                                      ++ "or 0 if they hold for no" ++ x ++ bullets xs) ;
+    ByDefinitionMax2 t x y xs v = final ("By" ++ "definition" ++ comma ++ operand t ++ "is the maximum of" ++ npObj v
+                                         ++ "over all" ++ x ++ "and" ++ y ++ "with the following properties" ++ comma
+                                         ++ "or 0 if they hold for no pair" ++ paren (x ++ comma ++ y)
+                                         ++ bullets xs) ;
+    ByDefinitionMax3 t x y z xs v = final ("By" ++ "definition" ++ comma ++ operand t ++ "is the maximum of" ++ npObj v
+                                           ++ "over all" ++ x ++ comma ++ y ++ "and" ++ z
+                                           ++ "with the following properties" ++ comma ++ "or 0 if they hold for no triple"
+                                           ++ paren (x ++ comma ++ y ++ comma ++ z)
+                                           ++ bullets xs) ;
     -- A type defined as another, in the plural: "By definition, *words* are lists of Booleans."
     DefinedType a b = final ("By" ++ "definition" ++ comma ++ a.pl ++ a.compl ++ "are" ++ b.pl ++ b.compl ++ stop) ;
     DefinedTypeArgs l xs b = final ("Elements of" ++ glue l.s (paren xs) ++ "are" ++ b.pl ++ b.compl ++ stop) ;
@@ -348,11 +393,17 @@ concrete IREng of IR = {
     TFunMany ds b = worded_ty "function" "functions" ("from" ++ ds.s ++ "to" ++ b.ref) (paren (ds.sym ++ "→" ++ codomain b)) "a" **
                  {kind = KFun ; inner = ds.sym ++ "→" ++ codomain b} ;
     TProd a b = worded_ty "pair" "pairs" ("in" ++ a.sym ++ "×" ++ b.sym) (paren (a.sym ++ "×" ++ b.sym)) "a" **
-                  {ref = a.sym ++ "×" ++ b.sym} ;
+                  {ref = a.sym ++ "×" ++ b.sym ; kind = KProd} ;
+    -- A × (B × C) written as one product of tuples, "tuples in A × B × C", as in Lean (× groups to the right); a
+    -- product C is written without its brackets too: A × (B × (C₁ × C₂)) is A × B × C₁ × C₂.
+    TTuple a b c = let last : Str = case c.kind of { KProd => c.ref ; _ => c.sym } in
+                   worded_ty "tuple" "tuples" ("in" ++ a.sym ++ "×" ++ b.sym ++ "×" ++ last)
+                     (paren (a.sym ++ "×" ++ b.sym ++ "×" ++ last)) "a" **
+                     {ref = a.sym ++ "×" ++ b.sym ++ "×" ++ last ; kind = KProd} ;
     TSum a b = worded_ty "element" "elements" ("of" ++ a.sym ++ "⊕" ++ b.sym) (paren (a.sym ++ "⊕" ++ b.sym)) "an" ;
     TEmbed a b = worded_ty "embedding" "embeddings" ("of" ++ a.sym ++ "into" ++ b.sym) (paren (a.sym ++ "↪" ++ b.sym)) "an" ;
     TLbl l = worded_ty l.s l.pl [] l.s l.art ;
-    -- A type constructor applied to terms, such as the type D.chosenGL: "element of *chosen GL*(D)".
+    -- A type constructor applied to terms, such as the type D.chosenFamily: "element of *chosen family*(D)".
     TLblArgs l xs = worded_ty "element" "elements" ("of" ++ glue l.s (paren xs)) (glue l.s (paren xs)) "an" ;
     -- "a *language family* over α": the symbolic form (a type as an argument: "the type *language family* over α")
     -- keeps the words too, so it is never "*language family*(α)". A parameter in words is bracketed, so that nested
@@ -374,7 +425,7 @@ concrete IREng of IR = {
     LblT l = {s = l.s ; p = Named} ;
     LblApp l xs = applied (glue l.s (paren xs)) ;
     -- A function of one argument with the frame “the {label} of {1}” in Frames.tsv.
-    LblOf l x = {s = "the" ++ l.s ++ "of" ++ tight x ; p = Phrase} ;
+    LblOf l x = {s = "the" ++ l.s ++ "of" ++ npObj x ; p = Phrase} ;
     -- Finset.range n. Fin n, a type, is written without the 1: {0, …, n − 1}.
     FinsetRange k = simple (braces ("0" ++ comma ++ "1" ++ comma ++ "…" ++ comma ++ tight k ++ "−" ++ "1")) ;
     Call f xs = applied (glue f (paren xs)) ;
@@ -386,17 +437,28 @@ concrete IREng of IR = {
     Mul = prodOp "·" ;
     Div = quotOp "/" ;
     Pow = powOp ;
-    Neg a = simple (glue "−" (tight a)) ;
+    Neg a = {s = glue "−" (tight a) ; p = Negated} ;
     Cast a = simple (glue "↑" (tight a)) ;
-    -- Division of natural numbers rounds down: ⌊a / b⌋.
-    NatDiv a b = simple (glue (glue "⌊" (tight a ++ "/" ++ tight b)) "⌋") ;
-    -- Subtraction of natural numbers stops at 0: (a − b)₊ = max(a − b, 0).
-    NatSub a b = simple (glue (paren (tight a ++ "−" ++ tight b)) "₊") ;
+    -- Division of natural numbers rounds down: ⌊a / b⌋. Inside the brackets the operands are bracketed as those of /:
+    -- ⌊n · (n + 1) / 2⌋ (v0.2: also a product was, ⌊(n · (n + 1)) / 2⌋). ⌊(a / b)⌋ is Floor of a quotient.
+    NatDiv a b = simple (glue (glue "⌊" (prodLeft a ++ "/" ++ powSide b)) "⌋") ;
+    -- Subtraction of natural numbers stops at 0: (a − b)₊ = max(a − b, 0). Inside its brackets the operands are
+    -- bracketed as those of −: (2 · x − 3)₊, (a − (b + c))₊ (v0.2: also (2 · x) and (a + b) were).
+    NatSub a b = simple (glue (paren (sumSide a ++ "−" ++ prodSide b)) "₊") ;
     As a t = simple (paren (a.s ++ ":" ++ t.sym)) ;
     Lam x b = simple (paren (x ++ "↦" ++ b.s)) ;
-    PVar x = x ;
-    PPair p q = paren (p ++ comma ++ q) ;
-    LamPair p q b = simple (paren (paren (p ++ comma ++ q) ++ "↦" ++ b.s)) ;
+    PVar x = {s = x ; tail = x} ;
+    -- A pair whose second part is a pair is one tuple, as in Lean: (a, b, c) is (a, (b, c)) (v0.2: it was written so).
+    PPair p q = {s = paren (p.s ++ comma ++ q.tail) ; tail = p.s ++ comma ++ q.tail} ;
+    LamPair p q b = simple (paren (paren (p.s ++ comma ++ q.tail) ++ "↦" ++ b.s)) ;
+    SetOfPat p q t c = case t.has of {
+        HasSym => simple (braces (paren (p.s ++ comma ++ q.tail) ++ t.bind ++ ":" ++ c.s)) ;
+        -- "the set of pairs (a, b, c) in ℤ × (ℤ × ℤ)": the type's words say what T is (a label in them too).
+        NoSym => described ("the set of" ++ t.pl ++ paren (p.s ++ comma ++ q.tail) ++ t.compl ++ "such that" ++ c.s) } ;
+    FilterSetPat p q a c = simple (braces (paren (p.s ++ comma ++ q.tail) ++ "∈" ++ tight a ++ ":" ++ c.s)) ;
+    LamPPat p q c = described ("the property" ++ paren (p.s ++ comma ++ q.tail) ++ "↦" ++ c.s) ;
+    -- A claim about the parts of t: "with (a, b) = t, P", whose scope ends where a quantifier's would.
+    WithPat p q t c = worded "with" "With" (paren (p.s ++ comma ++ q.tail) ++ "=" ++ operand t ++ comma ++ c.s) Quant ;
     FieldVal x = operand x ;
     -- A function whose argument the body does not use shows the argument's type.
     LamTy x t b = simple (paren (x ++ "∈" ++ t.sym ++ "↦" ++ b.s)) ;
@@ -410,9 +472,10 @@ concrete IREng of IR = {
         NoSym => described ("the set of" ++ t.pl ++ x ++ t.compl ++ "such that" ++ p.s) } ;
     SetOfOutside x t a p = case t.has of {
         HasSym => simple (braces (x ++ t.bind ++ "∖" ++ tight a ++ ":" ++ p.s)) ;
-        NoSym => described ("the set of" ++ t.pl ++ x ++ t.compl ++ "outside" ++ tight a ++ "such that" ++ p.s) } ;
+        NoSym => described ("the set of" ++ t.pl ++ x ++ t.compl ++ "outside" ++ npObj a ++ "such that" ++ p.s) } ;
     FilterSet i a p = simple (braces (i ++ "∈" ++ tight a ++ ":" ++ p.s)) ;
     Pair a b = simple (paren (operand a ++ comma ++ operand b)) ;
+    Tuple a b xs = simple (paren (operand a ++ comma ++ operand b ++ comma ++ xs)) ;
     UnitT = simple ("(" ++ "GLUE" ++ ")") ;
     ListNil = simple ("[" ++ "GLUE" ++ "]") ;
     -- A closed phrase: bracketed only next to a label in a frame, like a bare label.
@@ -435,6 +498,13 @@ concrete IREng of IR = {
     Lt = relation "<" ;
     Ge = relation "≥" ;
     Gt = relation ">" ;
+    -- "in ℝ, a ≤ b": bracketed in a conjunction like a quantified claim, so that "in ℝ" is not read over the rest.
+    InEq t a b = inRel "=" t a b ;
+    InNe t a b = inRel "≠" t a b ;
+    InLe t a b = inRel "≤" t a b ;
+    InLt t a b = inRel "<" t a b ;
+    InGe t a b = inRel "≥" t a b ;
+    InGt t a b = inRel ">" t a b ;
     LengthAtLeast c n = atom (operand c ++ "has length at least" ++ operand n) ;
     HasLength c n = atom (operand c ++ "has length" ++ operand n) ;
     IsPrefix p w = atom (operand p ++ "is a prefix of" ++ operand w) ;
@@ -466,6 +536,8 @@ concrete IREng of IR = {
                                   ++ comma ++ "and" ++ rightOf Conj s) ;
     VarHolds f xs = atom (glue f (paren xs)) ;
     VarFails f xs = fails (glue f (paren xs)) ;
+    IsCalled g a = atom (operand a ++ "is" ++ g) ;
+    IsNotCalled g a = denied (operand a ++ "is" ++ "not" ++ g) ;
     -- "P holds": a bare P after a list of names ("for all propositions x, y and z, y and …") would read as one more name.
     VarProp v = atom (v ++ "holds") ;
     And p q = {s = left p ++ "and" ++ rightOf Conj q ; c = leftC p ++ "and" ++ rightOf Conj q ; k = Conj} ;
@@ -493,6 +565,14 @@ concrete IREng of IR = {
         _ => worded "for every" "For every" (bare x t ++ comma ++ p.s) Quant } ;
     ForallMany ns t p = worded "for all" "For all" (t.pl ++ ns.s ++ t.compl ++ comma ++ p.s) Quant ;
     ExistsSuch x t p = worded "there is" "There is" (some x t ++ "such that" ++ p.s) (existsKind p.k) ;
+    -- "a is the least x ∈ T such that P" (v0.2): it ends with P, as an existential does, and is bracketed alike.
+    -- When P is itself "there is … such that …", "for which" keeps two "such that" from following each other.
+    IsLeastSuch a x t p = let w : Str = case p.k of { Exist => "for which" ; _ => "such that" } in
+                          {s = operand a ++ "is the least" ++ bare x t ++ w ++ p.s ;
+                           c = operand a ++ "is the least" ++ bare x t ++ w ++ p.s ; k = existsKind p.k} ;
+    IsGreatestSuch a x t p = let w : Str = case p.k of { Exist => "for which" ; _ => "such that" } in
+                             {s = operand a ++ "is the greatest" ++ bare x t ++ w ++ p.s ;
+                              c = operand a ++ "is the greatest" ++ bare x t ++ w ++ p.s ; k = existsKind p.k} ;
     NoneSuch x t p = worded "there is no" "There is no" (bare x t ++ "such that" ++ p.s) (existsKind p.k) ;
     ExistsMany bs p = worded "there are" "There are" (bs.s ++ "such that" ++ p.s) (existsKind p.k) ;
     ExistsIn x a p = worded "there is" "There is" (x ++ "∈" ++ operand a ++ "such that" ++ p.s) (existsKind p.k) ;
@@ -507,19 +587,23 @@ concrete IREng of IR = {
         _ => worded "for infinitely many" "For infinitely many" (bare x t ++ comma ++ p.s) Quant } ;
     -- Along Filter.atTop: for every large enough x.
     Eventually x t p = worded "for all sufficiently large" "For all sufficiently large" (bare x t ++ comma ++ p.s) Quant ;
-    TendstoTop x t b = atom (operand b ++ "→" ++ "∞" ++ "as" ++ x ++ "→" ++ "∞" ++ "in" ++ t.sym) ;
+    TendstoTop x t b = atom (relSide b ++ "→" ++ "∞" ++ "as" ++ x ++ "→" ++ "∞" ++ "in" ++ t.sym) ;
+    InTendstoTop u x t b = worded "in" "In" (u.sym ++ comma ++ relSide b ++ "→" ++ "∞" ++ "as" ++ x ++ "→" ++ "∞" ++ "in"
+                                             ++ t.sym) Quant ;
+    -- The limit a in the topology of b's type (nhds a).
+    TendstoNhdsTop x t b a = atom (relSide b ++ "→" ++ relSide a ++ "as" ++ x ++ "→" ++ "∞" ++ "in" ++ t.sym) ;
     -- Along the almost-everywhere filter of μ: P holds outside a set of μ-measure 0.
     AlmostEvery x t m p = worded "for almost every" "For almost every" (bare x t ++ "under" ++ operand m ++ comma ++ p.s) Quant ;
     -- Little o along Filter.atTop: for every ε > 0, ‖a‖ ≤ ε ‖b‖ for all sufficiently large x (not "a / b → 0",
     -- which differs where b = 0). "o" is a reserved name, so o( ) is never a variable applied.
-    LittleOTop x t a b = atom (operand a ++ "=" ++ glue "o" (paren b.s) ++ "as" ++ x ++ "→" ++ "∞" ++ "in" ++ t.sym) ;
-    ConstFun c = described ("the" ++ "constant" ++ "function" ++ tight c) ;
+    LittleOTop x t a b = atom (relSide a ++ "=" ++ glue "o" (paren b.s) ++ "as" ++ x ++ "→" ++ "∞" ++ "in" ++ t.sym) ;
+    ConstFun c = described ("the" ++ "constant" ++ "function" ++ npObj c) ;
     FunUpdate g a b = simple (paren (operand g ++ "with" ++ operand a ++ "sent to" ++ operand b)) ;
     Iterate g k x = simple (paren (operand g ++ "applied" ++ operand k ++ "times to" ++ operand x)) ;
-    PairFst p = described ("the first component of" ++ tight p) ;
-    PairSnd p = described ("the second component of" ++ tight p) ;
+    PairFst p = described ("the first component of" ++ npObj p) ;
+    PairSnd p = described ("the second component of" ++ npObj p) ;
     ListRange k = simple (glue (glue "[" ("0" ++ comma ++ "1" ++ comma ++ "…" ++ comma ++ tight k ++ "−" ++ "1")) "]") ;
-    ListMap x xs b = described ("the list of" ++ tight b ++ "for the entries" ++ x ++ "of" ++ tight xs) ;
+    ListMap x xs b = described ("the list of" ++ npObj b ++ "for the entries" ++ x ++ "of" ++ npObj xs) ;
 
     -- General notation.
     -- The real part of a complex number.
@@ -550,26 +634,37 @@ concrete IREng of IR = {
     -- Compound, so that ↑(x⁻¹) and (↑x)⁻¹ read differently.
     -- "⁻¹" is two tokens for the tokenizer (⁻ is a symbol, ¹ a word character).
     Inv a = {s = glue (glue (tight a) "⁻") "¹" ; p = Infix} ;
-    Sup x t b = described ("the supremum of" ++ tight b ++ "over all" ++ bare x t) ;
-    SupIn x a b = described ("the supremum of" ++ tight b ++ "over all" ++ x ++ "∈" ++ operand a) ;
+    Sup x t b = described ("the supremum of" ++ npObj b ++ "over all" ++ bare x t) ;
+    SupIn x a b = described ("the supremum of" ++ npObj b ++ "over all" ++ x ++ "∈" ++ operand a) ;
     SetOfIn x a p = described ("the set of" ++ x ++ "∈" ++ operand a ++ "such that" ++ p.s) ;
-    Image f a = described ("the image of" ++ tight a ++ "under" ++ tight f) ;
+    Image f a = described ("the image of" ++ npObj a ++ "under" ++ npObj f) ;
     TopT = simple "⊤" ;
     -- The instance argument [Fact P].
     AssumeFact p d = sentence KLet ("Assume the fact that" ++ p.s) d ;
     -- Finite sums and products: over a finite set s, or over all elements of a finite type.
-    FinSum x s b = described ("the sum of" ++ tight b ++ "over all" ++ x ++ "∈" ++ operand s) ;
-    FinProd x s b = described ("the product of" ++ tight b ++ "over all" ++ x ++ "∈" ++ operand s) ;
-    FinSumAll x t b = described ("the sum of" ++ tight b ++ "over all" ++ every x t) ;
+    FinSum x s b = described ("the sum of" ++ npObj b ++ "over all" ++ x ++ "∈" ++ operand s) ;
+    FinProd x s b = described ("the product of" ++ npObj b ++ "over all" ++ x ++ "∈" ++ operand s) ;
+    FinSumAll x t b = described ("the sum of" ++ npObj b ++ "over all" ++ every x t) ;
     -- The lower Lebesgue integral of a function with values in [0, ∞] (possibly ∞), against the measure μ.
     -- ∫⁻ is two tokens to the tokenizer (∫, then the raised minus), as ⁻¹ is.
     LowerIntegral x t m b = described (glue "∫" "⁻" ++ bare x t ++ comma ++ operand b ++ glue "∂" (tight m)) ;
-    FinProdAll x t b = described ("the product of" ++ tight b ++ "over all" ++ every x t) ;
-    FinSup x s b = described ("the maximum of" ++ tight b ++ "over all" ++ x ++ "∈" ++ operand s) ;
-    FinInf x s b = described ("the minimum of" ++ tight b ++ "over all" ++ x ++ "∈" ++ operand s) ;
-    FinSupAll x b = described ("the maximum of" ++ tight b ++ "over all" ++ x) ;
-    FinInfAll x b = described ("the minimum of" ++ tight b ++ "over all" ++ x) ;
+    FinProdAll x t b = described ("the product of" ++ npObj b ++ "over all" ++ every x t) ;
+    FinSup x s b = described ("the maximum of" ++ npObj b ++ "over all" ++ x ++ "∈" ++ operand s) ;
+    FinInf x s b = described ("the minimum of" ++ npObj b ++ "over all" ++ x ++ "∈" ++ operand s) ;
+    FinSupAll x b = described ("the maximum of" ++ npObj b ++ "over all" ++ x) ;
+    FinInfAll x b = described ("the minimum of" ++ npObj b ++ "over all" ++ x) ;
+    -- The condition is bracketed unless it is atomic, so that ", or 0 …" cannot be read into a binder that ends it.
+    FinSupAllWhere x p b = described ("the maximum of" ++ npObj b ++ "over all" ++ x ++ "such that" ++ left p
+                                      ++ comma ++ "or 0 if there is none") ;
+    FinSupAllWhere2 x y p b = described ("the maximum of" ++ npObj b ++ "over all" ++ x ++ "and" ++ y ++ "such that"
+                                         ++ left p ++ comma ++ "or 0 if there are none") ;
+    FinSupAllWhere3 x y z p b = described ("the maximum of" ++ npObj b ++ "over all" ++ x ++ comma ++ y ++ "and" ++ z
+                                           ++ "such that" ++ left p ++ comma ++ "or 0 if there are none") ;
+    EqTrueWhen t p = {s = operand t ++ "=" ++ "*" ++ "GLUE" ++ "true" ++ "GLUE" ++ "*" ++ "exactly when" ++ rightOf Cond p ;
+                      c = operand t ++ "=" ++ "*" ++ "GLUE" ++ "true" ++ "GLUE" ++ "*" ++ "exactly when" ++ rightOf Cond p ;
+                      k = Cond} ;
     CardWhere x t p = described ("the number of" ++ every x t ++ "such that" ++ p.s) ;
+    CardWherePat a b t p = described ("the number of" ++ every (paren (a.s ++ comma ++ b.tail)) t ++ "such that" ++ p.s) ;
     LetFinType x d = sentence KLet ("Let" ++ x ++ "be" ++ "a" ++ "finite" ++ "type") d ;
     LetFinTypeTwo x y d = sentence KLet ("Let" ++ x ++ "and" ++ y ++ "be" ++ "finite" ++ "types") d ;
     LetTypeThat x c d = sentence KLet ("Let" ++ x ++ "be" ++ "a" ++ "type" ++ "that" ++ "is" ++ c) d ;
@@ -583,7 +678,7 @@ concrete IREng of IR = {
     SingletonT a = simple (braces (operand a)) ;
     BotT = simple "⊥" ;
     Comp = infix "∘" ;
-    ComplT a = described ("the complement of" ++ tight a) ;
+    ComplT a = described ("the complement of" ++ npObj a) ;
     -- A dependent function type (w : T) → U(w).
     TPi x t u = worded_ty "function" "functions" ("assigning to each" ++ bare x t ++ u.art ++ u.sg ++ u.compl)
       (paren (paren (x ++ ":" ++ t.sym) ++ "→" ++ u.sym)) "a" ** {kind = KFun} ;
@@ -623,5 +718,74 @@ concrete IREng of IR = {
       simple (paren (c1.v ++ "if" ++ operand t ++ "=" ++ c1.p ++ comma ++ c2.v ++ "if" ++ operand t ++ "=" ++ c2.p ++ comma ++ c3.v ++ "if" ++ operand t ++ "=" ++ c3.p ++ comma ++ c4.v ++ "if" ++ operand t ++ "=" ++ c4.p ++ comma ++ "and" ++ operand v ++ "in" ++ "all" ++ "other" ++ "cases")) ;
     MatchElse6 t c1 c2 c3 c4 c5 v =
       simple (paren (c1.v ++ "if" ++ operand t ++ "=" ++ c1.p ++ comma ++ c2.v ++ "if" ++ operand t ++ "=" ++ c2.p ++ comma ++ c3.v ++ "if" ++ operand t ++ "=" ++ c3.p ++ comma ++ c4.v ++ "if" ++ operand t ++ "=" ++ c4.p ++ comma ++ c5.v ++ "if" ++ operand t ++ "=" ++ c5.p ++ comma ++ "and" ++ operand v ++ "in" ++ "all" ++ "other" ++ "cases")) ;
+
+    -- v0.2.
+    TRat = symbol_ty "rational number" "rational numbers" "ℚ" "a" ;
+    -- The nonnegative reals as an interval, like [0, ∞] (TZeroToInfinity); the positive natural numbers ℕ⁺.
+    TNonnegReal = symbol_ty "nonnegative real number" "nonnegative real numbers" (glue "[" "0" ++ comma ++ glue "∞" ")") "a" ;
+    TPosNat = symbol_ty "positive natural number" "positive natural numbers" (raised "ℕ" "+") "a" ;
+    -- "Let x ∈ ℕ be 16."; a type without a symbol: "Let b be a Boolean equal to v."
+    LetTyBe x t v d = case t.has of {
+      HasSym => sentence KLet ("Let" ++ x ++ t.bind ++ "be" ++ v.s) d ;
+      NoSym => sentence KLet ("Let" ++ x ++ "be" ++ t.art ++ t.sg ++ t.compl ++ "equal" ++ "to" ++ v.s) d } ;
+    -- Each compound condition is bracketed, so "with P and Q" is two conditions and "with (P and Q)" one.
+    OneCond p = {s = left p ; a = left p ; n = One} ;
+    MoreConds p cs = {s = listed (left p) cs ; a = left p ++ "and" ++ cs.a ; n = Many} ;
+    ExistsWith x t cs p = worded "there is" "There is" (some x t ++ "with" ++ cs.s ++ "such that" ++ p.s) (existsKind p.k) ;
+    ExistsManyWith bs cs p = worded "there are" "There are" (bs.s ++ "with" ++ cs.s ++ "such that" ++ p.s) (existsKind p.k) ;
+    -- ⌊(a / b)⌋ keeps its brackets: ⌊a / b⌋ is the division of natural numbers (NatDiv).
+    Floor x = simple (glue (glue "⌊" (case x.p of { Quot | NegQuot => paren x.s ; _ => x.s })) "⌋") ;
+    Ceil x = simple (glue (glue "⌈" x.s) "⌉") ;
+    -- n!, (n + 1)!, and (n!)! rather than n!!, which reads as the double factorial. It binds like a power: a product
+    -- does not bracket it, (n + 1) · n!, but an operator before it does, √(n!) and #(n!), so that √n! is only (√n)!.
+    Factorial n = {s = glue (tight n) "!" ; p = Power} ;
+    Choose n k = simple (paren (operand n ++ "choose" ++ operand k)) ;
+    -- The base is bracketed unless it is a name or a numeral: log_(f(y))(x), since log_f(y)(x) would also be
+    -- log_f(y) applied to x.
+    Logb b x = {s = glue (sub "log" (case b.p of { Simple => b.s ; _ => paren b.s })) (paren (operand x)) ; p = Applied} ;
+    ImPart x = simple (glue "Im" (paren (operand x))) ;
+    -- "the closed interval [a, b]", not "[a, b]", which is a list of two entries (ListOf). The brackets end the phrase.
+    IntervalCC a b = simple ("the" ++ "closed" ++ "interval" ++ glue (glue "[" (operand a ++ comma ++ operand b)) "]") ;
+    IntervalCO a b = simple ("the" ++ "interval" ++ glue (glue "[" (operand a ++ comma ++ operand b)) ")") ;
+    IntervalOC a b = simple ("the" ++ "interval" ++ glue (glue "(" (operand a ++ comma ++ operand b)) "]") ;
+    IntervalOO a b = simple ("the" ++ "open" ++ "interval" ++ paren (operand a ++ comma ++ operand b)) ;
+    SetLit a xs = simple (braces (operand a ++ comma ++ xs)) ;
+    Preimage f a = described ("the preimage of" ++ npObj a ++ "under" ++ npObj f) ;
+    -- Not P(x), which is a function P applied (a polynomial is not one in Lean), and not P′, which a variable's name
+    -- may end with. Each ends in a simple term, like “the *label* of x” (LblOf). The value is bracketed beside a
+    -- relation, "(the value of P at x) = 0": unbracketed, a reader may take "at x = 0" together, the value of P at the
+    -- point x = 0. Only there
+    -- (Valued, relSide): as an argument or inside |…| it stays as it was, *floor*(the value of P at x).
+    PolyEval x p = {s = "the value of" ++ npObj p ++ "at" ++ npObj x ; p = Valued} ;
+    PolyCoeff p k = {s = "the coefficient of degree" ++ npObj k ++ "in" ++ npObj p ; p = Phrase} ;
+    PolyDeriv p = {s = "the derivative of" ++ npObj p ; p = Phrase} ;
+
+    -- Guarded quantifiers, shared comparisons and chains.
+    -- "for every x ∈ ℝ with x ≠ 0, P", also after a claim of one clause: "P for every x ∈ ℝ with x ≠ 0" left x unbound
+    -- to the end of a long P, which blind comparisons judged worse.
+    -- The conditions are joined by "and" alone, so that the first comma ends them: with a comma list, "with A, B and C,
+    -- P, Q and R" would also be one condition A and the claim "B and C, P, Q and R".
+    ForallWith x t cs p = worded "for every" "For every" (bare x t ++ "with" ++ cs.a ++ comma ++ p.s) Quant ;
+    CmpLt b = {s = "<" ++ operand b} ;
+    CmpLe b = {s = "≤" ++ operand b} ;
+    CmpGt b = {s = ">" ++ operand b} ;
+    CmpGe b = {s = "≥" ++ operand b} ;
+    CmpNe b = {s = "≠" ++ operand b} ;
+    CmpMem b = {s = "∈" ++ operand b} ;
+    EachTwo x y c = {s = x ++ comma ++ y ++ c.s} ;
+    EachMore x e = {s = x ++ comma ++ e.s} ;
+    -- A conjunction, like the predicates of one subject: bracketed as the left operand of "and", so that "x, y > 0
+    -- and P" is only EachAnd, whose Lean groups to the right as ∧ does.
+    AllEach e = preds e.s ;
+    EachAnd e p = preds (e.s ++ "and" ++ rightOf Conj p) ;
+    Chain a c d = preds (operand a ++ c.s ++ d.s) ;
+    ChainAnd a c d p = preds (operand a ++ c.s ++ d.s ++ "and" ++ rightOf Conj p) ;
+    -- {0, 1, …, m}: Finset.range (m + 1). A compound m is bracketed, so {0, 1, …, (k − 1)} is not FinsetRange k.
+    FinsetRangeUpTo m = simple (braces ("0" ++ comma ++ "1" ++ comma ++ "…" ++ comma ++ tight m)) ;
+    ListRangeUpTo m = simple (glue (glue "[" ("0" ++ comma ++ "1" ++ comma ++ "…" ++ comma ++ tight m)) "]") ;
+    FinSumIcc x t a b f = described ("the sum of" ++ npObj f ++ "over all" ++ bare x t ++ "with" ++ operand a ++ "≤" ++ x
+                                     ++ "≤" ++ operand b) ;
+    FinProdIcc x t a b f = described ("the product of" ++ npObj f ++ "over all" ++ bare x t ++ "with" ++ operand a ++ "≤"
+                                      ++ x ++ "≤" ++ operand b) ;
 
 }

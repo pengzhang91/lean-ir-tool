@@ -8,7 +8,7 @@ Let k and r be natural numbers. Let T be an element of *tournament*(k). Let labe
 
 Then *image*((c ↦ (i, c)), *full set*) is *disjoint* from *image*((j ↦ (j, label(i, j))), {x ∈ *full set* : the *underlying digraph* of T has an *edge* from i to x}).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveChildren.lean#L17) · `OAI.Paper320.rowChildren_disjoint`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveChildren.lean#L17) · `OAI.Paper320.rowChildren_disjoint`
 
 ## `rowChildren_card`
 
@@ -16,7 +16,7 @@ Let k and r be natural numbers. Let T be an element of *tournament*(k). Let labe
 
 Then #*child block set*(T, label, i) = r + (the number of x ∈ {0, …, k − 1} such that the *underlying digraph* of T has an *edge* from i to x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveChildren.lean#L28) · `OAI.Paper320.rowChildren_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveChildren.lean#L28) · `OAI.Paper320.rowChildren_card`
 
 ## `regular_rowChildren_card`
 
@@ -24,11 +24,11 @@ Let M and r be natural numbers. Let T be an element of *regular tournament*(M). 
 
 Then #*child block set*(the *underlying tournament* of T, label, i) = r + M<sup>2</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveChildren.lean#L36) · `OAI.Paper320.regular_rowChildren_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveChildren.lean#L36) · `OAI.Paper320.regular_rowChildren_card`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

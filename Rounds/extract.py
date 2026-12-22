@@ -5,7 +5,8 @@ Run from the project's folder (the one with ir.toml):
 writes OUT/english.md (each page's definitions and statements, with item ids, no Lean names),
 OUT/labels.md (each label's Lean constant, for back-translation only) and OUT/key.json
 (id -> page, kind, constant, the definition's check target, the reading's text) and OUT/conventions.txt (the
-conventions as the project's web pages show them, with the project's label words); and, when the project has paper
+conventions as the project's web pages show them, with the project's label words), with OUT/conventions-full.txt (the
+project's whole conventions page, for back-translation); and, when the project has paper
 statements (Papers/<page>.json, see Scripts/papers.py), OUT/paper.md: the paper's statement of each item it states
 and its definition of each label's notion it defines, by item id, and the paper's setting, for the reviewers.
 """
@@ -19,6 +20,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Scripts"))
 import papers                                  # noqa: E402
 import reader                                  # noqa: E402
+import throughout                              # noqa: E402
 from runner import BASE, PAGES, CACHE           # noqa: E402
 
 REF = re.compile(r"\[Lean definition\]\([^)#]*(?:#L(\d+))?[^)]*\) · `([^`]+)`(?: · (constructor|field) of `([^`]+)`)?")
@@ -35,8 +37,11 @@ def label_table(text):
 
 
 def glossary_entries(path):
-    """[(label, constant, body, line, role, owner)] of a saved glossary page, in page order."""
-    text = path.read_text().split("\n## Labels without a checked definition\n")[0].split("\n## Labels\n")[0]
+    """[(label, constant, body, line, role, owner)] of a saved glossary page, in page order. A body is its full text,
+    with its setting in place of the mark *Setting A.* (as the statements are); the names of constructors before the
+    items of their type's entry stay, as the page shows them."""
+    text, settings = throughout.split(path.read_text())
+    text = text.split("\n## Labels without a checked definition\n")[0].split("\n## Labels\n")[0]
     parts = re.split(r"^## (.+)$", text, flags=re.M)
     out = []
     for head, section in zip(parts[1::2], parts[2::2]):
@@ -44,19 +49,36 @@ def glossary_entries(path):
         m = REF.fullmatch(ref)
         if not m:
             continue
-        out.append((head.strip(), m[2], body.strip(), int(m[1] or 0), m[3] or "", m[4] or ""))
+        body = throughout.expand(body.strip(), settings)[0]
+        out.append((head.strip(), m[2], body, int(m[1] or 0), m[3] or "", m[4] or ""))
     return out
 
 
+def plain(item):
+    """An item of a web page as text with *italics* and raised exponents (<sup>…</sup>, as in the readings)."""
+    return html.unescape(re.sub(r"<[^>]+>", lambda m: "*" if m[0] in ("<em>", "</em>")
+                                else m[0] if m[0] in ("<sup>", "</sup>") else "", item)).strip()
+
+
 def conventions(page):
-    """The items of "How to read the IR statements" on a built web page, as text with *italics* and raised exponents
-    (<sup>…</sup>, as in the readings)."""
+    """The items of "How to read the IR statements" on a built web page."""
     text = (BASE / "Web" / f"{page}.html").read_text()
     part = re.search(r'<details class="conventions".*?<ul>(.*?)</ul>', text, re.S)
     items = re.findall(r"<li>(.*?)</li>", part[1] if part else "", re.S)
-    return "\n\n".join("- " + html.unescape(re.sub(r"<[^>]+>", lambda m: "*" if m[0] in ("<em>", "</em>")
-                                             else m[0] if m[0] in ("<sup>", "</sup>") else "", i))
-                       .strip() for i in items) + "\n"
+    return "\n\n".join("- " + plain(i) for i in items) + "\n"
+
+
+def full_conventions():
+    """The project's whole conventions page (Web/conventions.html, which web.py writes), by section, or None. The
+    summary at the top of each page leaves out some forms (the three kinds of “Let”, “Call … if”, “there is x with A
+    such that B”); a back-translation that does not know them writes another form, which then fails its check."""
+    path = BASE / "Web" / "conventions.html"
+    if not path.exists():
+        return None
+    out = []
+    for m in re.finditer(r"<h2[^>]*>(.*?)</h2>|<li>(.*?)</li>", path.read_text(), re.S):
+        out.append(f"\n## {plain(m[1])}\n" if m[1] is not None else "- " + plain(m[2]))
+    return "\n".join(out).strip() + "\n" if any(line.startswith("- ") for line in out) else None
 
 
 def targets():
@@ -121,6 +143,9 @@ def main():
     (out / "labels.md").write_text("| Label | Lean constant |\n|---|---|\n" +
                                    "".join(f"| {lbl} | `{c}` |\n" for c, lbl in sorted(labels.items(), key=lambda x: x[1].lower())))
     (out / "conventions.txt").write_text(conventions(pages[0]))
+    full = full_conventions()
+    if full:
+        (out / "conventions-full.txt").write_text(full)
     (out / "key.json").write_text(json.dumps(key, indent=1, ensure_ascii=False))
     if paper:
         (out / "paper.md").write_text("\n".join(paper))

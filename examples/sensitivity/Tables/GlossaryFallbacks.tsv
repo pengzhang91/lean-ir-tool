@@ -1,13 +1,13 @@
 page	constant	mode	tool
+Construction	OAI.Paper320.rowLift	proofs
+Construction	OAI.Paper320.orCopies	-	0.2
+Labeling	OAI.Paper320.cyclicTournament	-	0.2
+LabelingEvents	OAI.Paper320.Tournament.badLabelings	implicit
+LabelingProbability	OAI.Paper320.Tournament.badLabelings	implicit
+Or	OAI.Paper320.orCopies	-	0.2
+OrSource	OAI.Paper320.orCopies	-	0.2
 RecursiveBlocks	OAI.Paper320.rowLift	proofs
 RecursiveSets	OAI.Paper320.childLift	proofs
+TournamentCyclic	OAI.Paper320.cyclicTournament	-	0.2
 Tower	OAI.Paper320.rowLift	proofs
 TowerProfiles	OAI.Paper320.rowLift	proofs
-Or	OAI.Paper320.orCopies	-	0.1
-Construction	OAI.Paper320.rowLift	proofs
-Construction	OAI.Paper320.orCopies	-	0.1
-LabelingEvents	OAI.Paper320.Tournament.badLabelings	implicit
-TournamentCyclic	OAI.Paper320.cyclicTournament	-	0.1
-Labeling	OAI.Paper320.cyclicTournament	-	0.1
-LabelingProbability	OAI.Paper320.Tournament.badLabelings	implicit
-OrSource	OAI.Paper320.orCopies	-	0.1

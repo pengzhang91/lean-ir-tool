@@ -1,5 +1,5 @@
 {
- "grammar_sha256": "7e42fefb9f2a229f14e76be31c5177e0d9c74b07358a48452fbfd34a41d4c9ab",
+ "grammar_sha256": "2aaee1975cc04bdacdc07eb2c797f39e31b4d74e6a5d1e9bafee635f309bb03d",
  "texts": [
   {
    "paper": "Basic",
@@ -9131,7 +9131,7 @@
     "heading": "glossary *local block sensitivity*",
     "name": "OAI.Paper320.blockSensitivityAt",
     "tree": "(ByDefinitionMax (LblApp l_8d4065d1fa4c (MoreArgs (V v_252f10c83610) (OneArg (V v_2d711642b726)))) v_2a12da17d27c (MoreItems (LetIn v_559aead08264 (V v_2a12da17d27c) (LetIn v_df7e70e50215 (V v_2a12da17d27c) (Suppose (Ne (V v_559aead08264) (V v_df7e70e50215)) (Then (Finally (s_b2174f119f7d (V v_559aead08264) (V v_df7e70e50215))))))) (OneItem (LetIn v_df7e70e50215 (V v_2a12da17d27c) (Then (Finally (And (IsLbl (V v_df7e70e50215) l_1b63ef88a2c3) (Ne (Call v_252f10c83610 (OneArg (LblApp l_671f794e60f7 (MoreArgs (V v_2d711642b726) (OneArg (V v_df7e70e50215)))))) (Call v_252f10c83610 (OneArg (V v_2d711642b726)))))))))) (Card (V v_2a12da17d27c)))",
-    "eng": "By definition, *local block sensitivity*(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if there are none: [– Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is *disjoint* from B. – Let B ∈ blocks. Then B is *nonempty* and f(*flip*(x, B)) ≠ f(x). ]",
+    "eng": "By definition, *local block sensitivity*(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if they hold for no blocks: [– Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is *disjoint* from B. – Let B ∈ blocks. Then B is *nonempty* and f(*flip*(x, B)) ≠ f(x). ]",
     "lean": "( ( OAI.Paper320.blockSensitivityAt f x ) = ( Finset.sup Finset.univ ( fun blocks => if ir_h : ( ( ∀ A ∈ blocks , ∀ B ∈ blocks , ∀ ( _ : ( A ≠ B ) ) , ( Disjoint A B ) ) ∧ ( ∀ B ∈ blocks , ( ( Finset.Nonempty B ) ∧ ( ( f ( OAI.Paper320.flip x B ) ) ≠ ( f x ) ) ) ) ) then ( Finset.card blocks ) else ( 0 : Nat ) ) ) )"
    }
   ],
@@ -9173,7 +9173,7 @@
     "heading": "glossary *one-sided joint sensitivity*",
     "name": "OAI.Paper320.jointSensitivity",
     "tree": "(ByDefinitionMax3 (LblApp l_0c84888543f9 (MoreArgs (V v_f67ab10ad4e4) (OneArg (V v_3e23e8160039)))) v_8e35c2cd3bf6 v_28b6406ccead v_2d711642b726 (MoreItems (Claim (Lt (V v_8e35c2cd3bf6) (V v_28b6406ccead))) (MoreItems (Claim (Eq (Call v_f67ab10ad4e4 (MoreArgs (V v_8e35c2cd3bf6) (OneArg (V v_2d711642b726)))) (V v_3e23e8160039))) (OneItem (Claim (Eq (Call v_f67ab10ad4e4 (MoreArgs (V v_28b6406ccead) (OneArg (V v_2d711642b726)))) (V v_3e23e8160039)))))) (LblApp l_2a44af8c0cac (MoreArgs (Call v_f67ab10ad4e4 (OneArg (V v_8e35c2cd3bf6))) (MoreArgs (Call v_f67ab10ad4e4 (OneArg (V v_28b6406ccead))) (OneArg (V v_2d711642b726))))))",
-    "eng": "By definition, *one-sided joint sensitivity*(F, b) is the maximum of *joint sensitivity at*(F(q), F(q'), x) over all q, q' and x with the following properties, or 0 if there are none: [– q < q'. – F(q, x) = b. – F(q', x) = b. ]",
+    "eng": "By definition, *one-sided joint sensitivity*(F, b) is the maximum of *joint sensitivity at*(F(q), F(q'), x) over all q, q' and x with the following properties, or 0 if they hold for no triple (q, q', x): [– q < q'. – F(q, x) = b. – F(q', x) = b. ]",
     "lean": "( ( OAI.Paper320.jointSensitivity F b ) = ( Finset.sup Finset.univ ( fun q => Finset.sup Finset.univ ( fun q' => Finset.sup Finset.univ ( fun x => if ir_h : ( ( ( q < q' ) ) ∧ ( ( ( ( F q x ) = b ) ) ∧ ( ( ( F q' x ) = b ) ) ) ) then ( OAI.Paper320.jointSensitivityAt ( F q ) ( F q' ) x ) else ( 0 : Nat ) ) ) ) ) )"
    },
    {
@@ -9183,7 +9183,7 @@
     "heading": "glossary *local block sensitivity*",
     "name": "OAI.Paper320.blockSensitivityAt",
     "tree": "(ByDefinitionMax (LblApp l_8d4065d1fa4c (MoreArgs (V v_252f10c83610) (OneArg (V v_2d711642b726)))) v_2a12da17d27c (MoreItems (LetIn v_559aead08264 (V v_2a12da17d27c) (LetIn v_df7e70e50215 (V v_2a12da17d27c) (Suppose (Ne (V v_559aead08264) (V v_df7e70e50215)) (Then (Finally (s_b2174f119f7d (V v_559aead08264) (V v_df7e70e50215))))))) (OneItem (LetIn v_df7e70e50215 (V v_2a12da17d27c) (Then (Finally (And (IsLbl (V v_df7e70e50215) l_1b63ef88a2c3) (Ne (Call v_252f10c83610 (OneArg (LblApp l_671f794e60f7 (MoreArgs (V v_2d711642b726) (OneArg (V v_df7e70e50215)))))) (Call v_252f10c83610 (OneArg (V v_2d711642b726)))))))))) (Card (V v_2a12da17d27c)))",
-    "eng": "By definition, *local block sensitivity*(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if there are none: [– Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is *disjoint* from B. – Let B ∈ blocks. Then B is *nonempty* and f(*flip*(x, B)) ≠ f(x). ]",
+    "eng": "By definition, *local block sensitivity*(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if they hold for no blocks: [– Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is *disjoint* from B. – Let B ∈ blocks. Then B is *nonempty* and f(*flip*(x, B)) ≠ f(x). ]",
     "lean": "( ( OAI.Paper320.blockSensitivityAt f x ) = ( Finset.sup Finset.univ ( fun blocks => if ir_h : ( ( ∀ A ∈ blocks , ∀ B ∈ blocks , ∀ ( _ : ( A ≠ B ) ) , ( Disjoint A B ) ) ∧ ( ∀ B ∈ blocks , ( ( Finset.Nonempty B ) ∧ ( ( f ( OAI.Paper320.flip x B ) ) ≠ ( f x ) ) ) ) ) then ( Finset.card blocks ) else ( 0 : Nat ) ) ) )"
    },
    {
@@ -9443,7 +9443,7 @@
     "heading": "glossary *one-sided joint sensitivity*",
     "name": "OAI.Paper320.jointSensitivity",
     "tree": "(ByDefinitionMax3 (LblApp l_0c84888543f9 (MoreArgs (V v_f67ab10ad4e4) (OneArg (V v_3e23e8160039)))) v_8e35c2cd3bf6 v_28b6406ccead v_2d711642b726 (MoreItems (Claim (Lt (V v_8e35c2cd3bf6) (V v_28b6406ccead))) (MoreItems (Claim (Eq (Call v_f67ab10ad4e4 (MoreArgs (V v_8e35c2cd3bf6) (OneArg (V v_2d711642b726)))) (V v_3e23e8160039))) (OneItem (Claim (Eq (Call v_f67ab10ad4e4 (MoreArgs (V v_28b6406ccead) (OneArg (V v_2d711642b726)))) (V v_3e23e8160039)))))) (LblApp l_2a44af8c0cac (MoreArgs (Call v_f67ab10ad4e4 (OneArg (V v_8e35c2cd3bf6))) (MoreArgs (Call v_f67ab10ad4e4 (OneArg (V v_28b6406ccead))) (OneArg (V v_2d711642b726))))))",
-    "eng": "By definition, *one-sided joint sensitivity*(F, b) is the maximum of *joint sensitivity at*(F(q), F(q'), x) over all q, q' and x with the following properties, or 0 if there are none: [– q < q'. – F(q, x) = b. – F(q', x) = b. ]",
+    "eng": "By definition, *one-sided joint sensitivity*(F, b) is the maximum of *joint sensitivity at*(F(q), F(q'), x) over all q, q' and x with the following properties, or 0 if they hold for no triple (q, q', x): [– q < q'. – F(q, x) = b. – F(q', x) = b. ]",
     "lean": "( ( OAI.Paper320.jointSensitivity F b ) = ( Finset.sup Finset.univ ( fun q => Finset.sup Finset.univ ( fun q' => Finset.sup Finset.univ ( fun x => if ir_h : ( ( ( q < q' ) ) ∧ ( ( ( ( F q x ) = b ) ) ∧ ( ( ( F q' x ) = b ) ) ) ) then ( OAI.Paper320.jointSensitivityAt ( F q ) ( F q' ) x ) else ( 0 : Nat ) ) ) ) ) )"
    },
    {
@@ -9453,7 +9453,7 @@
     "heading": "glossary *local block sensitivity*",
     "name": "OAI.Paper320.blockSensitivityAt",
     "tree": "(ByDefinitionMax (LblApp l_8d4065d1fa4c (MoreArgs (V v_252f10c83610) (OneArg (V v_2d711642b726)))) v_2a12da17d27c (MoreItems (LetIn v_559aead08264 (V v_2a12da17d27c) (LetIn v_df7e70e50215 (V v_2a12da17d27c) (Suppose (Ne (V v_559aead08264) (V v_df7e70e50215)) (Then (Finally (s_b2174f119f7d (V v_559aead08264) (V v_df7e70e50215))))))) (OneItem (LetIn v_df7e70e50215 (V v_2a12da17d27c) (Then (Finally (And (IsLbl (V v_df7e70e50215) l_1b63ef88a2c3) (Ne (Call v_252f10c83610 (OneArg (LblApp l_671f794e60f7 (MoreArgs (V v_2d711642b726) (OneArg (V v_df7e70e50215)))))) (Call v_252f10c83610 (OneArg (V v_2d711642b726)))))))))) (Card (V v_2a12da17d27c)))",
-    "eng": "By definition, *local block sensitivity*(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if there are none: [– Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is *disjoint* from B. – Let B ∈ blocks. Then B is *nonempty* and f(*flip*(x, B)) ≠ f(x). ]",
+    "eng": "By definition, *local block sensitivity*(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if they hold for no blocks: [– Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is *disjoint* from B. – Let B ∈ blocks. Then B is *nonempty* and f(*flip*(x, B)) ≠ f(x). ]",
     "lean": "( ( OAI.Paper320.blockSensitivityAt f x ) = ( Finset.sup Finset.univ ( fun blocks => if ir_h : ( ( ∀ A ∈ blocks , ∀ B ∈ blocks , ∀ ( _ : ( A ≠ B ) ) , ( Disjoint A B ) ) ∧ ( ∀ B ∈ blocks , ( ( Finset.Nonempty B ) ∧ ( ( f ( OAI.Paper320.flip x B ) ) ≠ ( f x ) ) ) ) ) then ( Finset.card blocks ) else ( 0 : Nat ) ) ) )"
    },
    {
@@ -9609,7 +9609,7 @@
     "heading": "glossary *local block sensitivity*",
     "name": "OAI.Paper320.blockSensitivityAt",
     "tree": "(ByDefinitionMax (LblApp l_8d4065d1fa4c (MoreArgs (V v_252f10c83610) (OneArg (V v_2d711642b726)))) v_2a12da17d27c (MoreItems (LetIn v_559aead08264 (V v_2a12da17d27c) (LetIn v_df7e70e50215 (V v_2a12da17d27c) (Suppose (Ne (V v_559aead08264) (V v_df7e70e50215)) (Then (Finally (s_b2174f119f7d (V v_559aead08264) (V v_df7e70e50215))))))) (OneItem (LetIn v_df7e70e50215 (V v_2a12da17d27c) (Then (Finally (And (IsLbl (V v_df7e70e50215) l_1b63ef88a2c3) (Ne (Call v_252f10c83610 (OneArg (LblApp l_671f794e60f7 (MoreArgs (V v_2d711642b726) (OneArg (V v_df7e70e50215)))))) (Call v_252f10c83610 (OneArg (V v_2d711642b726)))))))))) (Card (V v_2a12da17d27c)))",
-    "eng": "By definition, *local block sensitivity*(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if there are none: [– Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is *disjoint* from B. – Let B ∈ blocks. Then B is *nonempty* and f(*flip*(x, B)) ≠ f(x). ]",
+    "eng": "By definition, *local block sensitivity*(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if they hold for no blocks: [– Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is *disjoint* from B. – Let B ∈ blocks. Then B is *nonempty* and f(*flip*(x, B)) ≠ f(x). ]",
     "lean": "( ( OAI.Paper320.blockSensitivityAt f x ) = ( Finset.sup Finset.univ ( fun blocks => if ir_h : ( ( ∀ A ∈ blocks , ∀ B ∈ blocks , ∀ ( _ : ( A ≠ B ) ) , ( Disjoint A B ) ) ∧ ( ∀ B ∈ blocks , ( ( Finset.Nonempty B ) ∧ ( ( f ( OAI.Paper320.flip x B ) ) ≠ ( f x ) ) ) ) ) then ( Finset.card blocks ) else ( 0 : Nat ) ) ) )"
    }
   ],
@@ -10618,7 +10618,7 @@
     "name": "OAI.Paper320.nearestDistance",
     "tree": "(ByDefinitionConcl (Finally (Eq (LblApp l_53e658accfad (MoreArgs (V v_891ce66a0f78) (OneArg (V v_2d711642b726)))) (LblApp l_2c5cce406d79 (MoreArgs (LblT l_e211a5353f1e) (OneArg (Lam v_2e7d2c03a950 (LblApp l_5e997c7cf963 (MoreArgs (V v_2d711642b726) (OneArg (Call v_891ce66a0f78 (OneArg (V v_2e7d2c03a950)))))))))))))",
     "eng": "By definition, *distance to nearest center*(centers, x) = *minimum over*(*full set*, (c ↦ *Hamming distance*(x, centers(c)))).",
-    "lean": "( ( OAI.Paper320.nearestDistance centers x ) = ( Finset.inf' (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first \\| assumption \\| linarith \\| positivity \\| simp_all +zetaDelta)) Finset.univ ( fun c => ( hammingDist x ( centers c ) ) ) ) )"
+    "lean": "( ( OAI.Paper320.nearestDistance centers x ) = ( Finset.inf' (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first \\| assumption \\| linarith \\| positivity \\| omega \\| simp_all +zetaDelta)) Finset.univ ( fun c => ( hammingDist x ( centers c ) ) ) ) )"
    },
    {
     "size": 32,
@@ -11049,7 +11049,7 @@
     "heading": "glossary *one-sided joint sensitivity*",
     "name": "OAI.Paper320.jointSensitivity",
     "tree": "(ByDefinitionMax3 (LblApp l_0c84888543f9 (MoreArgs (V v_f67ab10ad4e4) (OneArg (V v_3e23e8160039)))) v_8e35c2cd3bf6 v_28b6406ccead v_2d711642b726 (MoreItems (Claim (Lt (V v_8e35c2cd3bf6) (V v_28b6406ccead))) (MoreItems (Claim (Eq (Call v_f67ab10ad4e4 (MoreArgs (V v_8e35c2cd3bf6) (OneArg (V v_2d711642b726)))) (V v_3e23e8160039))) (OneItem (Claim (Eq (Call v_f67ab10ad4e4 (MoreArgs (V v_28b6406ccead) (OneArg (V v_2d711642b726)))) (V v_3e23e8160039)))))) (LblApp l_2a44af8c0cac (MoreArgs (Call v_f67ab10ad4e4 (OneArg (V v_8e35c2cd3bf6))) (MoreArgs (Call v_f67ab10ad4e4 (OneArg (V v_28b6406ccead))) (OneArg (V v_2d711642b726))))))",
-    "eng": "By definition, *one-sided joint sensitivity*(F, b) is the maximum of *joint sensitivity at*(F(q), F(q'), x) over all q, q' and x with the following properties, or 0 if there are none: [– q < q'. – F(q, x) = b. – F(q', x) = b. ]",
+    "eng": "By definition, *one-sided joint sensitivity*(F, b) is the maximum of *joint sensitivity at*(F(q), F(q'), x) over all q, q' and x with the following properties, or 0 if they hold for no triple (q, q', x): [– q < q'. – F(q, x) = b. – F(q', x) = b. ]",
     "lean": "( ( OAI.Paper320.jointSensitivity F b ) = ( Finset.sup Finset.univ ( fun q => Finset.sup Finset.univ ( fun q' => Finset.sup Finset.univ ( fun x => if ir_h : ( ( ( q < q' ) ) ∧ ( ( ( ( F q x ) = b ) ) ∧ ( ( ( F q' x ) = b ) ) ) ) then ( OAI.Paper320.jointSensitivityAt ( F q ) ( F q' ) x ) else ( 0 : Nat ) ) ) ) ) )"
    }
   ],

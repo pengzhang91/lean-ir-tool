@@ -15,7 +15,7 @@
       <p class="meta">Page Tournament &nbsp; / &nbsp; openai/math at 3344da5</p>
       <h1>Finite tournaments and the target-constant labeling condition (Tournament.lean)</h1>
       <p class="authors">OAI/Combinatorics/Sensitivity/Tournament.lean</p>
-      <p class="lede">5 statements, each as openai/math describes it, as an IR statement checked by Lean, and in Lean.</p>
+      <p class="lede">5 statements, each as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
     </header>
     <div class="layout">
       <aside aria-label="Statement navigation">
@@ -36,11 +36,11 @@
         <details class="conventions" aria-labelledby="conventions-title">
           <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
           <ul>
-            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach the page's table of labels, which gives the label's meaning where the project states one and links the constant's definition.</li>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
             <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
             <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
             <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
-            <li>Lean's conventions are part of the meaning, such as x / 0 = 0.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
             <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
             <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions.</li>
           </ul>
@@ -48,7 +48,8 @@
         
 <details class="definitions folded" id="definitions" open>
           <summary><h2 id="definitions-title">Definitions of the labels (2)</h2></summary>
-          <p class="hint">The definition of each label of openai/math, that the statements below use, directly or through other definitions, in the order of the Lean file: Lean declares a constant before any use, so each label is read before the statements and definitions that use it. A definition
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
           reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
           definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
           fields being the conditions; a structure of data reads an element made by its constructor and the value of
@@ -276,16 +277,17 @@
 </article>
 <details class="definitions folded labels" id="labels">
           <summary><h2 id="labels-title">Labels (8)</h2></summary>
-          <p class="hint">Each label in italics stands for one Lean constant, named by a fixed rule from the constant's
-          name. The label is a name, not a definition: what the constant means is its Lean definition, linked here at
-          the pinned commit where the source has a declaring line for it. A label's arguments are the constant's
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
           explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
-          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, reviewed but not checked by Lean.</p>
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
           <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
           <tbody><tr id="label-Digraph"><td><em>digraph</em></td><td></td><td><code>Digraph</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Combinatorics/Digraph/Basic.lean#L48">Mathlib/Combinatorics/Digraph/Basic.lean, line 48</a></td></tr><tr id="label-Digraph-Adj"><td><em>edge</em></td><td>G has an edge from i to j</td><td><code>Digraph.<wbr>Adj</code></td><td></td></tr><tr id="label-OAI-Paper320-GoodLabeling"><td><em>good labeling</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>GoodLabeling</code></td><td><a href="#def-OAI-Paper320-GoodLabeling">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L23">OAI/Combinatorics/Sensitivity/Tournament.lean, line 23</a></td></tr><tr id="label-OAI-Paper320-GoodLabeling-mk"><td><em>good labeling mk</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>GoodLabeling.<wbr>mk</code></td><td><a href="#def-OAI-Paper320-GoodLabeling-mk">IR definition</a> · </td></tr><tr id="label-OAI-Paper320-GoodLabeling-label"><td><em>labeling map</em></td><td>a label in {0, …, r − 1} for every ordered pair (i, j) of vertices; the goodness condition uses only the pairs with an edge from i to j</td><td><code>OAI.<wbr>Paper320.<wbr>GoodLabeling.<wbr>label</code></td><td><a href="#def-OAI-Paper320-GoodLabeling-label">IR definition</a> · </td></tr><tr id="label-OAI-Paper320-Tournament"><td><em>tournament</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>Tournament</code></td><td><a href="#def-OAI-Paper320-Tournament">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16">OAI/Combinatorics/Sensitivity/Tournament.lean, line 16</a></td></tr><tr id="label-OAI-Paper320-Tournament-mk"><td><em>tournament mk</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>Tournament.<wbr>mk</code></td><td><a href="#def-OAI-Paper320-Tournament-mk">IR definition</a> · </td></tr><tr id="label-OAI-Paper320-Tournament-toDigraph"><td><em>underlying digraph</em></td><td>the directed graph of the tournament T</td><td><code>OAI.<wbr>Paper320.<wbr>Tournament.<wbr>toDigraph</code></td><td><a href="#def-OAI-Paper320-Tournament-toDigraph">IR definition</a> · </td></tr></tbody></table>
         </details>
         <footer>
-          Built from <a href="../Readings/Tournament.md">the checked readings</a> (SHA-256 <code>3f37df4dae70…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 500 of 500 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
+          Built from <a href="../Readings/Tournament.md">the checked readings</a> (SHA-256 <code>c4b331b238a0…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 500 of 500 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
         </footer>
       </main>
     </div>

@@ -25,6 +25,10 @@ And	notation	“and” is ∧; a compound left conjunct is bracketed, and so is 
 FilterSet	notation	{i ∈ X : P} for a finite X is a finite set (Finset.filter).
 LetTy	structure	“Let x ∈ ℕ.” / “Let x be a T.” binds x for the rest of the text.
 LetTyWith	structure	“Let x be a T with P.” binds x and assumes P for the rest of the text; a compound P is bracketed.
+LetFunDef	structure	“Let f be the function from A to B defined by f(x) = b.” is ∀ (f : A → B), f = (fun x => b) → …: it binds f and assumes that equation for the rest of the text (f(x, y) for a function of two arguments, “the sequence of … defined by f(n) = b” for a sequence); f does not occur in b, and b's values are data, not propositions.
+CallIf	structure	“Call an element x of T good if Q.” is ∀ (good : T → Prop), (∀ (x : T), good x ↔ Q) → …: it binds the property good and assumes that equivalence for the rest of the text (“if” in a definition means “exactly when”); good does not occur in Q, and a compound Q is bracketed. Chosen only for a name that begins with two letters or more.
+IsCalled	notation	“X is good” is good X, for a property good of one argument that “Call … good if …” named.
+IsNotCalled	notation	“X is not good” is ¬ good X, for a property that “Call … good if …” named.
 LetIn	structure	“Let x ∈ X.” binds x with x ∈ X assumed.
 LetInWith	structure	As LetIn, with one further assumption; a compound one is bracketed.
 LetGe	structure	“Let t ≥ T.” binds a natural number t with T ≤ t assumed.
@@ -62,6 +66,7 @@ TwoDoms	plumbing	The last two domains of a curried function type: “A and B”.
 MoreDoms	plumbing	One more domain before them: “A, B and C”.
 TFunMany	type	A curried function type A → B → C: “a function from A and B to C”, which takes its arguments one at a time, f(a, b); every non-dependent arrow after the first is read this way.
 TProd	type	A × B.
+TTuple	type	“tuples in A × B × C” is A × (B × C), as in Lean (× groups to the right); a last factor that is a product is written without its brackets too, A × B × C × D for A × (B × (C × D)).
 TSum	type	A ⊕ B.
 TEmbed	type	An injective function packaged as A ↪ B.
 TLbl	label	A type constant: “a *label*”.
@@ -116,12 +121,24 @@ Le	notation	≤
 Lt	notation	<
 Ge	notation	≥
 Gt	notation	>
+InEq	notation	"in T, a = b" is (a : T) = (b : T): the relation in T, where Lean converts each number of a and b of another type (ℕ, ℤ) to T itself, at the leaves of +, −, ·, / and powers; with ⌊a / b⌋ and (a − b)₊ written for ℕ's own operations (conventions), the arithmetic is the exact one of T.
+InNe	notation	"in T, a ≠ b" is (a : T) ≠ (b : T), as InEq.
+InLe	notation	"in T, a ≤ b" is (a : T) ≤ (b : T), as InEq.
+InLt	notation	"in T, a < b" is (a : T) < (b : T), as InEq.
+InGe	notation	"in T, a ≥ b" is (a : T) ≥ (b : T), as InEq.
+InGt	notation	"in T, a > b" is (a : T) > (b : T), as InEq.
 Lam	notation	(x ↦ X) is a function; the type of x is the one its context requires.
 PVar	plumbing	A variable in a pair pattern.
-PPair	plumbing	A pair in a pair pattern, “(a, b)”; in Lean Function.uncurry around the λs of its parts.
+PPair	plumbing	A pair in a pair pattern, “(a, b)”, a pair whose second part is a pair written as one tuple, “(a, b, c)” for (a, (b, c)) as in Lean; in Lean Function.uncurry around the λs of its parts (LamPair), or the tuple pattern itself (SetOfPat, FilterSetPat, LamPPat, WithPat).
 LamPair	notation	“((a, b), c) ↦ X” is the function on pairs with value X at ((a, b), c): in Lean Function.uncurry (Function.uncurry fun a b c => X), equal to fun p => X[p.1.1, p.1.2, p.2] once uncurry is unfolded; used when the pair's variable occurs only under projections.
 FieldVal	plumbing	A field's value in the constructor-by-fields form (“whose *f* is X”), or a slot away from the label in a frame of six or more slots, bracketed as an operand; a category without parameters, so that such a rule is one grammar rule, not 13^k.
 LamP	notation	“the property x ↦ P” is a predicate; the type of x is the one its context requires.
+SetOfPat	notation	{(a, b, c) ∈ T : P} is the set of the elements (a, b, c) of the type T of tuples with P (Lean's {(a, b, c) : T | P}, a match on each element); a, b and c are new variables, and every element of T is such a tuple.
+FilterSetPat	notation	{(a, b) ∈ X : P} for a finite X of tuples is the finite set of its elements (a, b) with P (Finset.filter by fun (a, b) => P); a and b are new variables.
+LamPPat	notation	“the property (a, b) ↦ P” is the predicate on tuples with P at (a, b) (Lean's fun (a, b) => P); a and b are new variables, and the type of the tuples is the one its context requires.
+IsLeastSuch	notation	“a is the least x ∈ T such that P” is IsLeast {x : T | P} a: P holds of a, and a ≤ x for every x ∈ T such that P (T's order); x is a new variable. When P is “there is … such that …”, “for which” stands for “such that”.
+IsGreatestSuch	notation	“a is the greatest x ∈ T such that P” is IsGreatest {x : T | P} a: P holds of a, and x ≤ a for every x ∈ T such that P (T's order); x is a new variable. When P is “there is … such that …”, “for which” stands for “such that”.
+WithPat	structure	“with (a, b) = t, P” says P of the components a and b of the tuple t (Lean's match t with | (a, b) => P); a and b are new variables, and P's scope ends where a quantifier's would.
 LamPTy	notation	“the property x ∈ T ↦ P” is the predicate fun (x : T) => P; used when x occurs in P only under coercions, so its type cannot be inferred.
 SetOfTy	notation	{x ∈ T : P} is the set of x in the type T with P.
 SetOfOutside	notation	{x ∈ T ∖ S : P} is {x | x ∉ S ∧ P}.
@@ -162,6 +179,7 @@ MoreBinds	plumbing	Chosen objects, listed in Lean's order.
 ManyBind	structure	Two or more chosen objects of one type: “q, w, h ∈ ℕ” or “words x and y”; the type is that of each.
 ManyBinds	structure	Such a group, followed by more chosen objects.
 Pair	notation	(X, Y) is the ordered pair of X and Y.
+Tuple	notation	(X, Y, Z, …) is the tuple (X, (Y, (Z, …))): a pair whose second component is a pair, written as one tuple as in Lean.
 UnitT	notation	() is the only element of the type with one element.
 ListNil	notation	[] is the empty list.
 Univ	notation	“the universal set” is Set.univ, the set of all elements of the type at hand; Lean infers the type from the context.
@@ -179,6 +197,9 @@ Obtain	structure	“Let x ∈ A … Suppose that P … Together, these make an e
 DefinedType	structure	“By definition, Ts are Us.” is the equation T = U of types; in the glossary, proved by rfl.
 DefinedTypeArgs	structure	“Elements of *T*(xs) are Us.” is the equation T xs = U of types (no longer selected: DefinedType reads “By definition, elements of *T*(xs) are Us.”).
 ByDefinitionConcl	structure	“By definition, P.” is a definition's claim P, as “Then P.” (or P alone, with no parameters before it): in the glossary, P is the definition unfolded once (proved by Iff.rfl or rfl).
+ByDefinitionMax	structure	“By definition, X is the maximum of v over all x with the following properties, or 0 if they hold for no x:” and bullets P₁, …, Pₙ is X = Finset.sup Finset.univ (fun x => if P₁ ∧ … ∧ Pₙ then v else (0 : ℕ)), as FinSupAllWhere with its condition as bullets: the bullets together are the condition on x.
+ByDefinitionMax2	structure	The same over all x and y (“…, or 0 if they hold for no pair (x, y):”): two nested maxima, as FinSupAllWhere2.
+ByDefinitionMax3	structure	The same over all x, y and z (“…, or 0 if they hold for no triple (x, y, z):”): three nested maxima, as FinSupAllWhere3.
 FinsetSet	notation	“the set F” is the finite set F as a set (Finset.toSet F, Lean's coercion).
 TMember	type	“a member x of S” is x : ↥S, an element of the set S as a type ({x // x ∈ S}).
 ForallBelow	structure	“P for every i < n” (atomic P) or “for every i < n, P” is ∀ i : ℕ, i < n → P.
@@ -249,10 +270,17 @@ FinSup	notation	"the maximum of b over all x ∈ s" is Finset.sup s (fun x => b)
 FinInf	notation	"the minimum of b over all x ∈ s" is Finset.inf s (fun x => b).
 FinSupAll	notation	"the maximum of b over all x" is Finset.sup Finset.univ (fun x => b).
 FinInfAll	notation	"the minimum of b over all x" is Finset.inf Finset.univ (fun x => b).
+FinSupAllWhere	notation	"the maximum of b over all x such that P, or 0 if there is none" is Finset.sup Finset.univ (fun x => if P then b else (0 : ℕ)). On ℕ the maximum of no values is 0 and 0 is below every b, so the values with P false add nothing; the Lean side states that 0 is a natural number. P is bracketed unless it is atomic.
+FinSupAllWhere2	notation	"the maximum of b over all x and y such that P, or 0 if there are none" is Finset.sup Finset.univ (fun x => Finset.sup Finset.univ (fun y => if P then b else (0 : ℕ))).
+FinSupAllWhere3	notation	"the maximum of b over all x, y and z such that P, or 0 if there are none" is the same with three nested maxima.
+EqTrueWhen	notation	"t = *true* exactly when P" is t = (if P then true else false), the Boolean t equal to decide P: t is true if P holds and false if it does not. ("Exactly when" and not "if and only if", which reads (t = true) ↔ P.)
 CardWhere	notation	"the number of x ∈ T such that P" is Finset.card (Finset.filter (fun (x : T) => P) Finset.univ).
+CardWherePat	notation	"the number of (a, b) ∈ T such that P" is Finset.card (Finset.filter (fun ((a, b) : T) => P) Finset.univ), for a type T of tuples; a and b are new variables (a match on each element, as SetOfPat).
 LetFinType	structure	"Let I be a finite type" is ∀ (I : Type _) [Fintype I], ….
 LetFinTypeTwo	structure	"Let I and J be finite types" is ∀ (I : Type _) (J : Type _) [Fintype I] [Fintype J], ….
 TendstoTop	notation	"b → ∞ as x → ∞ in T" is Filter.Tendsto (fun (x : T) => b) Filter.atTop Filter.atTop.
+InTendstoTop	notation	"in U, b → ∞ as x → ∞ in T" is Filter.Tendsto (fun (x : T) => (b : U)) Filter.atTop Filter.atTop: b's values taken in U (ℤ, ℝ or ℂ), where Lean converts each number of b of another type to U itself, as InEq.
+TendstoNhdsTop	notation	"b → a as x → ∞ in T" is Filter.Tendsto (fun (x : T) => b) Filter.atTop (nhds a), for T one of ℕ, ℤ, ℚ, ℝ: b tends to a, in the topology of b's type, as x grows.
 ConstFun	notation	"the constant function c" is fun _ => c, its domain inferred by Lean from the context.
 LetTypeThat	structure	“Let F be a type that is a *field*.” (or “… that is *inhabited*”) is ∀ (F : Type _) [C F], …: a type with an instance of the class C right after it.
 LetFinTypeThat	structure	“Let Γ be a finite type that is *inhabited*.” is ∀ (Γ : Type _) [C Γ] [Fintype Γ], …, in this order.
@@ -267,3 +295,43 @@ AndFive	notation	“P, Q, R, S and T” is P ∧ Q ∧ R ∧ S ∧ T; a conjunct
 DefineTy	structure	“Let M = v, an element of T.” is let M : T := v; …: a local definition with its type, which Lean checks (the entry of a structure with proof or instance fields); a value that may run on is bracketed.
 Make	structure	“Together, these make the T whose *f₁* is x₁ and whose *f₂* is x₂.” is IRStatement.Glossary.IsElement T (mk (f₁ := x₁) (f₂ := x₂)): a structure's entry when it has an explicit data field; those fields are passed by name, so the kernel checks each label against its argument; its proof fields are the hypotheses before it, passed by assumption, and its instance fields are left to Lean.
 MadeTerm	plumbing	A constructor applied to its fields by name (“the *S* whose *f₁* is x₁ and whose *f₂* is x₂”, S the structure's label: Lean names a constructor S.k) used as a term inside a reading, bracketed as an operand; Lean: mk (f₁ := x₁) (f₂ := x₂), the same application as in a structure's entry (Make).
+TRat	type	ℚ, the rational numbers.
+TNonnegReal	type	[0, ∞) is NNReal (written ℝ≥0 in Lean), the nonnegative real numbers as a type of its own.
+TPosNat	type	ℕ<sup>+</sup> is PNat, the positive natural numbers 1, 2, 3, … as a type of their own.
+LetTyBe	structure	“Let x ∈ T be v.” is ∀ (x : T), x = v → …: it binds x and assumes x = v for the rest of the text; x does not occur in v. For a type without a symbol: “Let x be a T equal to v.”
+OneCond	plumbing	The one condition after “with” (ExistsWith); a compound condition is bracketed.
+MoreConds	plumbing	The conditions after “with”, in Lean's order: “P and Q”, “P, Q and R”; each compound one is bracketed.
+ExistsWith	structure	“there is x ∈ T with P and Q such that R” is ∃ x : T, ∃ (_ : P), ∃ (_ : Q), R: the conditions are existentials over their proofs, as a set-builder {f x | (x : T) (h : P)} writes them (equivalent to ∃ x : T, P ∧ Q ∧ R).
+ExistsManyWith	structure	“there are m, n ∈ ℕ with P and Q such that R” is ∃ m n : ℕ, ∃ (_ : P), ∃ (_ : Q), R, as ExistsWith for several objects.
+Floor	notation	⌊x⌋ is Int.floor x, the greatest integer ≤ x. A quotient keeps its brackets, ⌊(a / b)⌋: ⌊a / b⌋ is the division of natural numbers (NatDiv).
+Ceil	notation	⌈x⌉ is Int.ceil x, the least integer ≥ x.
+Factorial	notation	n! is Nat.factorial n; a compound n is bracketed, (n + 1)!, and so is a factorial, (n!)!.
+Choose	notation	(n choose k) is the binomial coefficient Nat.choose n k, which is 0 when k > n.
+Logb	notation	log_b(x) is Real.logb b x = log(x) / log(b), with Lean's real logarithm: log(x) = log(|x|), and log(0) = 0.
+ImPart	notation	Im(z) is the imaginary part Complex.im z.
+IntervalCC	notation	“the closed interval [a, b]” is Set.Icc a b, the x with a ≤ x ≤ b.
+IntervalCO	notation	“the interval [a, b)” is Set.Ico a b, the x with a ≤ x < b.
+IntervalOC	notation	“the interval (a, b]” is Set.Ioc a b, the x with a < x ≤ b.
+IntervalOO	notation	“the open interval (a, b)” is Set.Ioo a b, the x with a < x < b.
+SetLit	notation	{a, b, c} is the set (or finite set) of the elements a, b and c, Lean's {a, b, c}: insert a (insert b {c}).
+Preimage	notation	“the preimage of S under f” is Set.preimage f S (Lean: f ⁻¹' S), the x with f(x) ∈ S.
+PolyEval	notation	“the value of P at x” is Polynomial.eval x P, the polynomial P evaluated at x (its coefficients' ring).
+PolyCoeff	notation	“the coefficient of degree k in P” is Polynomial.coeff P k, the coefficient of X^k in the polynomial P (0 when k is above P's degree).
+PolyDeriv	notation	“the derivative of P” is Polynomial.derivative P, the formal derivative of the polynomial P.
+ForallWith	structure	“for every x ∈ T with P and Q, R” is ∀ x : T, P → Q → R, the conditions being comparisons of x itself with terms without x (x ≠ 0, a < x, x ∈ S).
+CmpLt	plumbing	“< b” with its left side left out, for EachTwo and Chain.
+CmpLe	plumbing	“≤ b” with its left side left out, for EachTwo and Chain.
+CmpGt	plumbing	“> b” with its left side left out, for EachTwo and Chain.
+CmpGe	plumbing	“≥ b” with its left side left out, for EachTwo and Chain.
+CmpNe	plumbing	“≠ b” with its left side left out, for EachTwo and Chain.
+CmpMem	plumbing	“∈ S” with its left side left out, for EachTwo and Chain.
+EachTwo	plumbing	“x, y ∼ b” for two variables: x ∼ b ∧ y ∼ b.
+EachMore	plumbing	One more variable in front: “w, x, y ∼ b” is w ∼ b ∧ (x ∼ b ∧ y ∼ b).
+AllEach	structure	“x, y, z > 0” is x > 0 ∧ y > 0 ∧ z > 0 (and 0 < x ∧ 0 < y ∧ 0 < z, the same proposition to the kernel); the same for <, ≤, ≥ and ∈ S, and for ≠ against a term without variables (“x, y ≠ 0”). Before “and” it is bracketed: “(x, y > 0) and P” is (x > 0 ∧ y > 0) ∧ P.
+EachAnd	structure	“x, y > 0 and P” is x > 0 ∧ y > 0 ∧ P, which ∧ groups as x > 0 ∧ (y > 0 ∧ P).
+Chain	structure	“a < b ≤ c” is a < b ∧ b ≤ c (also with ≤ and <, and the descending > and ≥), b not a number; before “and” it is bracketed, like AllEach.
+ChainAnd	structure	“a < b ≤ c and P” is a < b ∧ b ≤ c ∧ P, grouped to the right as ∧ is.
+FinsetRangeUpTo	notation	{0, 1, …, m} is Finset.range (m + 1), the natural numbers up to m; a compound m is bracketed, so {0, 1, …, (k − 1)} is not {0, 1, …, k − 1} (Finset.range k).
+ListRangeUpTo	notation	[0, 1, …, m] is List.range (m + 1), the list of the natural numbers up to m in order.
+FinSumIcc	notation	“the sum of f over all x ∈ T with a ≤ x ≤ b” is ∑ x ∈ Finset.Icc (a : T) b, f: over the finite set of the x of type T from a to b (T has finitely many such x, as ℕ and ℤ do).
+FinProdIcc	notation	“the product of f over all x ∈ T with a ≤ x ≤ b” is ∏ x ∈ Finset.Icc (a : T) b, f.

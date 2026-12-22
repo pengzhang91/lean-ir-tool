@@ -64,7 +64,8 @@ if len(sys.argv) > 3 and sys.argv[3] == "--terms":
     sys.exit()
 if len(sys.argv) > 4 and sys.argv[3] == "--patterns":
     # A round after the sweep: prompt-patterns.md, from this round's review, the items the pairwise comparison found
-    # worse, and the audits' notes. OUT is the next round's folder; NOTES a file of notes (optional); LIMIT 15.
+    # worse, and the audits' notes. OUT is the next round's folder; NOTES a file of notes (optional); the number of
+    # changes is capped by `[rounds] limit` in ir.toml (0, the default: no cap).
     import json
     nxt = Path(sys.argv[4]).resolve()
     import tomllib
@@ -145,11 +146,14 @@ jobs = [("reader2-" + name, "prompt-reader2.md", round_dir / name / "english.md"
         ("back-" + name, "prompt-back.md", round_dir / name / "english.md",
          dict(items=round_dir / name / "english.md", labels=round_dir / name / "labels.md",
               out=round_dir / name / "back.json", notes=round_dir / name / "back-notes.md"))]
+# A back-translation must write each form as the readings mean it, so it gets the whole conventions page (v0.2).
+full = round_dir / name / "conventions-full.txt"
 for job, template, needed, args in jobs:
     if not needed.exists():
         continue
     text = (HERE / template).read_text()
     fields = set(re.findall(r"(?<!\{)\{(\w+)\}(?!\})", text))
-    values = {k: str(v) for k, v in {**args, "conventions": conventions, "paper": paper_line}.items() if k in fields}
+    known = full if job.startswith("back-") and full.exists() else conventions
+    values = {k: str(v) for k, v in {**args, "conventions": known, "paper": paper_line}.items() if k in fields}
     (out / f"{job}.md").write_text(re.sub(r"\n{3,}", "\n\n", text.format(**values)))
     print(out / f"{job}.md")

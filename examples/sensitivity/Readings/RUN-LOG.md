@@ -2,61 +2,61 @@
 
 Written by `reader.py` from the saved pages; do not edit.
 
-- Basic: 23/23 readings checked; 24934/24934 random trees recovered
+- Basic: 23/23 readings checked; 25065/25065 random trees recovered
 - ScalarBounds: 2/2 readings checked; 200/200 random trees recovered
-- ComparisonSequences: 13/13 readings checked; 1294/1294 random trees recovered
-- Composition: 6/6 readings checked; 598/598 random trees recovered
-- CompositionFamilies: 2/2 readings checked; 199/199 random trees recovered
-- HammingBase: 13/13 readings checked; 1295/1295 random trees recovered
-- RecursiveProfiles: 8/8 readings checked; 796/796 random trees recovered
-- InitialPredicates: 14/14 readings checked; 1397/1397 random trees recovered
+- ComparisonSequences: 13/13 readings checked; 1293/1293 random trees recovered
+- Composition: 6/6 readings checked; 599/599 random trees recovered
+- CompositionFamilies: 2/2 readings checked; 200/200 random trees recovered
+- HammingBase: 13/13 readings checked; 1299/1299 random trees recovered
+- RecursiveProfiles: 8/8 readings checked; 800/800 random trees recovered
+- InitialPredicates: 14/14 readings checked; 1400/1400 random trees recovered
 - Tournament: 5/5 readings checked; 500/500 random trees recovered
-- RecursiveDefinitions: 10/10 readings checked; 998/998 random trees recovered
-- RecursiveBlocks: 9/9 readings checked; 900/900 random trees recovered
+- RecursiveDefinitions: 10/10 readings checked; 996/996 random trees recovered
+- RecursiveBlocks: 9/9 readings checked; 896/896 random trees recovered
 - RecursiveFlips: 5/5 readings checked; 499/499 random trees recovered
 - RecursiveSets: 6/6 readings checked; 598/598 random trees recovered
 - RecursiveOne: 4/4 readings checked; 400/400 random trees recovered
 - TournamentCounts: 3/3 readings checked; 300/300 random trees recovered
-- RecursiveFailures: 7/7 readings checked; 698/698 random trees recovered
-- RecursiveRepair: 3/3 readings checked; 299/299 random trees recovered
-- RecursiveCandidates: 6/6 readings checked; 600/600 random trees recovered
+- RecursiveFailures: 7/7 readings checked; 696/696 random trees recovered
+- RecursiveRepair: 3/3 readings checked; 300/300 random trees recovered
+- RecursiveCandidates: 6/6 readings checked; 598/598 random trees recovered
 - RecursiveZero: 2/2 readings checked; 200/200 random trees recovered
 - RecursiveJointZero: 2/2 readings checked; 200/200 random trees recovered
 - Recursive: 1/1 readings checked; 100/100 random trees recovered
-- Tower: 9/9 readings checked; 899/899 random trees recovered
+- Tower: 9/9 readings checked; 900/900 random trees recovered
 - RecursiveChildren: 3/3 readings checked; 300/300 random trees recovered
 - TowerProfiles: 4/4 readings checked; 400/400 random trees recovered
 - ProfileArithmetic: 6/6 readings checked; 600/600 random trees recovered
 - QuantitativeProfiles: 1/1 readings checked; 100/100 random trees recovered
-- Or: 8/8 readings checked; 798/798 random trees recovered
-- Reindex: 8/8 readings checked; 797/797 random trees recovered
-- Construction: 16/16 readings checked; 1599/1599 random trees recovered
-- LabelingConstraints: 2/2 readings checked; 199/199 random trees recovered
+- Or: 8/8 readings checked; 799/799 random trees recovered
+- Reindex: 8/8 readings checked; 800/800 random trees recovered
+- Construction: 16/16 readings checked; 1600/1600 random trees recovered
+- LabelingConstraints: 2/2 readings checked; 200/200 random trees recovered
 - FixedCoordinates: 1/1 readings checked; 100/100 random trees recovered
-- LabelingEvents: 6/6 readings checked; 598/598 random trees recovered
-- LabelingBounds: 2/2 readings checked; 199/199 random trees recovered
-- LabelingEstimate: 6/6 readings checked; 599/599 random trees recovered
+- LabelingEvents: 6/6 readings checked; 600/600 random trees recovered
+- LabelingBounds: 2/2 readings checked; 198/198 random trees recovered
+- LabelingEstimate: 6/6 readings checked; 594/594 random trees recovered
 - TournamentCyclic: 1/1 readings checked; 100/100 random trees recovered
 - Labeling: 4/4 readings checked; 400/400 random trees recovered
-- ParameterBounds: 6/6 readings checked; 596/596 random trees recovered
-- Iterates: 10/10 readings checked; 998/998 random trees recovered
+- ParameterBounds: 6/6 readings checked; 594/594 random trees recovered
+- Iterates: 10/10 readings checked; 999/999 random trees recovered
 - ConstructedSeed: 2/2 readings checked; 199/199 random trees recovered
 - DividedProfiles: 1/1 readings checked; 100/100 random trees recovered
-- FiniteDepthError: 3/3 readings checked; 299/299 random trees recovered
+- FiniteDepthError: 3/3 readings checked; 298/298 random trees recovered
 - HammingSource: 2/2 readings checked; 200/200 random trees recovered
 - UniformCoordinates: 1/1 readings checked; 100/100 random trees recovered
-- LabelingProbability: 4/4 readings checked; 399/399 random trees recovered
+- LabelingProbability: 4/4 readings checked; 400/400 random trees recovered
 - PowerAmplification: 3/3 readings checked; 298/298 random trees recovered
-- SeparationArithmetic: 9/9 readings checked; 900/900 random trees recovered
+- SeparationArithmetic: 9/9 readings checked; 896/896 random trees recovered
 - SeedAmplification: 1/1 readings checked; 100/100 random trees recovered
 - Separation: 3/3 readings checked; 4/4 negative controls rejected by the kernel; 300/300 random trees recovered
-- OrSource: 2/2 readings checked; 199/199 random trees recovered
+- OrSource: 2/2 readings checked; 200/200 random trees recovered
 
-Lean environment (Lean's version, the packages and every compiled file): `483c75167f3786d8916071325b99317e6b3ebd7f339e5bd7e95819333878c48a`
+Lean environment (Lean's version, the packages and every compiled file): `147b223fd59b50d372f6f93b4f56c1845df97e761d89b38e83dd0c1eb0c3a65c`
 
 ## Basic
 
-SHA-256 of the checked page: `fd61bd25b660c18a921bd60b52f3028cef45bce1656f6063c422cb78192e0690`
+SHA-256 of the checked page: `27bd9eaa0f1595c6ecec88f2c8c37691e4445d10c4ce7025d7c2b9d395ec3f68`
 SHA-256 of the Lean files that declare its statements: `0727af6429d595fcdf5852e1c13897c299a2182c7c0d4102802ab8af3f24c6c1`
 
 ### `flip_empty` · `OAI.Paper320.flip_empty`
@@ -371,11 +371,11 @@ Recovered proposition P′:
 ∀ ( I : Type _ ) [ Fintype I ] , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ∀ ( _ : ( ∃ x : ( I → Bool ) , ∃ y : ( I → Bool ) , ( ( f x ) ≠ ( f y ) ) ) ) , ( 0 < ( OAI.Paper320.sensitivity f ) )
 ```
 
-Grammar regression for Basic: 24934/24934 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for Basic: 25065/25065 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## ScalarBounds
 
-SHA-256 of the checked page: `0d83843926797824d83284e22f7eb28a8720f2e26e2dd447589199ab43defa48`
+SHA-256 of the checked page: `2f40f59ff36496a0eb86a5ebebed95120f54f337abd2efdc79cff3b01c8674f8`
 SHA-256 of the Lean files that declare its statements: `c039f429360894d5ed02b6ad7132f12009e75a36467426133ab566d800da783f`
 
 ### `geometric_error_le` · `OAI.Paper320.geometric_error_le`
@@ -408,7 +408,7 @@ Grammar regression for ScalarBounds: 200/200 random trees of the readings' gramm
 
 ## ComparisonSequences
 
-SHA-256 of the checked page: `2d8bf9131cd82d8328c549b793fb17bb361ef6efbd691ee6b43ad4e0ffbd48a8`
+SHA-256 of the checked page: `de1904c47b8e29615fd67485ae2d56d5b7e6ba7597d3b41536b91e9fb15c3b21`
 SHA-256 of the Lean files that declare its statements: `98e1eb97c4e922e744c0c5c22dbca6338dbb3a81603b6e6aa94a39cef543a328`
 
 ### `comparisonU_zero` · `OAI.Paper320.comparisonU_zero`
@@ -580,11 +580,11 @@ Recovered proposition P′:
 ∀ ( d : ℕ ) , ∀ ( n : ℕ ) , ∀ ( _ : ( n ≤ d ) ) , ∀ ( ε L : ℝ ) , ∀ ( _ : ( 0 ≤ ε ) ) , ∀ ( _ : ( 0 < L ) ) , ∀ ( _ : ( ( ε * ( 3 ^ ( d + 1 ) ) ) ≤ 2 ) ) , ( ( OAI.Paper320.comparisonU ε L n ) < ( 2 * L ) )
 ```
 
-Grammar regression for ComparisonSequences: 1294/1294 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for ComparisonSequences: 1293/1293 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## Composition
 
-SHA-256 of the checked page: `9a32e618e91c73558fa2cf088d709e3d2a04cbb5bd9591e3f61fd9315332416c`
+SHA-256 of the checked page: `88336f37206b046ca5f14faf395ba92e59ce52e7e33950cd214e8003117f7fe8`
 SHA-256 of the Lean files that declare its statements: `02e9a5ce0f579732fe0fb772ab9e64bdcc926f855dd1ccd397f6fb2e3a019646`
 
 ### `compose_flip_sensitive_iff` · `OAI.Paper320.compose_flip_sensitive_iff`
@@ -665,11 +665,11 @@ Recovered proposition P′:
 ∀ ( I : Type _ ) ( J : Type _ ) [ Fintype I ] [ Fintype J ] , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ∀ ( g : ( ( J → Bool ) → Bool ) ) , ∀ ( _ : ( ( g ( fun _ => Bool.false ) ) = Bool.false ) ) , ( ( ( OAI.Paper320.blockSensitivityAt f ( fun _ => Bool.false ) ) * ( OAI.Paper320.blockSensitivityAt g ( fun _ => Bool.false ) ) ) ≤ ( OAI.Paper320.blockSensitivityAt ( OAI.Paper320.compose f g ) ( fun _ => Bool.false ) ) )
 ```
 
-Grammar regression for Composition: 598/598 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for Composition: 599/599 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## CompositionFamilies
 
-SHA-256 of the checked page: `b7aee56def2e1970fc12cde47c81e599e9a18a03eaeafae9433b9bf6f8418473`
+SHA-256 of the checked page: `a4ae510032e41167da5c045cd1046b76ac08a538ffc07af83518b8b23756c360`
 SHA-256 of the Lean files that declare its statements: `7d94d2732848fd04ee4d25258e3bc9a049ebea8e22ed589b3a66222bbeb41ecd`
 
 ### `compose_block_family` · `OAI.Paper320.compose_block_family`
@@ -698,11 +698,11 @@ Recovered proposition P′:
 ∀ ( I J K L : Type _ ) , ∀ [ Fintype I ] , ∀ [ Fintype J ] , ∀ [ Fintype K ] , ∀ [ Fintype L ] , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ∀ ( g : ( ( J → Bool ) → Bool ) ) , ∀ ( _ : ( ( g ( fun _ => Bool.false ) ) = Bool.false ) ) , ∀ ( C : ( K → ( Finset I ) ) ) , ∀ ( D : ( L → ( Finset J ) ) ) , ∀ ( _ : ( ∀ k : K , ( Finset.Nonempty ( C k ) ) ) ) , ∀ ( _ : ( ∀ l : L , ( Finset.Nonempty ( D l ) ) ) ) , ∀ ( _ : ( Pairwise ( fun k => ( fun k' => ( Disjoint ( C k ) ( C k' ) ) ) ) ) ) , ∀ ( _ : ( Pairwise ( fun l => ( fun l' => ( Disjoint ( D l ) ( D l' ) ) ) ) ) ) , ∀ ( _ : ( ∀ k : K , ( ( f ( OAI.Paper320.flip ( fun _ => Bool.false ) ( C k ) ) ) ≠ ( f ( fun _ => Bool.false ) ) ) ) ) , ∀ ( _ : ( ∀ l : L , ( ( g ( OAI.Paper320.flip ( fun _ => Bool.false ) ( D l ) ) ) ≠ ( g ( fun _ => Bool.false ) ) ) ) ) , ( ( ( Fintype.card K ) * ( Fintype.card L ) ) ≤ ( OAI.Paper320.blockSensitivityAt ( OAI.Paper320.compose f g ) ( fun _ => Bool.false ) ) )
 ```
 
-Grammar regression for CompositionFamilies: 199/199 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for CompositionFamilies: 200/200 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## HammingBase
 
-SHA-256 of the checked page: `bc3826b839189128216b0828e7048b26a4517bcde5d406f94d84412634efb9bb`
+SHA-256 of the checked page: `37814c7d5bd3a6f990f27b3cfddb289789fb5275ae370eb4899b391312fc8dd3`
 SHA-256 of the Lean files that declare its statements: `ddfb19ff37eab71f8a12a3b2cbfa2f50adcec40cfbee8caeb63822db056e8b31`
 
 ### `hammingDist_flip_self` · `OAI.Paper320.hammingDist_flip_self`
@@ -880,11 +880,11 @@ Recovered proposition P′:
 ∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ∀ ( i : I ) , ( ( OAI.Paper320.nearestDistance centers x ) ≤ ( ( OAI.Paper320.nearestDistance centers ( OAI.Paper320.flip x ( { i } ) ) ) + 1 ) )
 ```
 
-Grammar regression for HammingBase: 1295/1295 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for HammingBase: 1299/1299 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## RecursiveProfiles
 
-SHA-256 of the checked page: `f481e129ba62e88cf2a808ca6ac6da6685fafed3ffd0e0e52faa722d2943da2b`
+SHA-256 of the checked page: `0973fef1f6a590d8781b3d3bd85d29208cfc92066fdafc8c1a2e15920d83e867`
 SHA-256 of the Lean files that declare its statements: `aedf73fb09793061215847117e02e7269805af14602dd59708bef6b310ef7af6`
 
 ### `rejects_of_le` · `OAI.Paper320.NestedFamily.rejects_of_le`
@@ -995,11 +995,11 @@ Recovered proposition P′:
 ∀ ( I : Type _ ) [ Fintype I ] , ∀ ( F : ( ( Fin ( 0 + 1 ) ) → ( I → Bool ) → Bool ) ) , ∀ ( b : Bool ) , ( ( OAI.Paper320.jointSensitivity F b ) = 0 )
 ```
 
-Grammar regression for RecursiveProfiles: 796/796 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for RecursiveProfiles: 800/800 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## InitialPredicates
 
-SHA-256 of the checked page: `ce9528040fdc7d63f69a25e0e9802b4b138ac62e9ba21be3be0ebaca2433918b`
+SHA-256 of the checked page: `5c083fc89adb2b9bae279540c52614ff92e8f670d88c4cbad073e7f9a08a6da8`
 SHA-256 of the Lean files that declare its statements: `165aed5dcb488d16a63aa3d74363ace844016ee10d5bfc367eec1776d5c217d8`
 
 ### `mem_baseBlock` · `OAI.Paper320.mem_baseBlock`
@@ -1184,11 +1184,11 @@ Recovered proposition P′:
 ∀ ( M L : ℕ ) , ∀ [ NeZero M ] , ( ( OAI.Paper320.nearestDistance ( fun ( j : ( Fin M ) ) => ( fun ( p : ( ( Fin M ) × ( Fin L ) ) ) => ( OAI.Paper320.blockCenter j p ) ) ) ( fun _ => Bool.false ) ) = L )
 ```
 
-Grammar regression for InitialPredicates: 1397/1397 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for InitialPredicates: 1400/1400 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## Tournament
 
-SHA-256 of the checked page: `3f37df4dae70a62e423ac4a9c0ca5cd5fd7c1b28f30eda47ad3f685d12646fcd`
+SHA-256 of the checked page: `c4b331b238a0e1ba96341e1168886c50240b97a08d68adfe283f770c9963a467`
 SHA-256 of the Lean files that declare its statements: `72b199b39f6d13541eb1280037d2754bf511614a92b6a3f2fdde922d924be46b`
 
 ### `ne_of_adj` · `OAI.Paper320.Tournament.ne_of_adj`
@@ -1260,7 +1260,7 @@ Grammar regression for Tournament: 500/500 random trees of the readings' grammar
 
 ## RecursiveDefinitions
 
-SHA-256 of the checked page: `dd4f21888ac9c2c3ccbe88fa92a813ef98d54c026d35a098f678b26449ac066c`
+SHA-256 of the checked page: `8b96d1bbad95eaa171a72e5a642040e793cf6fde86206d5b1d8581eb4256e8de`
 SHA-256 of the Lean files that declare its statements: `9b35fcabbff3ef9e964ca12927f6d6d7f565b83ec9308079d680202b9674d0a0`
 
 ### `gateIndex_lt_last` · `OAI.Paper320.gateIndex_lt_last`
@@ -1399,11 +1399,11 @@ Recovered proposition P′:
 ∀ ( k r : ℕ ) , ∀ ( I : Type _ ) [ Fintype I ] , ( ( Fintype.card ( ( ( Fin k ) × ( Fin r ) ) × I ) ) = ( ( k * r ) * ( Fintype.card I ) ) )
 ```
 
-Grammar regression for RecursiveDefinitions: 998/998 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for RecursiveDefinitions: 996/996 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## RecursiveBlocks
 
-SHA-256 of the checked page: `77f455f9786e05b0961aa53d02f71aa6dfa1b9fa1a4a73e18dc19f15fe05e462`
+SHA-256 of the checked page: `4b634c83015ac43b0abc7e142b303b3fe074be3b87e7a5b933ac53c9f8269b91`
 SHA-256 of the Lean files that declare its statements: `29776867ac178d7b0f134a9d834a08490024a3a987016e5a6ed22ade6f0d0232`
 
 ### `mem_rowLift` · `OAI.Paper320.mem_rowLift`
@@ -1527,11 +1527,11 @@ Recovered proposition P′:
 ∀ ( k r h : ℕ ) , ∀ ( I : Type _ ) , ∀ ( T : ( OAI.Paper320.Tournament k ) ) , ∀ ( label : ( ( Fin k ) → ( Fin k ) → ( Fin r ) ) ) , ∀ ( F : ( ( Fin ( h + 1 ) ) → ( I → Bool ) → Bool ) ) , ∀ ( _ : ( ∀ q : ( Fin ( h + 1 ) ) , ( ( F q ( fun _ => Bool.false ) ) = Bool.false ) ) ) , ∀ ( B : ( Finset I ) ) , ∀ ( _ : ( ∀ q : ( Fin ( h + 1 ) ) , ( ( F q ( OAI.Paper320.flip ( fun _ => Bool.false ) B ) ) = Bool.true ) ) ) , ∀ ( i : ( Fin k ) ) , ∀ ( q : ( Fin h ) ) , ( ( OAI.Paper320.recursiveFamily T label F q ( OAI.Paper320.flip ( fun _ => Bool.false ) ( ir_named% OAI.Paper320.rowLift [r] r i B ) ) ) = Bool.true )
 ```
 
-Grammar regression for RecursiveBlocks: 900/900 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for RecursiveBlocks: 896/896 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## RecursiveFlips
 
-SHA-256 of the checked page: `65e48fd744659a35ad1ec6ac840e1638aa48f2310a649d4c58ecf724ac22ada2`
+SHA-256 of the checked page: `11f314c7e7ba8974db6cf450c8e211ae57f339a4db76aabd8fb076e418f098e2`
 SHA-256 of the Lean files that declare its statements: `fb96981b5ee93cc3b6f23e60e57fa1f75f6f8ed63f2dd76dd3748ba60d279811`
 
 ### `recursiveChild_flip_same` · `OAI.Paper320.recursiveChild_flip_same`
@@ -1606,7 +1606,7 @@ Grammar regression for RecursiveFlips: 499/499 random trees of the readings' gra
 
 ## RecursiveSets
 
-SHA-256 of the checked page: `05cff779dd95578013db4d13242c974c160c6e46868b3af14e6df4566183820f`
+SHA-256 of the checked page: `6962c3de797974597d3ab87c65219e440bd87313fdca9bcef462a0910327e343`
 SHA-256 of the Lean files that declare its statements: `e5acaf63043f3dc291d27bcd8c3066fd9458fa9d9f2488893cbad732286e70b1`
 
 ### `mem_childLift` · `OAI.Paper320.mem_childLift`
@@ -1691,7 +1691,7 @@ Grammar regression for RecursiveSets: 598/598 random trees of the readings' gram
 
 ## RecursiveOne
 
-SHA-256 of the checked page: `002a740a45ab68a6fc948111d18c3b9a53e92121533ed659726dd18c4ce97989`
+SHA-256 of the checked page: `d76c07cd15347450ab31735438dc4f3726f96ff6417370438c61d44a64a305ab`
 SHA-256 of the Lean files that declare its statements: `4732c255d5da8fb67c515c3e33dbe9243b03f7a03ff2abe4efcfbd3550471afd`
 
 ### `recursive_sensitivity_one_at` · `OAI.Paper320.recursive_sensitivity_one_at`
@@ -1754,7 +1754,7 @@ Grammar regression for RecursiveOne: 400/400 random trees of the readings' gramm
 
 ## TournamentCounts
 
-SHA-256 of the checked page: `1bd43ccd9070b204c696778e4fdc55810f5dea05ec901a6e36c6ab25a59a3539`
+SHA-256 of the checked page: `52579968c68257d0c609d771b31946f080142c173b7066cd4339193066b0378c`
 SHA-256 of the Lean files that declare its statements: `b6bec8e8bcdd7b64f0c4585025b617a068ca3df5440ada5794463889d81871eb`
 
 ### `card_internalEdges` · `OAI.Paper320.Tournament.card_internalEdges`
@@ -1800,7 +1800,7 @@ Grammar regression for TournamentCounts: 300/300 random trees of the readings' g
 
 ## RecursiveFailures
 
-SHA-256 of the checked page: `861f189a8deacf51f3fa2524170a32bb4421fffda821793fd6c90cc15b47af63`
+SHA-256 of the checked page: `23e1c2c3203f2b8144441b59510ae53ddf9871a77bbf8a580ad8fe8639b724d4`
 SHA-256 of the Lean files that declare its statements: `4e1ad1a6b1321ff264dc467774e4ecd4421ace6c588bd154aabe1dea3dcfd1bf`
 
 ### `targetFailures_empty_iff` · `OAI.Paper320.targetFailures_empty_iff`
@@ -1899,11 +1899,11 @@ Recovered proposition P′:
 ∀ ( k r h : ℕ ) , ∀ ( I : Type _ ) , ∀ ( T : ( OAI.Paper320.Tournament k ) ) , ∀ ( label : ( ( Fin k ) → ( Fin k ) → ( Fin r ) ) ) , ∀ ( F : ( ( Fin ( h + 1 ) ) → ( I → Bool ) → Bool ) ) , ∀ ( _ : ( OAI.Paper320.NestedFamily F ) ) , ∀ ( q : ( Fin h ) ) , ∀ ( x : ( ( ( ( Fin k ) × ( Fin r ) ) × I ) → Bool ) ) , ( ( Finset.card ( OAI.Paper320.gateCandidates T label F q x ) ) ≤ 3 )
 ```
 
-Grammar regression for RecursiveFailures: 698/698 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for RecursiveFailures: 696/696 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## RecursiveRepair
 
-SHA-256 of the checked page: `08b918ad75acd68624e7dede45da854c9f8ae164f02de118b65f86cb60c10877`
+SHA-256 of the checked page: `0352dcf709774dd8bcf4e87c5a55454c94e657696a20982055506217696f9d28`
 SHA-256 of the Lean files that declare its statements: `5ee92e4f450f93ed71fdacb336d04735d1c7bec468bb4903cd69d9f015cd805b`
 
 ### `repaired_target_location` · `OAI.Paper320.repaired_target_location`
@@ -1948,11 +1948,11 @@ Recovered proposition P′:
 ∀ ( k r h : ℕ ) , ∀ ( I : Type _ ) , ∀ ( T : ( OAI.Paper320.Tournament k ) ) , ∀ ( label : ( ( Fin k ) → ( Fin k ) → ( Fin r ) ) ) , ∀ ( F : ( ( Fin ( h + 1 ) ) → ( I → Bool ) → Bool ) ) , ∀ ( q : ( Fin h ) ) , ∀ ( x : ( ( ( ( Fin k ) × ( Fin r ) ) × I ) → Bool ) ) , ∀ ( i j : ( Fin k ) ) , ∀ ( c : ( Fin r ) ) , ∀ ( a : I ) , ∀ ( _ : ( ( OAI.Paper320.rowClause T label F q x i ) = Bool.false ) ) , ∀ ( _ : ( ( OAI.Paper320.rowClause T label F q ( OAI.Paper320.flip x ( { ( ( j , c ) , a ) } ) ) i ) = Bool.true ) ) , ( ( ( i ∈ ( OAI.Paper320.targetCandidates T label F q x ) ) ∧ ( ( j = i ) ∧ ( ( ( F ( Fin.last h ) ( OAI.Paper320.recursiveChild x j c ) ) = Bool.false ) ∧ ( ( F ( Fin.last h ) ( OAI.Paper320.flip ( OAI.Paper320.recursiveChild x j c ) ( { a } ) ) ) = Bool.true ) ) ) ) ) ∨ ( ( ( i ∈ ( OAI.Paper320.gateCandidates T label F q x ) ) ∧ ( ( Digraph.Adj ( OAI.Paper320.Tournament.toDigraph T ) i j ) ∧ ( ( c = ( label i j ) ) ∧ ( ( ( F ( OAI.Paper320.gateIndex q ) ( OAI.Paper320.recursiveChild x j c ) ) = Bool.true ) ∧ ( ( F ( OAI.Paper320.gateIndex q ) ( OAI.Paper320.flip ( OAI.Paper320.recursiveChild x j c ) ( { a } ) ) ) = Bool.false ) ) ) ) ) )
 ```
 
-Grammar regression for RecursiveRepair: 299/299 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for RecursiveRepair: 300/300 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## RecursiveCandidates
 
-SHA-256 of the checked page: `bf97496648dc1bb8f493509eb43b900ecdb6e90d6acf0f75bbb6f8701abaa809`
+SHA-256 of the checked page: `2ab55c416ed5a11c3e4fe702ae8420636ab6d44044af8f66b071f8fa6df33e43`
 SHA-256 of the Lean files that declare its statements: `ebe0c0ea79b8f67dd9f90ccc01fcd84c3bc6e08afa12c66af5f7e317168d83f5`
 
 ### `targetWitness_false` · `OAI.Paper320.targetWitness_false`
@@ -2038,11 +2038,11 @@ Recovered proposition P′:
 ∀ ( k r h : ℕ ) , ∀ ( I : Type _ ) , ∀ ( T : ( OAI.Paper320.Tournament k ) ) , ∀ ( label : ( ( Fin k ) → ( Fin k ) → ( Fin r ) ) ) , ∀ ( F : ( ( Fin ( h + 1 ) ) → ( I → Bool ) → Bool ) ) , ∀ ( _ : ( OAI.Paper320.NestedFamily F ) ) , ∀ ( q : ( Fin h ) ) , ∀ ( x : ( ( ( ( Fin k ) × ( Fin r ) ) × I ) → Bool ) ) , let J := ( Finset.filter ( fun i => ( ∀ j ∈ ( OAI.Paper320.gateCandidates T label F q x ) , ( ¬ ( Digraph.Adj ( OAI.Paper320.Tournament.toDigraph T ) i j ) ) ) ) ( OAI.Paper320.gateCandidates T label F q x ) ) ; ∀ i ∈ ( OAI.Paper320.gateCandidates T label F q x ) , ∀ ( _ : ( i ∉ J ) ) , ( ( OAI.Paper320.gateWitness T label F q x i ) ∈ ( OAI.Paper320.gateCandidates T label F q x ) )
 ```
 
-Grammar regression for RecursiveCandidates: 600/600 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for RecursiveCandidates: 598/598 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## RecursiveZero
 
-SHA-256 of the checked page: `e03ab25ff60f2420de5d1c67304987a1f100a6d06e2b584dfc856f4b6b5a8691`
+SHA-256 of the checked page: `fc59b05bf35ec0168ec57dd1cc21ce7fb6775882ee5abae75293487b90e309dd`
 SHA-256 of the Lean files that declare its statements: `65d7a4a95fc7c1a3119157912c8b0e8283836f9f49e3a4e09de966cb123fde9f`
 
 ### `recursive_sensitivity_zero_at` · `OAI.Paper320.recursive_sensitivity_zero_at`
@@ -2077,7 +2077,7 @@ Grammar regression for RecursiveZero: 200/200 random trees of the readings' gram
 
 ## RecursiveJointZero
 
-SHA-256 of the checked page: `4a8beae6c7e33d2c92e64cfade182bfdf74707c56e030984367ca52b8cbe7b67`
+SHA-256 of the checked page: `aae5efe595e2a1862c0695e48e198ac3fcf33112c3fc4f6cfa62757fd54787b8`
 SHA-256 of the Lean files that declare its statements: `40b602c72e2b4f064abf253a04611ef7dab6e0f7ed049bfcf869025813e0393b`
 
 ### `recursive_joint_zero_at` · `OAI.Paper320.recursive_joint_zero_at`
@@ -2112,7 +2112,7 @@ Grammar regression for RecursiveJointZero: 200/200 random trees of the readings'
 
 ## Recursive
 
-SHA-256 of the checked page: `084601072de030452c7452b3992e980adc516be60f99356cba2c15948c04b6b2`
+SHA-256 of the checked page: `d780b0d1f3ad1fe12f83251bc9024860d4978b3400ae7512b3a41e8866fc7a52`
 SHA-256 of the Lean files that declare its statements: `49c09b82cc43b1cd3234fdf71d9540823d9a4db3b3a8e87e9d20097f793ede4a`
 
 ### `recursive_four_recurrences` · `OAI.Paper320.recursive_four_recurrences`
@@ -2132,7 +2132,7 @@ Grammar regression for Recursive: 100/100 random trees of the readings' grammars
 
 ## Tower
 
-SHA-256 of the checked page: `26700a7c62f5376e02d5c2a2c7e0a6ed8d20929d92722253418449275412baa0`
+SHA-256 of the checked page: `e9be63a6f8caf7805a09aee867f7b87aedee95f58907a23617ccfee218846579`
 SHA-256 of the Lean files that declare its statements: `ea41e4d37c15e7d200c130a1a6ea2b094f8bdc8d36542ba0e578fa48407b263d`
 
 ### `baseExtension_same` · `OAI.Paper320.baseExtension_same`
@@ -2254,11 +2254,11 @@ Recovered proposition P′:
 ∀ ( k r : ℕ ) , ∀ ( I K : Type _ ) , ∀ ( T : ( OAI.Paper320.Tournament k ) ) , ∀ ( label : ( ( Fin k ) → ( Fin k ) → ( Fin r ) ) ) , ∀ ( base : ( ( h : ℕ ) → ( ( Fin h ) → ( I → Bool ) → Bool ) ) ) , ∀ ( blocks : ( K → ( Finset I ) ) ) , ∀ ( _ : ( 0 < r ) ) , ∀ ( n h : ℕ ) , ∀ ( _ : ( ∀ q : ( Fin ( h + n ) ) , ( ( base ( h + n ) q ( fun _ => Bool.false ) ) = Bool.false ) ) ) , ∀ ( _ : ( ∀ b : K , ( ∀ q : ( Fin ( h + n ) ) , ( ( base ( h + n ) q ( OAI.Paper320.flip ( fun _ => Bool.false ) ( blocks b ) ) ) = Bool.true ) ) ) ) , ∀ ( b : ( OAI.Paper320.TowerBlockIndex k K n ) ) , ∀ ( q : ( Fin h ) ) , ( ( OAI.Paper320.towerFamily T label base n h q ( OAI.Paper320.flip ( fun _ => Bool.false ) ( ir_named% OAI.Paper320.towerBlocks [r] r blocks n b ) ) ) = Bool.true )
 ```
 
-Grammar regression for Tower: 899/899 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for Tower: 900/900 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## RecursiveChildren
 
-SHA-256 of the checked page: `4ee119929c51169f3f228218d94b90da5a9aeb3fa9bb3e76aed4a016a49dc538`
+SHA-256 of the checked page: `ef7a91a339f3f4d297ba56218af6a95f239ff282bf266c2ec944dcc633827d32`
 SHA-256 of the Lean files that declare its statements: `e06051b654a46403bf0b6c2fecbbb78a3fd935c043bbe2e9f5a4f59382bf687d`
 
 ### `rowChildren_disjoint` · `OAI.Paper320.rowChildren_disjoint`
@@ -2304,7 +2304,7 @@ Grammar regression for RecursiveChildren: 300/300 random trees of the readings' 
 
 ## TowerProfiles
 
-SHA-256 of the checked page: `10b79650b91c88409fd8bdc0bc221f50db825ad29a924db39ac9f19416db60b1`
+SHA-256 of the checked page: `96a7fd7cc5b3c624e147f37a747aeb5b102a0f3c0d843ee99b1bf4b0bfd4b713`
 SHA-256 of the Lean files that declare its statements: `eb5d51d87e2c40344526f4f3cab7b40ffb7208f260a521e3658ffce3448a68cb`
 
 ### `towerSide_zero` · `OAI.Paper320.towerSide_zero`
@@ -2365,7 +2365,7 @@ Grammar regression for TowerProfiles: 400/400 random trees of the readings' gram
 
 ## ProfileArithmetic
 
-SHA-256 of the checked page: `ef396212c44be4079eb14cfe23f657e5fc5028c7f780eb315b6be3e7e8dce2e2`
+SHA-256 of the checked page: `40a72a571f2b12909bbc3bf4ecc7bd253ddb908dbbb43a150472a2c87a07fdc0`
 SHA-256 of the Lean files that declare its statements: `de8e61973e73840f274827f564846ff7908b48805f5d521f9cdcb18c048c1229`
 
 ### `normalizedMax_nonneg` · `OAI.Paper320.normalizedMax_nonneg`
@@ -2450,7 +2450,7 @@ Grammar regression for ProfileArithmetic: 600/600 random trees of the readings' 
 
 ## QuantitativeProfiles
 
-SHA-256 of the checked page: `54c733455a5f924b6c62f60f2484330406673709fe6b69287d73ea8db80af5c4`
+SHA-256 of the checked page: `79c00ecef5a28282c047d5ed08ec945963fcb8d127f8391c3119085fea03d611`
 SHA-256 of the Lean files that declare its statements: `73c7a9c3e5b39491ce965e4e10bdcaa477e24111b6eed43fa25c5467fe0b2c36`
 
 ### `quantitative_profile_bounds` · `OAI.Paper320.quantitative_profile_bounds`
@@ -2470,7 +2470,7 @@ Grammar regression for QuantitativeProfiles: 100/100 random trees of the reading
 
 ## Or
 
-SHA-256 of the checked page: `51b2caef9f13ab356d7592412a5574d4c42e746927627ace05919b691358607d`
+SHA-256 of the checked page: `34388e048871498c2ff7365c1342ede70f5ace9362b71d6b21838f019ddd4ad7`
 SHA-256 of the Lean files that declare its statements: `5d8f0f19d98877edc9fbdc50a0588d9eff0a09845c84cd56ff945cc70cdb5205`
 
 ### `orBits_eq_true` · `OAI.Paper320.orBits_eq_true`
@@ -2577,11 +2577,11 @@ Recovered proposition P′:
 ∀ ( I K : Type _ ) , ∀ [ Fintype K ] , ∀ [ Fintype I ] , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ∀ ( _ : ( ( f ( fun _ => Bool.false ) ) = Bool.false ) ) , ( ( ( Fintype.card K ) * ( OAI.Paper320.blockSensitivityAt f ( fun _ => Bool.false ) ) ) ≤ ( OAI.Paper320.blockSensitivityAt ( fun ( x : ( ( K × I ) → Bool ) ) => ( OAI.Paper320.orCopies f x ) ) ( fun _ => Bool.false ) ) )
 ```
 
-Grammar regression for Or: 798/798 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for Or: 799/799 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## Reindex
 
-SHA-256 of the checked page: `ef21acc6eabb15c0b33b8ae6ade5fa65d6d86a4e7795adb9dc9db50d8b5a65ce`
+SHA-256 of the checked page: `70d89fe9fd3581c7cb89d94c487966bec113115adbad326cfa7fd67ab06e6931`
 SHA-256 of the Lean files that declare its statements: `0d6c7df6fc03ebcfde050977f1f02fa88e8c34de4fd9ab05cdd13c069e4244a1`
 
 ### `flip_reindex` · `OAI.Paper320.flip_reindex`
@@ -2693,11 +2693,11 @@ Recovered proposition P′:
 ∀ ( I : Type _ ) ( J : Type _ ) [ Fintype I ] [ Fintype J ] , ∀ ( e : ( I ≃ J ) ) , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ( ( OAI.Paper320.blockSensitivity ( OAI.Paper320.reindex e f ) ) = ( OAI.Paper320.blockSensitivity f ) )
 ```
 
-Grammar regression for Reindex: 797/797 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for Reindex: 800/800 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## Construction
 
-SHA-256 of the checked page: `7347b5363cf0d86c9a1625918239948ba39e1e3c3c5f9f5c982b95848e912009`
+SHA-256 of the checked page: `c456da475b6966536de72f61bfb1eaffa185cb3ef608e813c911a664a0d6d923`
 SHA-256 of the Lean files that declare its statements: `a52ee88e665301a0fd9d84953f75dc95422feb506f19046ff0f42703cb2b06a9`
 
 ### `construction_base_nested` · `OAI.Paper320.construction_base_nested`
@@ -2919,11 +2919,11 @@ Recovered proposition P′:
 ∀ ( d M r : ℕ ) , ∀ ( _ : ( 0 < M ) ) , ∀ ( _ : ( 0 < r ) ) , ( 0 < ( ( ( d + 2 ) * ( M ^ 2 ) ) * ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) * r ) ^ d ) ) )
 ```
 
-Grammar regression for Construction: 1599/1599 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for Construction: 1600/1600 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## LabelingConstraints
 
-SHA-256 of the checked page: `c709f5811a7f697e47863cdffd8132873938573ecb07da735fc7f3c397c02c58`
+SHA-256 of the checked page: `2e158e456c511ee83126b0755144d7b36cb6986bad92608d2bfa6a1e180a723c`
 SHA-256 of the Lean files that declare its statements: `c77d67a0e6eff405f6590f881b8139aa019bbdc78d7a0d819062eff230ef4fdd`
 
 ### `mem_internalEdges` · `OAI.Paper320.Tournament.mem_internalEdges`
@@ -2952,11 +2952,11 @@ Recovered proposition P′:
 ∀ ( k : ℕ ) , ∀ ( T : ( OAI.Paper320.Tournament k ) ) , ∀ ( α β : Type _ ) , ∀ [ Nonempty α ] , ∀ ( s : ( Finset α ) ) , ∀ ( v : ( α → ( Fin k ) ) ) , ∀ ( m : ( α → β ) ) , ∀ ( _ : ( Function.Injective v ) ) , ∀ ( A : ( ( ( Fin k ) × ( Fin k ) ) → β ) ) , ( ∀ i ∈ s , ∀ j ∈ s , ∀ ( _ : ( Digraph.Adj ( OAI.Paper320.Tournament.toDigraph T ) ( v i ) ( v j ) ) ) , ( ( A ( ( v i ) , ( v j ) ) ) = ( m j ) ) ) ↔ ( ∀ p ∈ ( OAI.Paper320.Tournament.internalEdges T ( Finset.image v s ) ) , ( ( A p ) = ( m ( Function.invFun v ( Prod.snd p ) ) ) ) )
 ```
 
-Grammar regression for LabelingConstraints: 199/199 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for LabelingConstraints: 200/200 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## FixedCoordinates
 
-SHA-256 of the checked page: `af84a662fa0a75f9b8a875166f2880e229b7b88bfb19c3ffe9e39c446e88f1d2`
+SHA-256 of the checked page: `96adc33fa0cba770c8e795789b662334f623030746c9390543349c2d67378d16`
 SHA-256 of the Lean files that declare its statements: `eb0690f554fc8bc788372e663ee87e1206488c9e70ad0e01dc2296d420835416`
 
 ### `card_fixedCoordinates` · `OAI.Paper320.card_fixedCoordinates`
@@ -2976,7 +2976,7 @@ Grammar regression for FixedCoordinates: 100/100 random trees of the readings' g
 
 ## LabelingEvents
 
-SHA-256 of the checked page: `d6d3790707e9e1ff13592d083d0d28da84dcf03823d4c3a1f50aa234afbd6604`
+SHA-256 of the checked page: `3d65d8a79f111a21e946f14b818076cf31d10d077ad0456b3de5ece7016f0070`
 SHA-256 of the Lean files that declare its statements: `e6074b0cfbcd671e0eda22f1a20db8cda564a06c7e9d94ca31717373ad6eeaa4`
 
 ### `mem_labelingEvent_iff` · `OAI.Paper320.Tournament.mem_labelingEvent_iff`
@@ -3060,11 +3060,11 @@ Recovered proposition P′:
 ∀ ( k r n : ℕ ) , ∀ ( T : ( OAI.Paper320.Tournament k ) ) , ∀ [ NeZero n ] , ( ( Finset.card ( OAI.Paper320.Tournament.badLabelings T n r ) ) ≤ ( ( ( k ^ n ) * ( r ^ n ) ) * ( r ^ ( IRStatement.natSub ( k * k ) ( Nat.choose n 2 ) ) ) ) )
 ```
 
-Grammar regression for LabelingEvents: 598/598 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for LabelingEvents: 600/600 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## LabelingBounds
 
-SHA-256 of the checked page: `0a8515e29ada98d9435def1238b27f835eb92d556c1b7951e5133a08ff7c895b`
+SHA-256 of the checked page: `dd602ed4b9218902bb2e8601c696cc2923e7b7ea9019a42350371a6c20d35e4a`
 SHA-256 of the Lean files that declare its statements: `5bc7f0b0fdc411291c0c74723246bb665ab77a82617c80c4ca6963907efa7eb9`
 
 ### `le_ceil_sqrt_sq` · `OAI.Paper320.le_ceil_sqrt_sq`
@@ -3093,11 +3093,11 @@ Recovered proposition P′:
 ( ∀ ( M : ℕ ) , 3 ≤ M → ( 120 ≤ ( ( ( 2 * ( M ^ 2 ) ) + 1 ) * ( ( 2 * ( M ^ 2 ) ) + 1 ) ) ) )
 ```
 
-Grammar regression for LabelingBounds: 199/199 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for LabelingBounds: 198/198 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## LabelingEstimate
 
-SHA-256 of the checked page: `cdb00c18c94825f84caf952bc70198338b0b50fb5717ef28b4b4351b3513ac5a`
+SHA-256 of the checked page: `85e6d536cae220a3743bdece5919f1d2539c7ea77670832e511d23e8f7cf888e`
 SHA-256 of the Lean files that declare its statements: `179cf497c4b21e0912be725f12d4d34e6b5a7dd56b138f10c52efd9610fc6d4f`
 
 ### `labeling_union_bound_numerator` · `OAI.Paper320.labeling_union_bound_numerator`
@@ -3175,14 +3175,14 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-( ∀ ( M : ℕ ) , 3 ≤ M → ( ( ( ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) ^ 16 ) / ( ( Nat.ceil ( Real.sqrt M ) ) ^ 104 ) ) : ℝ ) ≤ ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) = ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) ) ∧ ( ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) < ( 1 : ℝ ) ) ) ) )
+( ∀ ( M : ℕ ) , 3 ≤ M → ( ( ( ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) ^ 16 ) / ( ( Nat.ceil ( Real.sqrt M ) ) ^ 104 ) ) : ℝ ) ≤ ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) = ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) ) ∧ ( ( ( 3 ^ 16 ) / ( ( M : ℝ ) ^ 20 ) ) < 1 ) ) ) )
 ```
 
-Grammar regression for LabelingEstimate: 599/599 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for LabelingEstimate: 594/594 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## TournamentCyclic
 
-SHA-256 of the checked page: `4ef55463c0ea388ee6021938685b36f4baf6c79d6495681ae5dadbdd84e875da`
+SHA-256 of the checked page: `8ae184cc2f664df601d68c73273f3a20445ef49d415b625ef477a601a4928121`
 SHA-256 of the Lean files that declare its statements: `1863e3ac8ecb9919b8cc4c1b2109dda13913bbf9d8c023ed46a403d681e01b05`
 
 ### `cyclicTournament_outdegree` · `OAI.Paper320.cyclicTournament_outdegree`
@@ -3202,7 +3202,7 @@ Grammar regression for TournamentCyclic: 100/100 random trees of the readings' g
 
 ## Labeling
 
-SHA-256 of the checked page: `4d267ba62fdec2c576717df01ff71bc9e2aa6c51233018947bae4ea36ef27b27`
+SHA-256 of the checked page: `02cf762cfd04d0bdc82dbc6f592f8d7fd1ffc02160cfdac3ed24d8ac1a0f31eb`
 SHA-256 of the Lean files that declare its statements: `e67f0a604abc105860449b6a65022ed2bcc95e63508bce54ee2ea9a8ffc13492`
 
 ### `goodLabeling_exists_of_power_bound` · `OAI.Paper320.Tournament.goodLabeling_exists_of_power_bound`
@@ -3261,7 +3261,7 @@ Grammar regression for Labeling: 400/400 random trees of the readings' grammars 
 
 ## ParameterBounds
 
-SHA-256 of the checked page: `a5e7c2e7b3cff12752af5563c4ef504ec5b4c13a8cb7d7027bfcdd24c9b556ee`
+SHA-256 of the checked page: `2b803c6a9bdb059b5088c870d49d9f7f81f823690b4606466dd92034a4ae6f33`
 SHA-256 of the Lean files that declare its statements: `897def18cb656dfae5c6cb02c2df0a1f6264bc98f27a239404fa740d0854dd0c`
 
 ### `parameter_ge_eighty_one` · `OAI.Paper320.parameter_ge_eighty_one`
@@ -3346,11 +3346,11 @@ Recovered proposition P′:
 ∀ ( d M : ℕ ) , ∀ ( _ : ( 1 ≤ d ) ) , ∀ ( _ : ( ( 9 ^ ( d + 1 ) ) ≤ M ) ) , ( ( ( ( Max.max ( Nat.ceil ( Real.sqrt M ) ) 16 ) / M ) ≤ ( 2 / ( Real.sqrt M ) ) ) ∧ ( ( 2 / ( Real.sqrt M ) ) ≤ ( 2 / ( 3 ^ ( d + 1 ) ) ) ) )
 ```
 
-Grammar regression for ParameterBounds: 596/596 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for ParameterBounds: 594/594 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## Iterates
 
-SHA-256 of the checked page: `f9c01e954ce5a76f560c64f8a40d9a77211521919ab4efa6d0b698b65ddafc20`
+SHA-256 of the checked page: `19f043ccc98c33ff2e5477e010c3b59892a6d6fa2a057ba87e58330f1999ca7f`
 SHA-256 of the Lean files that declare its statements: `b1b8f06ce5793e2de719c3d68bb33691f1152e32c9498ca7e0121dd38294b894`
 
 ### `iterateCompose_one` · `OAI.Paper320.iterateCompose_one`
@@ -3487,11 +3487,11 @@ Recovered proposition P′:
 ∀ ( I : Type _ ) [ Fintype I ] , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ∀ ( _ : ( ( f ( fun _ => Bool.false ) ) = Bool.false ) ) , ∀ ( _ : ( 0 < ( OAI.Paper320.blockSensitivityAt f ( fun _ => Bool.false ) ) ) ) , ∀ ( m : ℕ ) , ( ∃ x y : ( ( Fin ( ( Fintype.card I ) ^ m ) ) → Bool ) , ( ( OAI.Paper320.iterateFin f m x ) ≠ ( OAI.Paper320.iterateFin f m y ) ) )
 ```
 
-Grammar regression for Iterates: 998/998 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for Iterates: 999/999 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## ConstructedSeed
 
-SHA-256 of the checked page: `e61568df023253c2a12bafd741a7661e88dbb5ce4fa2ab950a19644caccc9186`
+SHA-256 of the checked page: `575d7c40346321b9d3f25281af33fa7d5d7566dc009553fb7e5af01971617936`
 SHA-256 of the Lean files that declare its statements: `51681e33d24c9d1ec3e0a0cbd5db9beaad1b92f793cc9ad7f0d7d0a74f7723a4`
 
 ### `construction_label_count_pos` · `OAI.Paper320.construction_label_count_pos`
@@ -3524,7 +3524,7 @@ Grammar regression for ConstructedSeed: 199/199 random trees of the readings' gr
 
 ## DividedProfiles
 
-SHA-256 of the checked page: `b0a9e372f01e6e777b29045ec112d9c0fb163da7057fe3c3be14b96f53554c17`
+SHA-256 of the checked page: `eccbbca444f65ae90e8841f50af5e676b9aa49de7c1f7c1f7e35a71093b7f896`
 SHA-256 of the Lean files that declare its statements: `4861be6bcdf33d9ed7c6cd99268fee9d6653a0e4bd939fd0b9cd5189d35b7f14`
 
 ### `divided_profiles_step` · `OAI.Paper320.divided_profiles_step`
@@ -3544,7 +3544,7 @@ Grammar regression for DividedProfiles: 100/100 random trees of the readings' gr
 
 ## FiniteDepthError
 
-SHA-256 of the checked page: `dcdc40ea005019708da2f226589fb9d34b013e6a9771685e0cd33d1f6abf24f4`
+SHA-256 of the checked page: `756677884b0d7b0ec79053ef7b3281bbd35de37f8ed8face86f0d36f6bd0928c`
 SHA-256 of the Lean files that declare its statements: `2473f9b6256eab04c43601777dc2a0c835f22ac3fa6541c5585f75805041e15d`
 
 ### `three_pow_linear_lower` · `OAI.Paper320.three_pow_linear_lower`
@@ -3586,11 +3586,11 @@ Recovered proposition P′:
 ∀ ( d : ℕ ) , ∀ ( n : ℕ ) , ∀ ( _ : ( n ≤ d ) ) , ∀ ( ε L : ℝ ) , ∀ ( _ : ( 0 ≤ ε ) ) , ∀ ( _ : ( 0 ≤ L ) ) , ∀ ( _ : ( ( ε * ( 3 ^ ( d + 1 ) ) ) ≤ 2 ) ) , ( ( ( OAI.Paper320.comparisonV ε L ( n + 1 ) ) ≤ ( ( ( 2 * ε ) * L ) + ( ( ( 3 * ε ) * L ) * ( ( 3 ^ n ) - 1 ) ) ) ) ∧ ( ( ( ( 2 * ε ) * L ) + ( ( ( 3 * ε ) * L ) * ( ( 3 ^ n ) - 1 ) ) ) = ( ( ε * L ) * ( ( 3 ^ ( n + 1 ) ) - 1 ) ) ) )
 ```
 
-Grammar regression for FiniteDepthError: 299/299 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for FiniteDepthError: 298/298 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## HammingSource
 
-SHA-256 of the checked page: `acb6454ff622508e33cb517f4554fd3b6a27b3e63a3f2c17975e727e05674534`
+SHA-256 of the checked page: `40e6f2629a2fdc7d3c7eed74c21d638f54338672db3ce73413d14fd6a2b13ca4`
 SHA-256 of the Lean files that declare its statements: `a521136d05a1a5587745e3e2af9b04c37b8d90d396fec5578f086528fc6c9671`
 
 ### `nearestDistance_flip_le_add_one` · `OAI.Paper320.nearestDistance_flip_le_add_one`
@@ -3623,7 +3623,7 @@ Grammar regression for HammingSource: 200/200 random trees of the readings' gram
 
 ## UniformCoordinates
 
-SHA-256 of the checked page: `2ca4ff79ce75460386587b8399ec02d9548a2b908533186a304970be95ebb29f`
+SHA-256 of the checked page: `7e6c7013857a76d8974bf6472c0af34fb0299d4d444a755cba63708c91573561`
 SHA-256 of the Lean files that declare its statements: `3ae43fcffd45a0216540d4fc8e21e58e08adf401e60299b3c2a0f4af641d76ce`
 
 ### `uniform_fixedCoordinates_probability` · `OAI.Paper320.uniform_fixedCoordinates_probability`
@@ -3643,7 +3643,7 @@ Grammar regression for UniformCoordinates: 100/100 random trees of the readings'
 
 ## LabelingProbability
 
-SHA-256 of the checked page: `b58ed129d4099a98925b4c776248f6e658e642f54730924ed01c9e225fd9aac5`
+SHA-256 of the checked page: `0e4ce34891520f08df6cdc18ae375d1d6bc01eb88bb6dd73c6836e24844234c7`
 SHA-256 of the Lean files that declare its statements: `9acefc1083d73e4f5903f09e8b4f5d9b6c1b132edf631b1039b41b3417dd01a3`
 
 ### `labelingEvent_probability` · `OAI.Paper320.Tournament.labelingEvent_probability`
@@ -3698,11 +3698,11 @@ Recovered proposition P′:
 ∀ ( r : ℕ ) , ∀ [ NeZero r ] , ∀ ( M : ℕ ) , ∀ ( _ : 3 ≤ M ) , ∀ ( _ : ( M ≤ ( r ^ 2 ) ) ) , ∀ ( S : ( OAI.Paper320.Tournament ( ( 2 * ( M ^ 2 ) ) + 1 ) ) ) , ( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( ( ( Fin ( ( 2 * ( M ^ 2 ) ) + 1 ) ) × ( Fin ( ( 2 * ( M ^ 2 ) ) + 1 ) ) ) → ( Fin r ) ) ) ) ( SetLike.coe ( OAI.Paper320.Tournament.badLabelings S 16 r ) ) ) ) < 1 )
 ```
 
-Grammar regression for LabelingProbability: 399/399 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for LabelingProbability: 400/400 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## PowerAmplification
 
-SHA-256 of the checked page: `8165572f6251ede4c1e0f3134c837a322d7f3f3039c31a2f542724494d7745ad`
+SHA-256 of the checked page: `f4aa3b660362c0eed7abfe62a13a439fbce392d638e9fd8c0876e27fae9e8b26`
 SHA-256 of the Lean files that declare its statements: `e498fe6c4e556a9a33f064999f71594f370484b585c47da190b831d9d74390df`
 
 ### `log_exponent_gt_two` · `OAI.Paper320.log_exponent_gt_two`
@@ -3748,7 +3748,7 @@ Grammar regression for PowerAmplification: 298/298 random trees of the readings'
 
 ## SeparationArithmetic
 
-SHA-256 of the checked page: `f5b7df0dbaf60c7770890d5726c47232e8044242f697c21a1cfacc28007ea28e`
+SHA-256 of the checked page: `548de408a2ac624f1483595871334b31a80b07e0a15877dade14ad28f5798aad`
 SHA-256 of the Lean files that declare its statements: `1c1c30e55d3614702d299e2b9d8e1f257f4547d3972dc5eb94105975b41e4c75`
 
 ### `seed_ratio_identity` · `OAI.Paper320.seed_ratio_identity`
@@ -3868,11 +3868,11 @@ Recovered proposition P′:
 ( Filter.Tendsto ( fun ( d : ℕ ) => ( ( ( 2 ^ d ) / ( 4 * ( ( d + 2 ) ^ 2 ) ) ) : ℝ ) ) Filter.atTop Filter.atTop )
 ```
 
-Grammar regression for SeparationArithmetic: 900/900 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for SeparationArithmetic: 896/896 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
 
 ## SeedAmplification
 
-SHA-256 of the checked page: `014ec6dfcad722b615c99d985285e634648f38c6cfdd53135e3e2f61c93f25b3`
+SHA-256 of the checked page: `491ac4e75a405b6d10534330ae9b0a995c1222227786388b3715a10e1e9181d3`
 SHA-256 of the Lean files that declare its statements: `203fe247d84778b5a49d07fa4c5f0c5d9b5e027eaf644670f6953f201891f363`
 
 ### `constructed_power_family` · `OAI.Paper320.constructed_power_family`
@@ -3892,7 +3892,7 @@ Grammar regression for SeedAmplification: 100/100 random trees of the readings' 
 
 ## Separation
 
-SHA-256 of the checked page: `9a2b71f2fada9a997c65a7a58c1837a982dccf732b9d52df68983e7bd50682aa`
+SHA-256 of the checked page: `c23796f45a677f6a84e248aa6ddfc93f8574b590f80566453e98ccc7e9bf26fb`
 SHA-256 of the Lean files that declare its statements: `7d16bb9961bb2b1e11b966d6aab023426ead8845392660fe38fd917847b19d30`
 
 ### `quantitative_separation` · `OAI.Paper320.quantitative_separation`
@@ -4042,7 +4042,7 @@ Grammar regression for Separation: 300/300 random trees of the readings' grammar
 
 ## OrSource
 
-SHA-256 of the checked page: `39355a7b145462ad7aca2bc2ef70be614c77e49a2ca8afb207b8741e2c72ba4b`
+SHA-256 of the checked page: `1c25b1c78f2bbe362a9d506e5a30a6c7d3e6ce40512b98556bd412a7aeb7da5a`
 SHA-256 of the Lean files that declare its statements: `380af0b729212b60b857ba48ce62cc64db21de6190fc2766db133a40db12f506`
 
 ### `sensitivityAt_orCopies_eq_zero_of_two` · `OAI.Paper320.sensitivityAt_orCopies_eq_zero_of_two`
@@ -4068,7 +4068,7 @@ Recovered proposition P′:
 Recovered proposition P′:
 
 ```lean
-∀ ( I : Type _ ) ( K : Type _ ) [ Fintype I ] [ Fintype K ] , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ∀ ( x : ( ( K × I ) → Bool ) ) , ∀ ( i : K ) , ∀ ( _ : ( ( f ( fun a => ( x ( i , a ) ) ) ) = Bool.true ) ) , ∀ ( _ : ( ∀ j : K , ( ∀ ( _ : ( j ≠ i ) ) , ( ( f ( fun a => ( x ( j , a ) ) ) ) = Bool.false ) ) ) ) , ( ( OAI.Paper320.sensitivityAt ( OAI.Paper320.orCopies f ) x ) = ( OAI.Paper320.sensitivityAt f ( fun a => ( x ( i , a ) ) ) ) )
+∀ ( I : Type _ ) ( K : Type _ ) [ Fintype I ] [ Fintype K ] , ∀ ( f : ( ( I → Bool ) → Bool ) ) , ∀ ( x : ( ( K × I ) → Bool ) ) , ∀ ( i : K ) , ∀ ( _ : ( ( f ( fun a => ( x ( i , a ) ) ) ) = Bool.true ) ) , ∀ ( _ : ( ∀ j : K , ∀ ( _ : ( j ≠ i ) ) , ( ( f ( fun a => ( x ( j , a ) ) ) ) = Bool.false ) ) ) , ( ( OAI.Paper320.sensitivityAt ( OAI.Paper320.orCopies f ) x ) = ( OAI.Paper320.sensitivityAt f ( fun a => ( x ( i , a ) ) ) ) )
 ```
 
-Grammar regression for OrSource: 199/199 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.
+Grammar regression for OrSource: 200/200 random trees of the readings' grammars (fixed seed) came back as the unique parse of their own English.

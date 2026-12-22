@@ -20,7 +20,7 @@ Let i ∈ *target candidate set*(T, label, F, q, x).
 
 Then F(*top element*(h), *child input*(x, i, *chosen failed target*(F, x, i))) = *false*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L12) · `OAI.Paper320.targetWitness_false`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L12) · `OAI.Paper320.targetWitness_false`
 
 ## `targetWitness_unique`
 
@@ -34,7 +34,7 @@ Suppose that F(*top element*(h), *child input*(x, i, c)) = *false*.
 
 Then c = *chosen failed target*(F, x, i).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L22) · `OAI.Paper320.targetWitness_unique`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L22) · `OAI.Paper320.targetWitness_unique`
 
 ## `gateWitness_spec`
 
@@ -42,7 +42,7 @@ Then c = *chosen failed target*(F, x, i).
 
 Then the *underlying digraph* of T has an *edge* from i to *chosen failed gate*(T, label, F, q, x, i) and F(*reversed index*(q), *child input*(x, *chosen failed gate*(T, label, F, q, x, i), label(i, *chosen failed gate*(T, label, F, q, x, i)))) = *true*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L30) · `OAI.Paper320.gateWitness_spec`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L30) · `OAI.Paper320.gateWitness_spec`
 
 ## `gateWitness_unique`
 
@@ -52,7 +52,7 @@ Suppose that the *underlying digraph* of T has an *edge* from i to j. Suppose th
 
 Then j = *chosen failed gate*(T, label, F, q, x, i).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L42) · `OAI.Paper320.gateWitness_unique`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L42) · `OAI.Paper320.gateWitness_unique`
 
 ## `gateSinks_card`
 
@@ -60,7 +60,7 @@ Then j = *chosen failed gate*(T, label, F, q, x, i).
 
 Then #J ≤ 1.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L57) · `OAI.Paper320.gateSinks_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L57) · `OAI.Paper320.gateSinks_card`
 
 ## `nonsink_gateWitness_mem`
 
@@ -74,11 +74,11 @@ Suppose that i ∉ J.
 
 Then *chosen failed gate*(T, label, F, q, x, i) ∈ *gate candidate set*(T, label, F, q, x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L66) · `OAI.Paper320.nonsink_gateWitness_mem`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveCandidates.lean#L66) · `OAI.Paper320.nonsink_gateWitness_mem`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

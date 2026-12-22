@@ -8,7 +8,7 @@ Let I and C be finite types. Assume that C is *nonempty*. Let centers be a funct
 
 By definition, *distance to nearest center*(centers, x) = *minimum over*(*full set*, (c ↦ *Hamming distance*(x, centers(c)))).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L133) · `OAI.Paper320.nearestDistance`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L133) · `OAI.Paper320.nearestDistance`
 
 ## *flip*
 
@@ -16,7 +16,7 @@ Let I be a type. Let x be a function from I to Bool. Let B be a finite set of el
 
 By definition, *flip*(x, B, i) = (¬x(i) if i ∈ B, and x(i) otherwise).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Model.lean#L13) · `OAI.Paper320.flip`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Model.lean#L13) · `OAI.Paper320.flip`
 
 ## Labels
 

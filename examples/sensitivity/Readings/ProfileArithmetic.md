@@ -10,7 +10,7 @@ Suppose that 0 < M. Suppose that 0 ≤ s₀.
 
 Then 0 ≤ max(s₀ / M<sup>n</sup>, s₁ / M<sup>n + 1</sup>).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L14) · `OAI.Paper320.normalizedMax_nonneg`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L14) · `OAI.Paper320.normalizedMax_nonneg`
 
 ## `le_normalizedMax_zero`
 
@@ -20,7 +20,7 @@ Suppose that 0 < M.
 
 Then s₀ ≤ max(s₀ / M<sup>n</sup>, s₁ / M<sup>n + 1</sup>) · M<sup>n</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L18) · `OAI.Paper320.le_normalizedMax_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L18) · `OAI.Paper320.le_normalizedMax_zero`
 
 ## `le_normalizedMax_one`
 
@@ -30,7 +30,7 @@ Suppose that 0 < M.
 
 Then s₁ ≤ max(s₀ / M<sup>n</sup>, s₁ / M<sup>n + 1</sup>) · M<sup>n + 1</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L22) · `OAI.Paper320.le_normalizedMax_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L22) · `OAI.Paper320.le_normalizedMax_one`
 
 ## `normalizedMax_le`
 
@@ -40,7 +40,7 @@ Suppose that 0 < M. Suppose that s₀ ≤ u · M<sup>n</sup>. Suppose that s₁ 
 
 Then max(s₀ / M<sup>n</sup>, s₁ / M<sup>n + 1</sup>) ≤ u.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L26) · `OAI.Paper320.normalizedMax_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L26) · `OAI.Paper320.normalizedMax_le`
 
 ## `raw_profiles_step`
 
@@ -54,7 +54,7 @@ Suppose that s₀ ≤ u · p. Suppose that s₁ ≤ u · (p · M). Suppose that 
 
 Then s₀' ≤ ((1 + ε) · u + 3 · v) · (p · M), s₁' ≤ ((1 + ε) · u + 3 · v) · (p · M · M), j₀' ≤ (ε · u + 3 · v) · (p · M) and j₁' ≤ (ε · u + 3 · v) · (p · M · M).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L32) · `OAI.Paper320.raw_profiles_step`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L32) · `OAI.Paper320.raw_profiles_step`
 
 ## `normalized_profiles_step`
 
@@ -68,4 +68,4 @@ Suppose that 0 ≤ s₀. Suppose that 0 ≤ j₀. Suppose that s₀' ≤ 16 · s
 
 Then max(s₀' / M<sup>n + 1</sup>, s₁' / M<sup>n + 1 + 1</sup>) ≤ (1 + ε) · N + 3 · K and max(j₀' / M<sup>n + 1</sup>, j₁' / M<sup>n + 1 + 1</sup>) ≤ ε · N + 3 · K.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L62) · `OAI.Paper320.normalized_profiles_step`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ProfileArithmetic.lean#L62) · `OAI.Paper320.normalized_profiles_step`

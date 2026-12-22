@@ -10,7 +10,7 @@ Suppose that 0 ≤ ε. Suppose that 0 ≤ L. Suppose that ε · 3<sup>d + 1</sup
 
 Then (3 / 2) · ε · L · (3<sup>n</sup> − 1) ≤ L.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ScalarBounds.lean#L9) · `OAI.Paper320.geometric_error_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ScalarBounds.lean#L9) · `OAI.Paper320.geometric_error_le`
 
 ## `coupled_profiles_bound`
 
@@ -22,4 +22,4 @@ Let n ∈ ℕ with n ≤ d.
 
 Then u(n) ≤ 2 · L and v(n) ≤ ε · L · (3<sup>n</sup> − 1).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ScalarBounds.lean#L19) · `OAI.Paper320.coupled_profiles_bound`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ScalarBounds.lean#L19) · `OAI.Paper320.coupled_profiles_bound`

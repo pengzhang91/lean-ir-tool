@@ -12,7 +12,7 @@ There are n ∈ ℕ and a function f from ({0, …, n − 1} → Bool) to Bool w
 - There are functions x and y from {0, …, n − 1} to Bool with the following property. f(x) ≠ f(y).
 - In ℝ, 2<sup>d</sup> / (4 · (d + 2)<sup>2</sup>) ≤ *block sensitivity*(f) / *sensitivity*(f)<sup>2</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Separation.lean#L12) · `OAI.Paper320.quantitative_separation`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Separation.lean#L12) · `OAI.Paper320.quantitative_separation`
 
 ## `unbounded_quadratic_separation`
 
@@ -26,7 +26,7 @@ Then there are n ∈ ℕ and a function f from ({0, …, n − 1} → Bool) to B
 - There are functions x and y from {0, …, n − 1} to Bool with the following property. f(x) ≠ f(y).
 - C · *sensitivity*(f)<sup>2</sup> < *block sensitivity*(f).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Separation.lean#L23) · `OAI.Paper320.unbounded_quadratic_separation`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Separation.lean#L23) · `OAI.Paper320.unbounded_quadratic_separation`
 
 ## `fixed_power_separation`
 
@@ -40,11 +40,11 @@ There is α ∈ ℝ with the following properties:
     - In ℝ, *sensitivity*(F(m))<sup>α</sup> ≤ *local block sensitivity*(F(m), (the constant function *false*)).
   - In ℝ, *local block sensitivity*(F(m), (the constant function *false*)) → ∞ as m → ∞ in ℕ.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Separation.lean#L36) · `OAI.Paper320.fixed_power_separation`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Separation.lean#L36) · `OAI.Paper320.fixed_power_separation`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

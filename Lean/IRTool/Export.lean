@@ -49,7 +49,7 @@ private def typed : CoreM (List Name) := do
 
 /-- How a reading proves a proof argument that it does not show and that is not a hypothesis in
 scope. `reader.py` writes the same tactic into the readings' Lean form. -/
-def hiddenTactic : String := "((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | simp_all +zetaDelta)"
+def hiddenTactic : String := "((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)"
 
 /-- Whether `hiddenTactic` proves `ty` in the current local context. Nothing is kept: the state,
 including any message the attempt logs, is restored. -/

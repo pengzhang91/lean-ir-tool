@@ -8,7 +8,7 @@ Let ε and L be real numbers. Let n ∈ ℕ.
 
 By definition, *second comparison sequence*(ε, L, n) = (the second component of *comparison pair*(ε, L, n)).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L19) · `OAI.Paper320.comparisonV`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L19) · `OAI.Paper320.comparisonV`
 
 ## *comparison pair*
 
@@ -18,7 +18,7 @@ All of the following hold:
 - *comparison pair*(ε, L, 0) = (L, 0).
 - *comparison pair*(ε, L, n + 1) = ((1 + ε) · (the first component of *comparison pair*(ε, L, n)) + 3 · (the second component of *comparison pair*(ε, L, n)), ε · (the first component of *comparison pair*(ε, L, n)) + 3 · (the second component of *comparison pair*(ε, L, n))) for every n ∈ ℕ.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L12) · `OAI.Paper320.comparisonPair`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/ComparisonSequences.lean#L12) · `OAI.Paper320.comparisonPair`
 
 ## Labels
 

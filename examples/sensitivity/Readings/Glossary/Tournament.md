@@ -10,13 +10,13 @@ Suppose that for every finite set I of elements of {0, …, k − 1}, if #I = 16
 
 Together, these make the element of *good labeling*(T, r) whose *labeling map* is label.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L23) · `OAI.Paper320.GoodLabeling`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L23) · `OAI.Paper320.GoodLabeling`
 
 ## *labeling map*
 
 *labeling map* is a field of *good labeling*: the entry of *good labeling* states its value on each element.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L24) · `OAI.Paper320.GoodLabeling.label` · field of `OAI.Paper320.GoodLabeling`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L24) · `OAI.Paper320.GoodLabeling.label` · field of `OAI.Paper320.GoodLabeling`
 
 ## *tournament*
 
@@ -26,25 +26,25 @@ Suppose that for every i ∈ {0, …, k − 1}, G does not have an *edge* from i
 
 Together, these make the element of *tournament*(k) whose *underlying digraph* is G.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
 
 ## *underlying digraph*
 
 *underlying digraph* is a field of *tournament*: the entry of *tournament* states its value on each element.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
 
 ## *good labeling mk*
 
 *good labeling mk* is the constructor of *good labeling*: the entry of *good labeling* states what it takes and what it makes.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L23) · `OAI.Paper320.GoodLabeling.mk` · constructor of `OAI.Paper320.GoodLabeling`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L23) · `OAI.Paper320.GoodLabeling.mk` · constructor of `OAI.Paper320.GoodLabeling`
 
 ## *tournament mk*
 
 *tournament mk* is the constructor of *tournament*: the entry of *tournament* states what it takes and what it makes.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
 
 ## Labels
 

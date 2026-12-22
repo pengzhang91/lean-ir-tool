@@ -22,7 +22,7 @@ Suppose that q ≤ q'. Suppose that F(q, x) = *false*.
 
 Then F(q', x) = *false*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L17) · `OAI.Paper320.NestedFamily.rejects_of_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L17) · `OAI.Paper320.NestedFamily.rejects_of_le`
 
 ## `sensitivityAt_le_sideSensitivity`
 
@@ -32,7 +32,7 @@ Suppose that F(q, x) = b.
 
 Then *local sensitivity*(F(q), x) ≤ *one-sided sensitivity*(F, b).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L45) · `OAI.Paper320.sensitivityAt_le_sideSensitivity`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L45) · `OAI.Paper320.sensitivityAt_le_sideSensitivity`
 
 ## `sideSensitivity_le`
 
@@ -42,7 +42,7 @@ Suppose that for every q ∈ {0, …, h − 1}, for every function x from I to B
 
 Then *one-sided sensitivity*(F, b) ≤ B.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L52) · `OAI.Paper320.sideSensitivity_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L52) · `OAI.Paper320.sideSensitivity_le`
 
 ## `jointSensitivityAt_le_jointSensitivity`
 
@@ -52,7 +52,7 @@ Suppose that q < q'. Suppose that F(q, x) = b. Suppose that F(q', x) = b.
 
 Then *joint sensitivity at*(F(q), F(q'), x) ≤ *one-sided joint sensitivity*(F, b).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L64) · `OAI.Paper320.jointSensitivityAt_le_jointSensitivity`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L64) · `OAI.Paper320.jointSensitivityAt_le_jointSensitivity`
 
 ## `jointSensitivity_le`
 
@@ -62,7 +62,7 @@ Suppose that for all elements of {0, …, h − 1} q and q', for every function 
 
 Then *one-sided joint sensitivity*(F, b) ≤ B.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L73) · `OAI.Paper320.jointSensitivity_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L73) · `OAI.Paper320.jointSensitivity_le`
 
 ## `jointSensitivityAt_le_left`
 
@@ -70,7 +70,7 @@ Let I be a finite type. Let f and g be functions from (I → Bool) to Bool. Let 
 
 Then *joint sensitivity at*(f, g, x) ≤ *local sensitivity*(f, x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L87) · `OAI.Paper320.jointSensitivityAt_le_left`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L87) · `OAI.Paper320.jointSensitivityAt_le_left`
 
 ## `jointSensitivityAt_comm`
 
@@ -78,7 +78,7 @@ Let I be a finite type. Let f and g be functions from (I → Bool) to Bool. Let 
 
 Then *joint sensitivity at*(f, g, x) = *joint sensitivity at*(g, f, x).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L94) · `OAI.Paper320.jointSensitivityAt_comm`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L94) · `OAI.Paper320.jointSensitivityAt_comm`
 
 ## `jointSensitivity_one`
 
@@ -86,11 +86,11 @@ Let I be a finite type. Let F be a function from {0, …, 0} and (I → Bool) to
 
 Then *one-sided joint sensitivity*(F, b) = 0.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L99) · `OAI.Paper320.jointSensitivity_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveProfiles.lean#L99) · `OAI.Paper320.jointSensitivity_one`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

@@ -25,7 +25,7 @@ import tomllib
 TOOL = Path(__file__).resolve().parents[1]  # the tool: Lean/, Grammar/, Scripts/, Web/
 # The tool's version. A glossary definition that no mode made Lean accept is marked with it, and a later version
 # searches again (Tables/GlossaryFallbacks.tsv).
-VERSION = "0.1"
+VERSION = "0.2"
 # Paths are made absolute without following links, so that a link (such as local/<project>) stays in the
 # paths the pages show.
 BASE = Path(os.path.abspath(os.environ.get("IR_PROJECT") or Path.cwd()))  # the project's folder, with ir.toml
@@ -34,7 +34,7 @@ if not (BASE / "ir.toml").is_file():
 with (BASE / "ir.toml").open("rb") as source:
     CONFIG = tomllib.load(source)
 KNOWN = {"root": None, "plugin": None, "lean": {"project", "pin", "own_modules", "own_prefix", "preamble", "extra", "vocabulary",
-                                  "memory_mb", "separate_pages"},
+                                  "memory_mb", "seconds", "separate_pages"},
          "grammar": {"extensions", "domain", "english_overrides"}, "pages": {"first", "title", "intro", "project"}, "glossary": {"closure"},
          "arithmetic": {"exact", "division", "exact_classes", "division_classes"},
          "web": {"characterized", "brand", "heading", "conventions", "repository", "commit", "folder", "definitions_first",
@@ -324,9 +324,10 @@ def compile_lean(src, root, module, options=()):
 def build_reader():
     """The tool's Lean files (Lean only), then the project's own Lean files of `[lean] extra`, which may
     import the Lean project; all compiled with the Lean project's Lean. A file is compiled again when it or
-    an earlier file changed, or when the Lean project's Lean changed."""
+    an earlier file changed, or when the Lean project's Lean or the tool's version changed (a release unpacked from
+    an archive keeps its files' times, which may be older than the files compiled by the version before)."""
     stamp = BUILD / "toolchain"
-    version = run([lean_binary(), "--version"], cwd=PROJECT).stdout.strip()
+    version = run([lean_binary(), "--version"], cwd=PROJECT).stdout.strip() + f"\nir-tool {VERSION}"
     sources = [(TOOL / "Lean" / Path(*m.split(".")).with_suffix(".lean"), TOOL / "Lean", m, TOOL_OPTIONS)
                for m in TOOL_MODULES]
     for folder in LEAN.get("extra", []):
@@ -448,7 +449,8 @@ def declaration_files(entries):
 
 
 class LeanRunaway(Exception):
-    """Lean's memory passed the limit, and the run was stopped. `output` is what Lean printed until then."""
+    """Lean's memory passed the limit, or Lean printed nothing for longer than the time limit, and the run was
+    stopped. `output` is what Lean printed until then."""
     def __init__(self, message, output=""):
         super().__init__(message)
         self.output = output
@@ -482,34 +484,75 @@ def footprint(pid):
 def lean(path):
     """Elaborate one Lean file in the Lean project's environment; messages as JSON lines.
 
-    A run whose memory passes IR_LEAN_MEMORY_MB megabytes (default: `[lean] memory_mb` in ir.toml, else 4500)
-    is stopped and raises LeanRunaway. A successful check prints nothing, so a run that ends any other way
-    than with exit code 0 or 1 (1: some command failed) raises too: its output is never read as a result."""
+    A run whose memory passes IR_LEAN_MEMORY_MB megabytes (default: `[lean] memory_mb` in ir.toml, else 4500),
+    or that prints nothing for IR_LEAN_SECONDS seconds (default: `[lean] seconds`, else 600), is stopped and raises
+    LeanRunaway. The time counts from the last thing Lean printed: the checks print a line each when they are done,
+    so it limits one check (or Lean's start, which loads the imports), not the whole file. A kernel check that
+    computes (a sum over the divisors of 30⁴, unfolded) can run for many minutes with steady memory, which the
+    memory limit alone does not stop. A successful check prints nothing, so a run that ends any other way than
+    with exit code 0 or 1 (1: some command failed) raises too: its output is never read as a result."""
+    import pty
+    import select
     import tempfile
+    import threading
     import time
+    import tty
     env = os.environ.copy()
     env["LEAN_PATH"] = lean_path()
     limit = int(os.environ.get("IR_LEAN_MEMORY_MB", LEAN.get("memory_mb", 4500))) * 2 ** 20
-    with tempfile.TemporaryFile("w+") as out, tempfile.TemporaryFile("w+") as err:
-        # Lean exits after `maxErrors` errors (100 by default; only the command line sets it), so that later checks
-        # would print nothing, as if accepted: no limit. reader.lean_file also checks that Lean read the whole file.
-        process = subprocess.Popen([lean_binary(), "-DmaxErrors=0", "--json", str(path)], cwd=PROJECT, env=env, text=True,
-                                   stdout=out, stderr=err)
-        peak = 0
-        while process.poll() is None:
-            peak = max(peak, footprint(process.pid))
-            if peak > limit:
-                process.kill()
-                process.wait()
-                out.flush()
-                out.seek(0)
-                # The output may end inside a character Lean was writing: decode leniently.
-                text = out.buffer.read().decode("utf-8", errors="replace")
-                raise LeanRunaway(f"{path.name}: Lean used more than {limit // 2 ** 20} MB and was stopped", text)
-            time.sleep(0.25)
+    seconds = float(os.environ.get("IR_LEAN_SECONDS", LEAN.get("seconds", 600)))
+    # Lean's output goes to a terminal (a pseudo-terminal, raw, so that a line ends in \n alone), where it writes each
+    # line at once; into a file or a pipe it would keep it until it exits, and a run stopped early would show nothing
+    # of the checks it finished. A thread copies it into `out` as it comes.
+    master, slave = pty.openpty()
+    tty.setraw(slave)
+    stop = threading.Event()
+    with tempfile.TemporaryFile("w+b") as out, tempfile.TemporaryFile("w+") as err:
+
+        def copy():
+            while True:
+                if select.select([master], [], [], 0.1)[0]:
+                    data = os.read(master, 1 << 16)
+                    if data:
+                        out.write(data)
+                        out.flush()
+                        continue
+                if stop.is_set():
+                    return
+        copier = threading.Thread(target=copy, daemon=True)
+        try:
+            # Lean exits after `maxErrors` errors (100 by default; only the command line sets it), so that later
+            # checks would print nothing, as if accepted: no limit. reader.lean_file also checks that Lean read the
+            # whole file.
+            process = subprocess.Popen([lean_binary(), "-DmaxErrors=0", "--json", str(path)], cwd=PROJECT, env=env,
+                                       stdout=slave, stderr=err)
+            copier.start()
+            peak, size, since, why = 0, 0, time.monotonic(), None
+            while process.poll() is None:
+                peak = max(peak, footprint(process.pid))
+                now = os.fstat(out.fileno()).st_size
+                if now != size:
+                    size, since = now, time.monotonic()
+                why = (f"Lean used more than {limit // 2 ** 20} MB" if peak > limit else
+                       f"Lean printed nothing for {seconds:g} s" if time.monotonic() - since > seconds else None)
+                if why:
+                    process.kill()
+                    process.wait()
+                    break
+                time.sleep(0.25)
+        finally:
+            # Lean has ended: what it wrote is in the terminal's buffer, which the thread empties before it stops.
+            stop.set()
+            if copier.is_alive():
+                copier.join()
+            os.close(master)
+            os.close(slave)
         out.seek(0)
+        if why:
+            # The output may end inside a character Lean was writing: decode leniently.
+            raise LeanRunaway(f"{path.name}: {why} and was stopped", out.read().decode("utf-8", errors="replace"))
         err.seek(0)
-        result = subprocess.CompletedProcess(process.args, process.returncode, out.read(), err.read())
+        result = subprocess.CompletedProcess(process.args, process.returncode, out.read().decode("utf-8"), err.read())
     if result.returncode not in (0, 1):
         raise ValueError(f"{path.name}: Lean ended with code {result.returncode}\n{result.stderr[-2000:]}")
     return result

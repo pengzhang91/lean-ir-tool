@@ -16,7 +16,7 @@ Let h ∈ ℕ. Let q ∈ {0, …, h − 1}.
 
 Then *reversed index*(q) < *top element*(h).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L19) · `OAI.Paper320.gateIndex_lt_last`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L19) · `OAI.Paper320.gateIndex_lt_last`
 
 ## `gateIndex_antitone`
 
@@ -24,7 +24,7 @@ Let h ∈ ℕ. Let q ∈ {0, …, h − 1}. Let q' ∈ {0, …, h − 1} with q 
 
 Then *reversed index*(q') ≤ *reversed index*(q).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L22) · `OAI.Paper320.gateIndex_antitone`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L22) · `OAI.Paper320.gateIndex_antitone`
 
 ## `gateIndex_strictAnti`
 
@@ -34,7 +34,7 @@ Suppose that q < q'.
 
 Then *reversed index*(q') < *reversed index*(q).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L26) · `OAI.Paper320.gateIndex_strictAnti`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L26) · `OAI.Paper320.gateIndex_strictAnti`
 
 ## `rowClause_eq_true_iff`
 
@@ -46,7 +46,7 @@ The following are equivalent:
   - F(*top element*(h), (a ↦ x(((i, c), a)))) = *true* for every c ∈ {0, …, r − 1}.
   - Let j ∈ {0, …, k − 1}. Suppose that the *underlying digraph* of T has an *edge* from i to j. Then F(*reversed index*(q), (a ↦ x(((j, label(i, j)), a)))) = *false*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L43) · `OAI.Paper320.rowClause_eq_true_iff`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L43) · `OAI.Paper320.rowClause_eq_true_iff`
 
 ## `recursiveFamily_eq_true_iff`
 
@@ -56,7 +56,7 @@ The following are equivalent:
 - *recursive family*(T, label, F, q, x) = *true*.
 - There is i ∈ {0, …, k − 1} such that *row condition*(T, label, F, q, x, i) = *true*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L51) · `OAI.Paper320.recursiveFamily_eq_true_iff`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L51) · `OAI.Paper320.recursiveFamily_eq_true_iff`
 
 ## `recursiveFamily_eq_false_iff`
 
@@ -66,7 +66,7 @@ The following are equivalent:
 - *recursive family*(T, label, F, q, x) = *false*.
 - Let i ∈ {0, …, k − 1}. Then *row condition*(T, label, F, q, x, i) = *false*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L57) · `OAI.Paper320.recursiveFamily_eq_false_iff`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L57) · `OAI.Paper320.recursiveFamily_eq_false_iff`
 
 ## `rowClause_nested`
 
@@ -80,7 +80,7 @@ Suppose that *row condition*(T, label, F, q', x, i) = *true*.
 
 Then *row condition*(T, label, F, q, x, i) = *true*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L63) · `OAI.Paper320.rowClause_nested`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L63) · `OAI.Paper320.rowClause_nested`
 
 ## `recursiveFamily_nested`
 
@@ -90,7 +90,7 @@ Suppose that F is *nested*.
 
 Then *recursive family*(T, label, F) is *nested*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L72) · `OAI.Paper320.recursiveFamily_nested`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L72) · `OAI.Paper320.recursiveFamily_nested`
 
 ## `recursiveFamily_zero`
 
@@ -102,7 +102,7 @@ Let q ∈ {0, …, h − 1}.
 
 Then *recursive family*(T, label, F, q, (the constant function *false*)) = *false*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L81) · `OAI.Paper320.recursiveFamily_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L81) · `OAI.Paper320.recursiveFamily_zero`
 
 ## `recursive_coordinates_card`
 
@@ -110,11 +110,11 @@ Let k and r be natural numbers. Let I be a finite type.
 
 Then (the number of elements of (({0, …, k − 1} × {0, …, r − 1}) × I)) = k · r · (the number of elements of I).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L95) · `OAI.Paper320.recursive_coordinates_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L95) · `OAI.Paper320.recursive_coordinates_card`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

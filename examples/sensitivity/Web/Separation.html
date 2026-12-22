@@ -15,13 +15,14 @@
       <p class="meta">Page Separation &nbsp; / &nbsp; openai/math at 3344da5</p>
       <h1>Quantitative, unbounded quadratic, and fixed-power separations of sensitivity (Separation.lean)</h1>
       <p class="authors">OAI/Combinatorics/Sensitivity/Separation.lean</p>
-      <p class="lede">3 statements, each as openai/math describes it, as an IR statement checked by Lean, and in Lean.</p>
+      <p class="lede">3 statements, each as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
     </header>
     <div class="layout">
       <aside aria-label="Statement navigation">
         <details class="contents" open>
           <summary><h2 class="side-title">Contents</h2></summary>
-          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
 <a href="#quantitative-separation"><span>·</span><code>quantitative_separation</code></a>
 <a href="#unbounded-quadratic-separation"><span>·</span><code>unbounded_quadratic_separation</code></a>
 <a href="#fixed-power-separation"><span>·</span><code>fixed_power_separation</code></a>
@@ -35,19 +36,27 @@
         <details class="conventions" aria-labelledby="conventions-title">
           <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
           <ul>
-            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach the page's table of labels, which gives the label's meaning where the project states one and links the constant's definition.</li>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
             <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
             <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
             <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
-            <li>Lean's conventions are part of the meaning, such as x / 0 = 0.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
             <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
             <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions.</li>
           </ul>
         </details>
-        
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool.</p></div>
+          </div>
+        </section>
 <details class="definitions folded" id="definitions" open>
           <summary><h2 id="definitions-title">Definitions of the labels (5)</h2></summary>
-          <p class="hint">The definition of each label of openai/math, that the statements below use, directly or through other definitions, in the order of the Lean file: Lean declares a constant before any use, so each label is read before the statements and definitions that use it. A definition
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
           reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
           definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
           fields being the conditions; a structure of data reads an element made by its constructor and the value of
@@ -55,7 +64,7 @@
           of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
           field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
           entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
-          the label table links their sources.</p>
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
           <div class="definition" id="def-OAI-Paper320-flip">
             <h3><em>flip</em> <code>OAI.Paper320.flip</code></h3>
             <div class="reading"><p>Let I be a type. Let x be a function from I to Bool. Let B be a finite set of elements of I. Let i be an element of I.</p>
@@ -72,8 +81,9 @@
             </details>
           </div><div class="definition" id="def-OAI-Paper320-sensitivityAt">
             <h3><em>local sensitivity</em> <code>OAI.Paper320.sensitivityAt</code></h3>
-            <div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool. Let x be a function from I to Bool.</p>
-<p>By definition,</p><div class="display"><em title="OAI.Paper320.sensitivityAt">local sensitivity</em>(f, x) = the number of elements i of I such that f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) ≠ f(x).</div></div>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let x be a function from I to Bool.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.sensitivityAt">local sensitivity</em>(f, x) = the number of elements i of I such that f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) ≠ f(x).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool. Let x be a function from I to Bool.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.sensitivityAt">local sensitivity</em>(f, x) = the number of elements i of I such that f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, {i})) ≠ f(x).</div></div></details></div>
             <details class="form lean" aria-label="Lean definition">
               <summary><span class="form-label">Lean definition</span> <code class="name">sensitivityAt</code></summary>
               <div class="source"><code class="name">OAI.Paper320.sensitivityAt</code><p class="doc"><span>Docstring.</span> The ordinary number of sensitive individual input coordinates.</p><pre><code>def sensitivityAt {I : Type} [Fintype I]
@@ -87,8 +97,9 @@
             </details>
           </div><div class="definition" id="def-OAI-Paper320-sensitivity">
             <h3><em>sensitivity</em> <code>OAI.Paper320.sensitivity</code></h3>
-            <div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool.</p>
-<p>By definition, <em title="OAI.Paper320.sensitivity">sensitivity</em>(f) = the maximum of <a class="label" href="#def-OAI-Paper320-sensitivityAt" title="OAI.Paper320.sensitivityAt"><em>local sensitivity</em></a>(f, x) over all x.</p></div>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, <em title="OAI.Paper320.sensitivity">sensitivity</em>(f) = the maximum of <a class="label" href="#def-OAI-Paper320-sensitivityAt" title="OAI.Paper320.sensitivityAt"><em>local sensitivity</em></a>(f, x) over all x.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool.</p>
+<p>By definition, <em title="OAI.Paper320.sensitivity">sensitivity</em>(f) = the maximum of <a class="label" href="#def-OAI-Paper320-sensitivityAt" title="OAI.Paper320.sensitivityAt"><em>local sensitivity</em></a>(f, x) over all x.</p></div></details></div>
             <details class="form lean" aria-label="Lean definition">
               <summary><span class="form-label">Lean definition</span> <code class="name">sensitivity</code></summary>
               <div class="source"><code class="name">OAI.Paper320.sensitivity</code><p class="doc"><span>Docstring.</span> Maximum ordinary sensitivity over all Boolean inputs.</p><pre><code>def sensitivity {I : Type} [Fintype I] (f : (I → Bool) → Bool) : ℕ :=
@@ -101,8 +112,9 @@
             </details>
           </div><div class="definition" id="def-OAI-Paper320-blockSensitivityAt">
             <h3><em>local block sensitivity</em> <code>OAI.Paper320.blockSensitivityAt</code></h3>
-            <div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool. Let x be a function from I to Bool.</p>
-<p>By definition, <em title="OAI.Paper320.blockSensitivityAt">local block sensitivity</em>(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if there are none:</p><ul><li>Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is <a class="label" href="#label-Disjoint" title="Disjoint"><em>disjoint</em></a> from B.</li><li>Let B ∈ blocks. Then B is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a> and f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, B)) ≠ f(x).</li></ul></div>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let x be a function from I to Bool.</p>
+<p>By definition, <em title="OAI.Paper320.blockSensitivityAt">local block sensitivity</em>(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if they hold for no blocks:</p><ul><li>Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is <a class="label" href="#label-Disjoint" title="Disjoint"><em>disjoint</em></a> from B.</li><li>Let B ∈ blocks. Then B is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a> and f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, B)) ≠ f(x).</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool. Let x be a function from I to Bool.</p>
+<p>By definition, <em title="OAI.Paper320.blockSensitivityAt">local block sensitivity</em>(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if they hold for no blocks:</p><ul><li>Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is <a class="label" href="#label-Disjoint" title="Disjoint"><em>disjoint</em></a> from B.</li><li>Let B ∈ blocks. Then B is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a> and f(<a class="label" href="#def-OAI-Paper320-flip" title="OAI.Paper320.flip"><em>flip</em></a>(x, B)) ≠ f(x).</li></ul></div></details></div>
             <details class="form lean" aria-label="Lean definition">
               <summary><span class="form-label">Lean definition</span> <code class="name">blockSensitivityAt</code></summary>
               <div class="source"><code class="name">OAI.Paper320.blockSensitivityAt</code><p class="doc"><span>Docstring.</span> Maximum size of a family of disjoint nonempty sensitive blocks at an input. The empty family is allowed and contributes zero. Invalid families contribute zero.</p><pre><code>def blockSensitivityAt {I : Type} [Fintype I]
@@ -119,8 +131,9 @@
             </details>
           </div><div class="definition" id="def-OAI-Paper320-blockSensitivity">
             <h3><em>block sensitivity</em> <code>OAI.Paper320.blockSensitivity</code></h3>
-            <div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool.</p>
-<p>By definition,</p><div class="display"><em title="OAI.Paper320.blockSensitivity">block sensitivity</em>(f) = the maximum of <a class="label" href="#def-OAI-Paper320-blockSensitivityAt" title="OAI.Paper320.blockSensitivityAt"><em>local block sensitivity</em></a>(f, x) over all x.</div></div>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.blockSensitivity">block sensitivity</em>(f) = the maximum of <a class="label" href="#def-OAI-Paper320-blockSensitivityAt" title="OAI.Paper320.blockSensitivityAt"><em>local block sensitivity</em></a>(f, x) over all x.</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let I be a finite type. Let f be a function from (I → Bool) to Bool.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Paper320.blockSensitivity">block sensitivity</em>(f) = the maximum of <a class="label" href="#def-OAI-Paper320-blockSensitivityAt" title="OAI.Paper320.blockSensitivityAt"><em>local block sensitivity</em></a>(f, x) over all x.</div></div></details></div>
             <details class="form lean" aria-label="Lean definition">
               <summary><span class="form-label">Lean definition</span> <code class="name">blockSensitivity</code></summary>
               <div class="source"><code class="name">OAI.Paper320.blockSensitivity</code><p class="doc"><span>Docstring.</span> Maximum block sensitivity over all Boolean inputs.</p><pre><code>def blockSensitivity {I : Type} [Fintype I] (f : (I → Bool) → Bool) : ℕ :=
@@ -257,16 +270,17 @@
         </details>
 <details class="definitions folded labels" id="labels">
           <summary><h2 id="labels-title">Labels (8)</h2></summary>
-          <p class="hint">Each label in italics stands for one Lean constant, named by a fixed rule from the constant's
-          name. The label is a name, not a definition: what the constant means is its Lean definition, linked here at
-          the pinned commit where the source has a declaring line for it. A label's arguments are the constant's
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
           explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
-          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, reviewed but not checked by Lean.</p>
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
           <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
           <tbody><tr id="label-OAI-Paper320-blockSensitivity"><td><em>block sensitivity</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>blockSensitivity</code></td><td><a href="#def-OAI-Paper320-blockSensitivity">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L36">OAI/Combinatorics/Sensitivity/Model.lean, line 36</a></td></tr><tr id="label-Disjoint"><td><em>disjoint</em></td><td>two sets are disjoint when they have no common element</td><td><code>Disjoint</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Disjoint.lean#L48">Mathlib/Order/Disjoint.lean, line 48</a></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-OAI-Paper320-flip"><td><em>flip</em></td><td>the input x with the bits at the positions in B negated (x^B in the sensitivity literature)</td><td><code>OAI.<wbr>Paper320.<wbr>flip</code></td><td><a href="#def-OAI-Paper320-flip">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L14">OAI/Combinatorics/Sensitivity/Model.lean, line 14</a></td></tr><tr id="label-OAI-Paper320-blockSensitivityAt"><td><em>local block sensitivity</em></td><td>the block sensitivity bs(f, x) of f at the input x: the largest number of pairwise disjoint nonempty blocks whose flip each changes the value of f</td><td><code>OAI.<wbr>Paper320.<wbr>blockSensitivityAt</code></td><td><a href="#def-OAI-Paper320-blockSensitivityAt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L28">OAI/Combinatorics/Sensitivity/Model.lean, line 28</a></td></tr><tr id="label-OAI-Paper320-sensitivityAt"><td><em>local sensitivity</em></td><td>the sensitivity s(f, x) of f at the input x: the number of positions whose single-bit flip changes the value of f</td><td><code>OAI.<wbr>Paper320.<wbr>sensitivityAt</code></td><td><a href="#def-OAI-Paper320-sensitivityAt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L18">OAI/Combinatorics/Sensitivity/Model.lean, line 18</a></td></tr><tr id="label-Finset-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Finset.<wbr>Nonempty</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Empty.lean#L47">Mathlib/Data/Finset/Empty.lean, line 47</a></td></tr><tr id="label-OAI-Paper320-sensitivity"><td><em>sensitivity</em></td><td></td><td><code>OAI.<wbr>Paper320.<wbr>sensitivity</code></td><td><a href="#def-OAI-Paper320-sensitivity">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sensitivity/Model.lean#L23">OAI/Combinatorics/Sensitivity/Model.lean, line 23</a></td></tr></tbody></table>
         </details>
         <footer>
-          Built from <a href="../Readings/Separation.md">the checked readings</a> (SHA-256 <code>9a2b71f2fada…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 300 of 300 random sentences made from the same rules parse back to their own tree and to no other. Negative controls: 4 of 4 edits of one of the readings of this page that change its meaning still parse, and the kernel rejects each of them (see the end of the page). The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
+          Built from <a href="../Readings/Separation.md">the checked readings</a> (SHA-256 <code>c23796f45a67…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 300 of 300 random sentences made from the same rules parse back to their own tree and to no other. Negative controls: 4 of 4 edits of one of the readings of this page that change its meaning still parse, and the kernel rejects each of them (see the end of the page). The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
         </footer>
       </main>
     </div>

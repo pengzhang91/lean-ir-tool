@@ -19,13 +19,14 @@ import csv
 from functools import lru_cache
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runner import BASE, GRAMMAR_CONFIG, GRAMMARS, TOOL, Grammar, abstract_source, copy_grammar, grammar_files, grammar_parents, table as project_table  # noqa: E402
+from runner import BASE, GRAMMAR_CONFIG, GRAMMARS, ROOT, TOOL, Grammar, abstract_source, copy_grammar, grammar_files, grammar_parents, table as project_table  # noqa: E402
 from selector import CARD_LEAVES, CARD_SLOTS  # noqa: E402
 
 USAGE = {
@@ -57,6 +58,10 @@ SLOTS = {
     "Lbl": [("SL", '{s = "*" ++ "GLUE" ++ "label" ++ "GLUE" ++ "*" ; pl = "*" ++ "GLUE" ++ "labels" ++ "GLUE" ++ "*" ; '
                    'art = "a" ; v = Copular ; neg = "is" ++ "not" ++ "*" ++ "GLUE" ++ "label" ++ "GLUE" ++ "*" ; nk = DoesNot}', '"c"')],
     "Binds": [("SB", '{s = "b ∈ B" ; n = One}', '"∃ b : B ,"')],  # letters no other slot uses
+    "Conds": [("SCnd", '{s = "C" ; a = "C" ; n = One}', '{ex = "∃ ( _ : C ) ," ; all = "∀ ( _ : C ) ,"}')],
+    # A comparison with its left side left out: ∼ stands for any of <, ≤, >, ≥, ≠ and ∈.
+    "Cmp": [("SCm1", '{s = "∼" ++ "B"}', '{op = "∼" ; b = "B"}'), ("SCm2", '{s = "∼" ++ "C"}', '{op = "∼" ; b = "C"}')],
+    "Each": [("SEa", '{s = "r" ++ "GLUE" ++ "," ++ "s" ++ "∼" ++ "B"}', '{s = "(r ∼ B) ∧ (s ∼ B)" ; c = {op = "∼" ; b = "B"}}')],
     "Numeral": [("SNum", '"k"', '"k"')],
     "Prop": [("SP", '{s = "P" ; c = "P" ; k = Atom}', '"P"'), ("SQ", '{s = "Q" ; c = "Q" ; k = Atom}', '"Q"')],
     "Term": [("SX", '{s = "X" ; p = Simple}', '"X"'), ("SY", '{s = "Y" ; p = Simple}', '"Y"'),
@@ -72,12 +77,12 @@ SLOTS = {
     "TyUs": [("STU", '{names = "N" ; univs = "U" ; n = One}', '"( N : Type U )"')],
     "Pred": [(f"SPd{k}", f'{{s = "pred{s}" ; v = Verb ; e = AtArgument}}', f'{{lhs = "(" ++ "p{s}" ; rhs = ")"}}')
              for k, s in ((1, "₁"), (2, "₂"), (3, "₃"), (4, "₄"))],
-    "Ref": [("SR", '"r"', '"r"')],
+    "Ref": [("SR", '"r"', '"r"'), ("SR2", '"s"', '"s"')],
     "Doms": [("SDs", '{s = "A and B" ; sym = "A → B"}', '"A → B"')],
     "Val": [("SVa", '"X"', '"X"'), ("SVb", '"Y"', '"Y"'), ("SVc", '"Z"', '"Z"'), ("SVd", '"W"', '"W"')],
     "Made": [("SMd", '{s = "*S*" ++ "whose" ++ "*f*" ++ "is" ++ "X" ; w = "whose" ++ "*f*" ++ "is" ++ "X"}', '"(S.mk (f := X))"')],
-    "Pat": [("SPt1", '"a"', '{opening = "(fun" ++ "a" ++ "=>" ; closing = ")"}'),
-            ("SPt2", '"b"', '{opening = "(fun" ++ "b" ++ "=>" ; closing = ")"}')],
+    "Pat": [("SPt1", '{s = "a" ; tail = "a"}', '{opening = "(fun" ++ "a" ++ "=>" ; closing = ")" ; s = "a" ; tail = "a"}'),
+            ("SPt2", '{s = "b" ; tail = "b"}', '{opening = "(fun" ++ "b" ++ "=>" ; closing = ")" ; s = "b" ; tail = "b"}')],
     "ClassAdj": [("SCA1", '"adj₁"', '"C₁"'), ("SCA2", '"adj₂"', '"C₂"'), ("SCA3", '"adj₃"', '"C₃"')],
     "Case": [("SCase1", '{p = "p₁" ; v = "v₁"}', '"|" ++ "p₁" ++ "=>" ++ "v₁"'),
              ("SCase2", '{p = "p₂" ; v = "v₂"}', '"|" ++ "p₂" ++ "=>" ++ "v₂"'),
@@ -535,10 +540,12 @@ def write_cards(work):
              "Lean says, then put your name and the card's digest (in its Signed column) in the `reviewed by` "
              "column of `RuleTiers.tsv`, as “Ada 3f2a9c1d”. A signature counts only for the card it names: when a "
              "rule's English or Lean changes, so does its digest, and the rule needs signing again. "
-             "A reading is reviewed when every rule it uses is signed. Labels of Lean constants are made by "
-             "one fixed rule (`label_words` in `selector.py`) and need no card. Rows marked “e.g.” are real "
+             "A reading is reviewed when every rule it uses is signed. Labels of Lean constants need no card: "
+             "their words are the project's (`Tables/Labels.tsv`, which has its own `reviewed by` column) or, where "
+             "it gives none, made by one fixed rule (`label_words` in `selector.py`). Rows marked “e.g.” are real "
              "examples: the shortest sentences of the checked readings and glossary definitions that use the "
-             "rule, with the rest of the text as “…”, from two pages where possible. [How it is checked](../README.md)", "",
+             "rule, with the rest of the text as “…”, from two pages where possible. "
+             f"[How it is checked]({os.path.relpath(ROOT / 'README.md', BASE)})", "",
              "Built from: " + "; ".join(notes) + ".", "",
              "## Review status by page", "",
              "| Page | Texts | Rules used | New rules | " + " | ".join(TIERS) + " | Signed |",
@@ -556,7 +563,7 @@ def write_cards(work):
                      f" | {signed(rules)} |")
     used = [n for n in names if readings[n]]
     # A rule of the project's own extension that no checked text uses is a warning: a selector hook may have been
-    # lost (gl-small, round 5), or the rule never applies.
+    # lost (as happened in a test project's round), or the rule never applies.
     idle = sorted(n for n in extension_rules() if n in readings and not readings[n])
     if idle:
         print(f"warning: rules of the project's grammar extensions that no checked text uses: {', '.join(idle)} "

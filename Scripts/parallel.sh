@@ -6,8 +6,8 @@
 #
 # JOBS.tsv: one job per line, tab-separated: name, project folder (the one with ir.toml), command. The command runs
 # in the copy; $TOOL is the ir-tool folder. Lines starting with # are skipped. Example:
-#   tcs-pilot	local/tcs	python3 $TOOL/Scripts/reader.py --write --pages LogspaceEquality MatrixExponent
-#   sens	local/sensitivity	python3 $TOOL/Scripts/reader.py --write && python3 $TOOL/Scripts/glossary.py --write
+#   two-pages	projects/my-project	python3 $TOOL/Scripts/reader.py --write --pages Basic Main
+#   all	projects/other-project	python3 $TOOL/Scripts/reader.py --write && python3 $TOOL/Scripts/glossary.py --write
 # N: how many jobs at once (each needs up to IR_LEAN_MEMORY_MB of memory for Lean, about 6 GB with Python and GF).
 # WORK: where the copies go (default: ./parallel-runs). Each job leaves WORK/NAME/ (the project copy, with its new
 # Readings/) and WORK/NAME.log; WORK/summary.txt has one line per job. Nothing is copied back: Scripts/merge.py merges
@@ -51,19 +51,21 @@ one() {   # line number in WORK/jobs.tsv
   rel=$(python3 -c 'import os, sys; print(os.path.relpath(sys.argv[1], sys.argv[2]))' "$project" "$root")
   case $rel in ..*|/*) echo "$name: the project is not inside its root ($rel)"; return 1;; esac
   rm -rf "$copy"
-  # Without Lean builds; a Lean project inside the project folder (tcs: lean/) is shared through a link.
+  # Without Lean builds; a Lean project inside the project folder (lean/) is shared through a link.
   local at=""; [[ $rel != . ]] && at="/$rel"   # the project inside its root, for rsync's anchored patterns
   rsync -a --exclude '.lake' --exclude "$at/lean/" --exclude '/lean/' --exclude "$at/Rounds/" --exclude "$at/Web/" "$root/" "$copy/"
   [[ -d $project/lean && ! -e $copy/$rel/lean ]] && ln -s "$project/lean" "$copy/$rel/lean"
-  # [lean] project: a path relative to the original folder that the copy cannot follow becomes absolute.
+  # [lean] project: a path relative to the original folder that the copy cannot follow becomes absolute. Its links
+  # are not followed (v0.2): a Lean project reached through a link (../shared → elsewhere) is linked to as the original
+  # names it, so that the pages' links stay inside the project's folders and not where the link happens to point.
   python3 - "$project" "$copy/$rel/ir.toml" <<'PY'
-import re, sys, tomllib
+import os, re, sys, tomllib
 from pathlib import Path
 origin, toml = Path(sys.argv[1]), Path(sys.argv[2])
 lean = tomllib.loads(toml.read_text())["lean"]["project"]
 if (toml.parent / lean).exists():
     sys.exit()   # found from the copy too (a linked Lean project): keep the path, so pages link as in the original
-absolute = (origin / lean).resolve()
+absolute = os.path.normpath(origin / lean)
 toml.write_text(re.sub(r'(?m)^(project\s*=\s*)"[^"]*"', lambda m: f'{m[1]}"{absolute}"', toml.read_text(), count=1))
 PY
   local start status=0 summary

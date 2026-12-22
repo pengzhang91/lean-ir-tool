@@ -10,7 +10,7 @@ The following are equivalent:
 - *block composition*(f, g, *flip*(x, {(i, j)})) ≠ *block composition*(f, g, x).
 - g(*flip*((a ↦ x((i, a))), {j})) ≠ g((a ↦ x((i, a)))) and f(*flip*((k ↦ g((a ↦ x((k, a))))), {i})) ≠ f((k ↦ g((a ↦ x((k, a)))))).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Composition.lean#L18) · `OAI.Paper320.compose_flip_sensitive_iff`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Composition.lean#L18) · `OAI.Paper320.compose_flip_sensitive_iff`
 
 ## `compose_zero`
 
@@ -20,7 +20,7 @@ Suppose that g((the constant function *false*)) = *false*.
 
 Then *block composition*(f, g, (the constant function *false*)) = f((the constant function *false*)).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Composition.lean#L45) · `OAI.Paper320.compose_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Composition.lean#L45) · `OAI.Paper320.compose_zero`
 
 ## `compose_flip_product_zero`
 
@@ -30,7 +30,7 @@ Suppose that g((the constant function *false*)) = *false*. Suppose that g(*flip*
 
 Then *block composition*(f, g, *flip*((the constant function *false*), *Cartesian product*(C, D))) = f(*flip*((the constant function *false*), C)).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Composition.lean#L50) · `OAI.Paper320.compose_flip_product_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Composition.lean#L50) · `OAI.Paper320.compose_flip_product_zero`
 
 ## `sensitivityAt_compose`
 
@@ -38,7 +38,7 @@ Let I and J be finite types. Let f be a function from (I → Bool) to Bool. Let 
 
 Then *local sensitivity*(*block composition*(f, g), x) = (the sum of *local sensitivity*(g, (a ↦ x((i, a)))) over all i ∈ {i ∈ *full set* : f(*flip*((k ↦ g((a ↦ x((k, a))))), {i})) ≠ f((k ↦ g((a ↦ x((k, a))))))}).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Composition.lean#L75) · `OAI.Paper320.sensitivityAt_compose`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Composition.lean#L75) · `OAI.Paper320.sensitivityAt_compose`
 
 ## `sensitivity_compose_le`
 
@@ -46,7 +46,7 @@ Let I and J be finite types. Let f be a function from (I → Bool) to Bool. Let 
 
 Then *sensitivity*(*block composition*(f, g)) ≤ *sensitivity*(f) · *sensitivity*(g).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Composition.lean#L91) · `OAI.Paper320.sensitivity_compose_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Composition.lean#L91) · `OAI.Paper320.sensitivity_compose_le`
 
 ## `blockSensitivityAt_compose_zero_le`
 
@@ -56,11 +56,11 @@ Suppose that g((the constant function *false*)) = *false*.
 
 Then *local block sensitivity*(f, (the constant function *false*)) · *local block sensitivity*(g, (the constant function *false*)) ≤ *local block sensitivity*(*block composition*(f, g), (the constant function *false*)).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Composition.lean#L106) · `OAI.Paper320.blockSensitivityAt_compose_zero_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Composition.lean#L106) · `OAI.Paper320.blockSensitivityAt_compose_zero_le`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

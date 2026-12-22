@@ -12,7 +12,7 @@ The following are equivalent:
   - (the first component of p) ∈ I and (the second component of p) ∈ I.
   - the *underlying digraph* of T has an *edge* from (the first component of p) to (the second component of p).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/LabelingConstraints.lean#L13) · `OAI.Paper320.Tournament.mem_internalEdges`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/LabelingConstraints.lean#L13) · `OAI.Paper320.Tournament.mem_internalEdges`
 
 ## `labelingConstraint_iff`
 
@@ -26,11 +26,11 @@ The following are equivalent:
 - Let i ∈ s. Let j ∈ s. Suppose that the *underlying digraph* of T has an *edge* from v(i) to v(j). Then A((v(i), v(j))) = m(j).
 - Let p ∈ *internal edge set*(T, *image*(v, s)). Then A(p) = m(*chosen inverse*(v, (the second component of p))).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/LabelingConstraints.lean#L17) · `OAI.Paper320.Tournament.labelingConstraint_iff`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/LabelingConstraints.lean#L17) · `OAI.Paper320.Tournament.labelingConstraint_iff`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

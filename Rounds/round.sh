@@ -66,20 +66,33 @@ if (( checked )); then   # the pages after this step need checked readings: stop
   step "$NAME stopped: the check failed ($(grep -E 'Error' $LOG/$NAME-all.txt | tail -1)); see $LOG/$NAME-all.txt"
   exit 1
 fi
+# From here a failed step does not stop the round, so that it shows what it can; the round then ends with an error.
+failed=()
 if (( JOBS > 1 )); then python3 $TOOL/glossary.py > $LOG/$NAME-glossary.txt 2>&1   # written in the jobs: check
 elif (( $# )); then   # the pages named, then every page checked, which writes the glossary's log, as after the jobs
   python3 $TOOL/glossary.py --write --pages $pages > $LOG/$NAME-glossary-write.txt 2>&1
+  code=$?; (( code )) && failed+=("glossary of the pages named")
   python3 $TOOL/glossary.py > $LOG/$NAME-glossary.txt 2>&1
 else python3 $TOOL/glossary.py --write > $LOG/$NAME-glossary.txt 2>&1; fi
-step "$NAME glossary (exit $?): $(grep -E 'labels of' $LOG/$NAME-glossary.txt | awk '{split($2,a,"/"); c+=a[1]; t+=a[2]} END {print c "/" t}') definitions"
+code=$?; (( code )) && failed+=(glossary)
+step "$NAME glossary (exit $code): $(grep -E 'labels of' $LOG/$NAME-glossary.txt | awk '{split($2,a,"/"); c+=a[1]; t+=a[2]} END {print c "/" t}') definitions"
 bad=$(cat $LOG/$NAME-all.txt $LOG/$NAME-glossary.txt | grep -oE "[0-9]+/[0-9]+ random trees" | awk -F'[/ ]' '$1 != $2' | wc -l)
+(( ${bad// /} )) && failed+=("random trees")
 step "$NAME pages with random trees not recovered: ${bad// /}"
-python3 $TOOL/web.py > $LOG/$NAME-web.txt 2>&1; step "$NAME web (exit $?)"
-python3 $HERE/extract.py $ROUND/$NAME $pages > $LOG/$NAME-extract.txt 2>&1; step "$NAME extracted: $(tail -1 $LOG/$NAME-extract.txt)"
+python3 $TOOL/web.py > $LOG/$NAME-web.txt 2>&1
+code=$?; (( code )) && failed+=(web); step "$NAME web (exit $code)"
+python3 $HERE/extract.py $ROUND/$NAME $pages > $LOG/$NAME-extract.txt 2>&1
+code=$?; (( code )) && failed+=(extract); step "$NAME extracted: $(tail -1 $LOG/$NAME-extract.txt)"
 cd $HERE
-python3 metrics.py $ROUND/$NAME > $ROUND/$NAME-metrics.md; step "$NAME metrics: $ROUND/$NAME-metrics.md"
+python3 metrics.py $ROUND/$NAME > $ROUND/$NAME-metrics.md
+code=$?; (( code )) && failed+=(metrics); step "$NAME metrics: $ROUND/$NAME-metrics.md"
 if [[ -n $PREV ]]; then
   python3 pairs.py make ${PREV:A}/$NAME $ROUND/$NAME $ROUND/$NAME-pairs $PROJECT > $LOG/$NAME-pairs.txt 2>&1
+  code=$?; (( code )) && failed+=(pairs)
   step "$NAME pairs: $(cat $LOG/$NAME-pairs.txt)"
+fi
+if (( ${#failed} )); then
+  step "$NAME round done, with failures: ${(j:, :)failed}"
+  exit 1
 fi
 step "$NAME round done"

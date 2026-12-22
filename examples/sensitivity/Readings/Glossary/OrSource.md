@@ -8,7 +8,7 @@ Let I be a finite type. Let f be a function from (I → Bool) to Bool. Let x be 
 
 By definition, *local sensitivity*(f, x) = (the number of elements i of I such that f(*flip*(x, {i})) ≠ f(x)).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Model.lean#L17) · `OAI.Paper320.sensitivityAt`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Model.lean#L17) · `OAI.Paper320.sensitivityAt`
 
 ## *block composition*
 
@@ -16,7 +16,7 @@ Let I and J be types. Let f be a function from (I → Bool) to Bool. Let g be a 
 
 By definition, *block composition*(f, g, x) = f((i ↦ g((j ↦ x((i, j)))))).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Composition.lean#L14) · `OAI.Paper320.compose`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Composition.lean#L14) · `OAI.Paper320.compose`
 
 ## *flip*
 
@@ -24,7 +24,7 @@ Let I be a type. Let x be a function from I to Bool. Let B be a finite set of el
 
 By definition, *flip*(x, B, i) = (¬x(i) if i ∈ B, and x(i) otherwise).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Model.lean#L13) · `OAI.Paper320.flip`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Model.lean#L13) · `OAI.Paper320.flip`
 
 ## *disjunction*
 
@@ -32,7 +32,7 @@ Let K be a finite type. Let x be a function from K to Bool.
 
 By definition, *disjunction*(x) = *true* exactly when (there is an element k of K such that x(k) = *true*).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Or.lean#L14) · `OAI.Paper320.orBits`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Or.lean#L14) · `OAI.Paper320.orBits`
 
 ## Labels without a checked definition
 

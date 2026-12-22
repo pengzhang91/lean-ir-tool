@@ -15,11 +15,11 @@ There is α ∈ ℝ with the following properties:
     - In ℝ, (128 / 121)<sup>m</sup> ≤ *block sensitivity*(F(m)) / *sensitivity*(F(m))<sup>2</sup>.
   - In ℝ, *local block sensitivity*(F(m), (the constant function *false*)) → ∞ as m → ∞ in ℕ.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/SeedAmplification.lean#L14) · `OAI.Paper320.constructed_power_family`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/SeedAmplification.lean#L14) · `OAI.Paper320.constructed_power_family`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

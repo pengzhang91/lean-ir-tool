@@ -11,7 +11,9 @@ tool would refuse or read badly:
 - a label's words (and its plural, if given) must be words the tokenizer reads (letters, digits, hyphens inside a word, a
   final '), unique on every page among all labels (a row with a page applies on that page, before the rows without); a one-argument predicate reads "X is *words*", or "X *words*" when the words begin with one of the
   tool's verbs (satisfies, has, …);
-- a display name must be one word (letters and digits, subscripts such as ₁ or ₘ, a final '), not a reserved name;
+- a display name must be one word (letters and digits, subscripts such as ₁ or ₘ, a final '), not a reserved name, and
+  not a letter that an opened namespace of Mathlib makes notation (π under `open Real`: Lean reads it back as the
+  constant, not as the variable, and the reading is lost at the build);
 - an unfolding decision is "unfold" or "keep";
 - a row whose value is "-" removes the table's row with its key (apply.py), and is not checked.
 A label row and a frame row of the same constant are one change: when one of them fails, both are reported, since
@@ -36,6 +38,11 @@ from reader import WORD  # noqa: E402
 from selector import OF_FRAME, RESERVED, VERBS, frame_arity, frame_tokens  # noqa: E402
 
 LABEL = re.compile(rf"(?:{WORD}|[0-9]+)(?: (?:{WORD}|[0-9]+))*")
+# Letters that Mathlib's scoped notations make tokens when their namespace is open, found by binding each Greek letter
+# under the namespaces that Lean projects commonly open (Lean 4.34.1 with Mathlib): π (Real.pi, open Real), φ
+# (Nat.totient, open Nat), θ and ψ (open Chebyshev), μ, σ, ζ, ω, Ω, Λ (the arithmetic functions of
+# ArithmeticFunction and its sub-namespaces). λ, Π and Σ are Lean's own tokens, which reader.py escapes as «…».
+NOTATION_LETTERS = {"π", "φ", "θ", "ψ", "μ", "σ", "ζ", "ω", "Ω", "Λ"}
 
 
 def problem(stem, r):
@@ -56,6 +63,9 @@ def problem(stem, r):
     elif stem == "renaming":
         if not re.fullmatch(WORD, r["display name"]) or r["display name"] in RESERVED:
             return f"display name {r['display name']!r} is not one word, or is reserved"
+        if r["display name"] in NOTATION_LETTERS:
+            return (f"display name {r['display name']!r} is Mathlib notation when its namespace is open (π is Real.pi "
+                    f"under open Real): Lean would not read it back as the variable")
     elif stem == "unfolding":
         if r["decision"] not in ("unfold", "keep"):
             return f"decision {r['decision']!r}"

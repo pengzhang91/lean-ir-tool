@@ -12,11 +12,11 @@ Let P = *recursive family*(the *underlying tournament* of T, the *labeling map* 
 
 Then *one-sided sensitivity*(P, *true*) ≤ M<sup>2</sup> · S + r · K, *one-sided joint sensitivity*(P, *true*) ≤ M<sup>2</sup> · *one-sided joint sensitivity*(F, *false*) + r · K, *one-sided sensitivity*(P, *false*) ≤ 16 · S + K + 3 · J and *one-sided joint sensitivity*(P, *false*) ≤ 16 · S + 3 · J.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Recursive.lean#L15) · `OAI.Paper320.recursive_four_recurrences`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Recursive.lean#L15) · `OAI.Paper320.recursive_four_recurrences`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some functions read as a noun phrase: “the *labeling map* of X” stands for *labeling map*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some functions read as a noun phrase: “the *labeling map* of X” stands for *labeling map*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

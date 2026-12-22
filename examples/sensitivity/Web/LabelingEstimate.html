@@ -15,7 +15,7 @@
       <p class="meta">Page LabelingEstimate &nbsp; / &nbsp; openai/math at 3344da5</p>
       <h1>An explicit numerical union-bound estimate (LabelingEstimate.lean)</h1>
       <p class="authors">OAI/Combinatorics/Sensitivity/LabelingEstimate.lean</p>
-      <p class="lede">6 statements, each as openai/math describes it, as an IR statement checked by Lean, and in Lean.</p>
+      <p class="lede">6 statements, each as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
     </header>
     <div class="layout">
       <aside aria-label="Statement navigation">
@@ -36,11 +36,11 @@
         <details class="conventions" aria-labelledby="conventions-title">
           <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
           <ul>
-            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach the page's table of labels, which gives the label's meaning where the project states one and links the constant's definition.</li>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
             <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
             <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
             <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
-            <li>Lean's conventions are part of the meaning, such as x / 0 = 0.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
             <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
             <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions.</li>
           </ul>
@@ -188,7 +188,7 @@
   </section>
   <section class="form ir" aria-label="IR statement">
     <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
-    <div class="reading" data-declaration="OAI.Paper320.labeling_source_estimate"><p>For every M ≥ 3, (in ℝ, (2 · M<sup>2</sup> + 1)<sup>16</sup> / (the <a class="label" href="#label-Nat-ceil" title="Nat.ceil"><em>ceiling</em></a> of √M)<sup>104</sup> ≤ (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup>) and (in ℝ, (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup> = 3<sup>16</sup> / M<sup>20</sup>) and in ℝ, 3<sup>16</sup> / M<sup>20</sup> &lt; 1.</p></div>
+    <div class="reading" data-declaration="OAI.Paper320.labeling_source_estimate"><p>For every M ≥ 3, (in ℝ, (2 · M<sup>2</sup> + 1)<sup>16</sup> / (the <a class="label" href="#label-Nat-ceil" title="Nat.ceil"><em>ceiling</em></a> of √M)<sup>104</sup> ≤ (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup>) and (in ℝ, (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup> = 3<sup>16</sup> / M<sup>20</sup>) and 3<sup>16</sup> / (M : ℝ)<sup>20</sup> &lt; 1.</p></div>
     
   </section>
   <details class="form lean" aria-label="Lean statement">
@@ -205,21 +205,22 @@
       is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
       <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
       which the kernel checks too.</p>
-      <pre><code>( ∀ ( M : ℕ ) , 3 ≤ M → ( ( ( ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) ^ 16 ) / ( ( Nat.ceil ( Real.sqrt M ) ) ^ 104 ) ) : ℝ ) ≤ ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) = ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) ) ∧ ( ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) &lt; ( 1 : ℝ ) ) ) ) )</code></pre></div>
+      <pre><code>( ∀ ( M : ℕ ) , 3 ≤ M → ( ( ( ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) ^ 16 ) / ( ( Nat.ceil ( Real.sqrt M ) ) ^ 104 ) ) : ℝ ) ≤ ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) = ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) ) ∧ ( ( ( 3 ^ 16 ) / ( ( M : ℝ ) ^ 20 ) ) &lt; 1 ) ) ) )</code></pre></div>
   </details>
 </article>
 <details class="definitions folded labels" id="labels">
           <summary><h2 id="labels-title">Labels (1)</h2></summary>
-          <p class="hint">Each label in italics stands for one Lean constant, named by a fixed rule from the constant's
-          name. The label is a name, not a definition: what the constant means is its Lean definition, linked here at
-          the pinned commit where the source has a declaring line for it. A label's arguments are the constant's
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
           explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
-          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, reviewed but not checked by Lean.</p>
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
           <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
-          <tbody><tr id="label-Nat-ceil"><td><em>ceiling</em></td><td>⌈x⌉: the least natural number at least x; 0 for negative x (the natural ceiling)</td><td><code>Nat.<wbr>ceil</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/Floor/Defs.lean#L121">Mathlib/Algebra/Order/Floor/Defs.lean, line 121</a></td></tr></tbody></table>
+          <tbody><tr id="label-Nat-ceil"><td><em>ceiling</em></td><td>the least natural number at least x; 0 for negative x (not ⌈x⌉, which is the least integer at least x)</td><td><code>Nat.<wbr>ceil</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/Floor/Defs.lean#L121">Mathlib/Algebra/Order/Floor/Defs.lean, line 121</a></td></tr></tbody></table>
         </details>
         <footer>
-          Built from <a href="../Readings/LabelingEstimate.md">the checked readings</a> (SHA-256 <code>cdb00c18c948…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 599 of 599 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
+          Built from <a href="../Readings/LabelingEstimate.md">the checked readings</a> (SHA-256 <code>85e6d536cae2…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 594 of 594 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
         </footer>
       </main>
     </div>

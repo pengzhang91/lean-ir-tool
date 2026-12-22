@@ -8,7 +8,7 @@ Let k, r and n be natural numbers. Let T be an element of *tournament*(k). Let v
 
 By definition, *labeling event*(T, v, m) = ({A ∈ *full set* : for all elements of {0, …, n − 1} i and j, if the *underlying digraph* of T has an *edge* from v(i) to v(j), then A((v(i), v(j))) = m(j)} if v is injective, and *empty set* otherwise).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L15) · `OAI.Paper320.Tournament.labelingEvent`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L15) · `OAI.Paper320.Tournament.labelingEvent`
 
 ## *tournament*
 
@@ -18,7 +18,7 @@ Suppose that for every i ∈ {0, …, k − 1}, G does not have an *edge* from i
 
 Together, these make the element of *tournament*(k) whose *underlying digraph* is G.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
 
 ## *union of labeling events*
 
@@ -26,19 +26,19 @@ Let k ∈ ℕ. Let T be an element of *tournament*(k). Let n and r be natural nu
 
 By definition, *union of labeling events*(T, n, r) = *indexed union*(*full set*(the type ({0, …, n − 1} → {0, …, k − 1})), (v ↦ *indexed union*(*full set*(the type ({0, …, n − 1} → {0, …, r − 1})), (m ↦ *labeling event*(T, v, m))))).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L55) · `OAI.Paper320.Tournament.badLabelings`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/LabelingEvents.lean#L55) · `OAI.Paper320.Tournament.badLabelings`
 
 ## *mk*
 
 *mk* is the constructor of *tournament*: the entry of *tournament* states what it takes and what it makes.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
 
 ## *underlying digraph*
 
 *underlying digraph* is a field of *tournament*: the entry of *tournament* states its value on each element.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
 
 ## Labels
 

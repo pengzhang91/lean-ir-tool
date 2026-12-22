@@ -1,9 +1,9 @@
 """Write Tables/Pages.tsv and Tables/Inventory.tsv for the proof of the sensitivity separation (result 132).
 
-The proof is openai/math's lean/OAI/Combinatorics/Sensitivity at commit 3344da5, copied into the TCS Lean project
-(../tcs/lean). A page is one file of the proof, in the order of its imports (a file after every file it imports);
-its declarations are the file's theorems, in source order. The file Model.lean has definitions only, and Main.lean
-imports only: they have no page; the glossary reads the definitions.
+The proof is openai/math's lean/OAI/Combinatorics/Sensitivity at commit 3344da5, copied into a Lean project with
+Mathlib at ../lean. A page is one file of the proof, in the order of its imports (a file after every file it
+imports); its declarations are the file's theorems, in source order. The file Model.lean has definitions only, and
+Main.lean imports only: they have no page; the glossary reads the definitions.
 
     python3 adapter.py            # write both tables
     python3 adapter.py --check    # fail if they differ from what would be written
@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 
 BASE = Path(__file__).resolve().parent
-FOLDER = BASE.parent / "tcs" / "lean" / "OAI" / "Combinatorics" / "Sensitivity"
+FOLDER = BASE.parent / "lean" / "OAI" / "Combinatorics" / "Sensitivity"
 MODULE = "OAI.Combinatorics.Sensitivity"
 THEOREM = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)")
 

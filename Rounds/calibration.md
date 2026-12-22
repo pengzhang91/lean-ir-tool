@@ -1,8 +1,8 @@
 # Calibration items
 
 Items that every review scores blind, among its own (split.py puts them into each part as the page "X"; the reviewers
-are not told their scores). Each kept the same text and got the same overall score in every review of the TCS pilot
-rounds (2026-11/12; the number of reviews in brackets). `split.py merge` compares each part's scores of them with these,
+are not told their scores). Each kept the same text and got the same overall score in every review of a pilot project's
+rounds (the number of reviews in brackets). `split.py merge` compares each part's scores of them with these,
 reports the part's offset (its mean minus the agreed mean), and leaves them out of the round's items: a round whose
 reviewers score lower or higher than earlier ones shows it, instead of reading as a change in the readings.
 They are not the anchors (`anchors.md`), which the reviewers read with their scores.

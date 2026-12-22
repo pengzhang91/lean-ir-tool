@@ -96,7 +96,7 @@ def merge(round_dir, name):
     scores = [v["overall"] for v in out["items"].values() if isinstance(v.get("overall"), (int, float))]
     offsets = [c["offset"] for c in out["calibration"].values()]
     print(f"{len(out['items'])} items, mean overall {sum(scores) / max(len(scores), 1):.2f}, {len(out['patterns'])} patterns"
-          + (f"; calibration offset {', '.join('%s %+.2f' % (k[-6:], c['offset']) for k, c in out['calibration'].items())}"
+          + (f"; calibration offset {', '.join('part %s %+.2f' % (k.rsplit('-', 1)[-1], c['offset']) for k, c in out['calibration'].items())}"
              f" (mean {sum(offsets) / len(offsets):+.2f}: the reviewers scored the calibration items that much "
              f"{'above' if sum(offsets) >= 0 else 'below'} their agreed scores)" if offsets else ""))
 

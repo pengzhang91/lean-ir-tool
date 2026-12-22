@@ -8,7 +8,7 @@ Let k and r be natural numbers. Let T be an element of *tournament*(k). Let labe
 
 By definition, *child block set*(T, label, i) = *image*((c ↦ (i, c)), *full set*) ∪ *image*((j ↦ (j, label(i, j))), {x ∈ *full set* : the *underlying digraph* of T has an *edge* from i to x}).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveChildren.lean#L12) · `OAI.Paper320.rowChildren`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/RecursiveChildren.lean#L12) · `OAI.Paper320.rowChildren`
 
 ## *regular tournament*
 
@@ -18,7 +18,7 @@ Suppose that (the number of x ∈ {0, …, (2 · M<sup>2</sup>)} such that the *
 
 Together, these make the element of *regular tournament*(M) whose *underlying tournament* is T.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L20) · `OAI.Paper320.RegularTournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L20) · `OAI.Paper320.RegularTournament`
 
 ## *tournament*
 
@@ -28,31 +28,31 @@ Suppose that for every i ∈ {0, …, k − 1}, G does not have an *edge* from i
 
 Together, these make the element of *tournament*(k) whose *underlying digraph* is G.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
 
 ## *underlying digraph*
 
 *underlying digraph* is a field of *tournament*: the entry of *tournament* states its value on each element.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
 
 ## *underlying tournament*
 
 *underlying tournament* is a field of *regular tournament*: the entry of *regular tournament* states its value on each element.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L20) · `OAI.Paper320.RegularTournament.toTournament` · field of `OAI.Paper320.RegularTournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L20) · `OAI.Paper320.RegularTournament.toTournament` · field of `OAI.Paper320.RegularTournament`
 
 ## *regular tournament of*
 
 *regular tournament of* is the constructor of *regular tournament*: the entry of *regular tournament* states what it takes and what it makes.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L20) · `OAI.Paper320.RegularTournament.mk` · constructor of `OAI.Paper320.RegularTournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L20) · `OAI.Paper320.RegularTournament.mk` · constructor of `OAI.Paper320.RegularTournament`
 
 ## *mk*
 
 *mk* is the constructor of *tournament*: the entry of *tournament* states what it takes and what it makes.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
 
 ## Labels
 

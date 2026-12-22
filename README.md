@@ -37,9 +37,9 @@ theorem's IR statement against the theorem's type, and the definition's IR again
 The example also edits the first IR statement so that it swaps the two quantifiers. The kernel rejects the edited
 text as `one_for_all`. It accepts the same text as `one_for_each`, because that is what the text says.
 
-Run `examples/first/run.sh` to see all of this. It takes about two minutes, once the tools of [Install](#install) are there.
+Run `examples/first/run.sh` to see all of this. It takes about three minutes, once the tools of [Install](#install) are there.
 
-## Other examples
+## More examples
 
 - [Sensitivity by OpenAI](https://pengzhang91.github.io/lean-ir-tool/examples/sensitivity/Web/index.html)
 - [Feige's 1/e conjecture](https://pengzhang91.github.io/lean-ir-tool/examples/feige/Web/index.html)
@@ -81,6 +81,7 @@ Run `examples/first/run.sh` to see all of this. It takes about two minutes, once
 
 ### Install
 
+- **Linux or macOS**, with bash.
 - **Python 3.11 or newer.** The scripts use only the standard library.
 - **elan**, Lean's toolchain manager, and a built Lean project (`lake build`). The tool reads the compiled files and
   does not change the project. It compiles its own Lean files with the project's Lean, into the project's
@@ -108,8 +109,9 @@ python3 path/to/ir-tool/Scripts/glossary.py --write       # the definitions of t
 python3 path/to/ir-tool/Scripts/web.py                    # the web pages, Lean and IR side by side
 ```
 
-Open `Web/index.html`. [METHOD.md](METHOD.md) part 1 says more: the project folder, the cache, and writing many pages
-at once.
+Open `Web/index.html`. `web.py` owns the project's `Web/` folder: it removes any HTML file there that it does not
+build, so keep pages of your own elsewhere. If `IR_PROJECT` is set, the scripts use the project it names instead of the
+current folder. [METHOD.md](METHOD.md) part 1 says more: the project folder, the cache, and writing many pages at once.
 
 What is particular to your project (its words, notation, arithmetic and conventions) lives in its folder, not in the
 tool: the project's layer ([METHOD.md 1.5](METHOD.md#15-the-projects-own-layer); [Rounds/LAYER.md](Rounds/LAYER.md)
@@ -127,6 +129,11 @@ You may change your copy of the tool; keep it in git. First try the project's la
   2026. Informath renders Agda, Lean and Rocq in several languages, through Dedukti and GF. IR Tool also uses GF. Its
   aim is a check for every reading: the Lean kernel confirms that each IR statement says the same as its Lean
   statement.
+- [Mean](https://github.com/edemaine/mean), by Erik Demaine, 2026, shares IR Tool's aim: to let a person check a
+  formalization without reading Lean. It checks its English the same way: parsed back into Lean and confirmed by
+  the kernel. Mean is a controlled language inside Lean, for writing mathematics as well as reading it. IR Tool reads
+  a built Lean project from outside, through a GF grammar; the grammar also lets it check that each English text has
+  only one parse.
 - [Naproche](https://naproche.github.io/) uses a controlled language for writing mathematics: people write statements
   and proofs in ForTheL, and Naproche checks the proof obligations.
 

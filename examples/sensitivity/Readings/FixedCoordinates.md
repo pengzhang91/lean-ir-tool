@@ -8,11 +8,11 @@ Let α and β be finite types. Assume that equality on α is decidable. Let s be
 
 Then (the number of functions f from α to β such that f(i) = v(i) for every i ∈ s) = (the number of elements of β)<sup>((the number of elements of α) − #s)₊</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/FixedCoordinates.lean#L31) · `OAI.Paper320.card_fixedCoordinates`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/FixedCoordinates.lean#L31) · `OAI.Paper320.card_fixedCoordinates`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

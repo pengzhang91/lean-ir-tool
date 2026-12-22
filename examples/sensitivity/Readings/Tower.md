@@ -16,7 +16,7 @@ Let I be a type. Let D ∈ ℕ. Let F be a function from {0, …, D − 1} and (
 
 Then *family placed at one height*(D, F, D) = F.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tower.lean#L50) · `OAI.Paper320.baseExtension_same`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tower.lean#L50) · `OAI.Paper320.baseExtension_same`
 
 ## `tower_coordinates_card`
 
@@ -24,7 +24,7 @@ Let k and r be natural numbers. Let I be a finite type. Let n ∈ ℕ.
 
 Then (the number of elements of *tower coordinates*(k, r, I, n)) = (k · r)<sup>n</sup> · (the number of elements of I).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tower.lean#L55) · `OAI.Paper320.tower_coordinates_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tower.lean#L55) · `OAI.Paper320.tower_coordinates_card`
 
 ## `tower_block_index_card`
 
@@ -32,7 +32,7 @@ Let k ∈ ℕ. Let K be a finite type. Let n ∈ ℕ.
 
 Then (the number of elements of *tower block index*(k, K, n)) = k<sup>n</sup> · (the number of elements of K).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tower.lean#L66) · `OAI.Paper320.tower_block_index_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tower.lean#L66) · `OAI.Paper320.tower_block_index_card`
 
 ## `towerBlocks_card`
 
@@ -44,7 +44,7 @@ Let n ∈ ℕ. Let b be an element of *tower block index*(k, K, n).
 
 Then #*tower block*(r, blocks, n, b) = r<sup>n</sup> · L.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tower.lean#L77) · `OAI.Paper320.towerBlocks_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tower.lean#L77) · `OAI.Paper320.towerBlocks_card`
 
 ## `towerBlocks_nonempty`
 
@@ -56,7 +56,7 @@ Let n ∈ ℕ. Let b be an element of *tower block index*(k, K, n).
 
 Then *tower block*(r, blocks, n, b) is *nonempty*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tower.lean#L89) · `OAI.Paper320.towerBlocks_nonempty`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tower.lean#L89) · `OAI.Paper320.towerBlocks_nonempty`
 
 ## `towerBlocks_pairwise`
 
@@ -68,7 +68,7 @@ Let n ∈ ℕ.
 
 Then (a ∈ *tower block index*(k, K, n) ↦ the property b ∈ *tower block index*(k, K, n) ↦ *tower block*(r, blocks, n, a) is *disjoint* from *tower block*(r, blocks, n, b)) *holds pairwise*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tower.lean#L96) · `OAI.Paper320.towerBlocks_pairwise`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tower.lean#L96) · `OAI.Paper320.towerBlocks_pairwise`
 
 ## `towerFamily_nested`
 
@@ -78,7 +78,7 @@ Suppose that base(h + n) is *nested*.
 
 Then *tower family*(T, label, base, n, h) is *nested*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tower.lean#L103) · `OAI.Paper320.towerFamily_nested`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tower.lean#L103) · `OAI.Paper320.towerFamily_nested`
 
 ## `towerFamily_zero`
 
@@ -94,7 +94,7 @@ Let q ∈ {0, …, h − 1}.
 
 Then *tower family*(T, label, base, n, h, q, (the constant function *false*)) = *false*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tower.lean#L118) · `OAI.Paper320.towerFamily_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tower.lean#L118) · `OAI.Paper320.towerFamily_zero`
 
 ## `towerFamily_blocks`
 
@@ -110,11 +110,11 @@ Let b be an element of *tower block index*(k, K, n). Let q ∈ {0, …, h − 1}
 
 Then *tower family*(T, label, base, n, h, q, *flip*((the constant function *false*), *tower block*(r, blocks, n, b))) = *true*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tower.lean#L133) · `OAI.Paper320.towerFamily_blocks`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tower.lean#L133) · `OAI.Paper320.towerFamily_blocks`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

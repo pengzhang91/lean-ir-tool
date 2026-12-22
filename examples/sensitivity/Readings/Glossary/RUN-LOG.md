@@ -9,7 +9,7 @@ Written by `glossary.py` from the saved glossary pages; do not edit.
 - CompositionFamilies: 3/3 labels of openai/math have a checked definition; 0 without; 150/150 random trees recovered
 - HammingBase: 4/4 labels of openai/math have a checked definition; 0 without; 200/200 random trees recovered
 - RecursiveProfiles: 6/6 labels of openai/math have a checked definition; 0 without; 300/300 random trees recovered
-- InitialPredicates: 11/11 labels of openai/math have a checked definition; 0 without; 549/549 random trees recovered
+- InitialPredicates: 11/11 labels of openai/math have a checked definition; 0 without; 550/550 random trees recovered
 - Tournament: 6/6 labels of openai/math have a checked definition; 0 without; 100/100 random trees recovered
 - RecursiveDefinitions: 8/8 labels of openai/math have a checked definition; 0 without; 300/300 random trees recovered
 - RecursiveBlocks: 9/9 labels of openai/math have a checked definition; 0 without; 350/350 random trees recovered
@@ -23,14 +23,14 @@ Written by `glossary.py` from the saved glossary pages; do not edit.
 - RecursiveZero: 16/16 labels of openai/math have a checked definition; 0 without; 600/600 random trees recovered
 - RecursiveJointZero: 16/16 labels of openai/math have a checked definition; 0 without; 600/600 random trees recovered
 - Recursive: 19/19 labels of openai/math have a checked definition; 0 without; 650/650 random trees recovered
-- Tower: 15/15 labels of openai/math have a checked definition; 0 without; 649/649 random trees recovered
+- Tower: 15/15 labels of openai/math have a checked definition; 0 without; 650/650 random trees recovered
 - RecursiveChildren: 7/7 labels of openai/math have a checked definition; 0 without; 150/150 random trees recovered
 - TowerProfiles: 23/23 labels of openai/math have a checked definition; 0 without; 850/850 random trees recovered
 - ProfileArithmetic: 0/0 labels of openai/math have a checked definition; 0 without; 0/0 random trees recovered
 - QuantitativeProfiles: 0/0 labels of openai/math have a checked definition; 0 without; 0/0 random trees recovered
 - Or: 6/7 labels of openai/math have a checked definition; 1 without; 300/300 random trees recovered
 - Reindex: 6/6 labels of openai/math have a checked definition; 0 without; 300/300 random trees recovered
-- Construction: 38/39 labels of openai/math have a checked definition; 1 without; 1597/1597 random trees recovered
+- Construction: 38/39 labels of openai/math have a checked definition; 1 without; 1600/1600 random trees recovered
 - LabelingConstraints: 4/4 labels of openai/math have a checked definition; 0 without; 100/100 random trees recovered
 - FixedCoordinates: 0/0 labels of openai/math have a checked definition; 0 without; 0/0 random trees recovered
 - LabelingEvents: 6/6 labels of openai/math have a checked definition; 0 without; 200/200 random trees recovered
@@ -54,7 +54,7 @@ Written by `glossary.py` from the saved glossary pages; do not edit.
 
 ## Basic
 
-SHA-256 of the checked page: `d59b64dbb928a7287401dff7ac8f95751f8bad549d07733b7932983edacebddc`
+SHA-256 of the checked page: `431085ec718cec1617332b187ce938532271192a8fd228e6ee80790adf413523`
 
 ### *block sensitivity* · `OAI.Paper320.blockSensitivity`
 
@@ -127,7 +127,7 @@ SHA-256 of the checked page: `ee55b6fc67dd7cfb51c41be95a1002d362c079a905507a12bf
 
 ## ComparisonSequences
 
-SHA-256 of the checked page: `739d5df262755d1cdc52ff9aea21d5e6066e46eed3c3b673fb1cf6208744faf6`
+SHA-256 of the checked page: `b5f67a23a432d23138f969a8afca4059012bb0c77655bdc0a841c381761f613b`
 
 ### *first comparison sequence* · `OAI.Paper320.comparisonU`
 
@@ -170,7 +170,7 @@ Recovered proposition P′:
 
 ## Composition
 
-SHA-256 of the checked page: `b1b2a13cdb1ba7629380b697d98d36636ac2d9b0f72b37e61358006726d61df8`
+SHA-256 of the checked page: `5369e91e4a0497988d41b116f2cc65419d5a6c12cddf4125c696f090fe7cc29d`
 
 ### *block composition* · `OAI.Paper320.compose`
 
@@ -239,7 +239,7 @@ Recovered proposition P′:
 
 ## CompositionFamilies
 
-SHA-256 of the checked page: `809094162873680c87947b15dab2716dc8ed7fe45ac06382e0234d975567bebd`
+SHA-256 of the checked page: `4dab2ca5681ff55c3e922f6744cd35902f1acbc3b7a5f2b963efaef1551bbc95`
 
 ### *block composition* · `OAI.Paper320.compose`
 
@@ -282,7 +282,7 @@ Recovered proposition P′:
 
 ## HammingBase
 
-SHA-256 of the checked page: `9b6eb2592af91bdc41d77bcb3d4f19e456c9db87d531e1636e4453f60a30b7a7`
+SHA-256 of the checked page: `ac956aec2b4ebac3ff4f77b2503c253ae4014b94275c47ca55b75422d940cae7`
 
 ### *distance to nearest center* · `OAI.Paper320.nearestDistance`
 
@@ -294,7 +294,7 @@ SHA-256 of the checked page: `9b6eb2592af91bdc41d77bcb3d4f19e456c9db87d531e1636e
 Recovered proposition P′:
 
 ```lean
-∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.nearestDistance centers x ) = ( Finset.inf' (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | simp_all +zetaDelta)) Finset.univ ( fun c => ( hammingDist x ( centers c ) ) ) ) )
+∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.nearestDistance centers x ) = ( Finset.inf' (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) Finset.univ ( fun c => ( hammingDist x ( centers c ) ) ) ) )
 ```
 
 ### *flip* · `OAI.Paper320.flip`
@@ -338,7 +338,7 @@ Recovered proposition P′:
 
 ## RecursiveProfiles
 
-SHA-256 of the checked page: `f7ad7d9e304d6e21f1016fe11c21e7d875009e2b10d9849265429f98ae896754`
+SHA-256 of the checked page: `b9d0b4406107139c9cc2c90dd5e683cfb1fb70c4ba6e33c39e5b55228d449402`
 
 ### *joint sensitivity at* · `OAI.Paper320.jointSensitivityAt`
 
@@ -420,7 +420,7 @@ Recovered proposition P′:
 
 ## InitialPredicates
 
-SHA-256 of the checked page: `53f3d85b679c99ddc372ee1f8630c5d21be7f406fa5b925ec16f8e535b205c21`
+SHA-256 of the checked page: `9225ddb0bfb652ec81791ee34aeec5cdbdb113162b4facb6cb4084b0bbee594c`
 
 ### *distance to nearest center* · `OAI.Paper320.nearestDistance`
 
@@ -432,7 +432,7 @@ SHA-256 of the checked page: `53f3d85b679c99ddc372ee1f8630c5d21be7f406fa5b925ec1
 Recovered proposition P′:
 
 ```lean
-∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.nearestDistance centers x ) = ( Finset.inf' (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | simp_all +zetaDelta)) Finset.univ ( fun c => ( hammingDist x ( centers c ) ) ) ) )
+∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.nearestDistance centers x ) = ( Finset.inf' (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) Finset.univ ( fun c => ( hammingDist x ( centers c ) ) ) ) )
 ```
 
 ### *first-coordinate slice* · `OAI.Paper320.baseBlock`
@@ -567,7 +567,7 @@ Recovered proposition P′:
 
 ## Tournament
 
-SHA-256 of the checked page: `ee8626ca597526c1fbe524e6caf498febe7b7ce5a766cc68dba6a9faa79a0719`
+SHA-256 of the checked page: `884c9d1cb74c6740423c03b56dace456067580b36ceed5854b35e394e4ce3698`
 
 ### *good labeling* · `OAI.Paper320.GoodLabeling`
 
@@ -597,7 +597,7 @@ Recovered proposition P′:
 
 ## RecursiveDefinitions
 
-SHA-256 of the checked page: `6d4f6df07a3ea8c0c9144cbec4f0db21c83bdc1abd28ca375cafe6732ccdcf5b`
+SHA-256 of the checked page: `ab7e94ae08f43d894a1eeab39b4e01d713055a77c88e353ad9a13a21104bb1fd`
 
 ### *nested* · `OAI.Paper320.NestedFamily`
 
@@ -679,7 +679,7 @@ Recovered proposition P′:
 
 ## RecursiveBlocks
 
-SHA-256 of the checked page: `ebeb530c9f0ef65fca83fe615e959342ed1eb6da16eb7cd421aafd59b39f4c3a`
+SHA-256 of the checked page: `344c98f6443b430bca05f05e0dff1c86bbf4f5ccaab58f97eabf2d0605e980ac`
 
 ### *flip* · `OAI.Paper320.flip`
 
@@ -774,7 +774,7 @@ Recovered proposition P′:
 
 ## RecursiveFlips
 
-SHA-256 of the checked page: `4a61eafb32a02c692a095aa9e4cb0feba4fc2208137c04fa97442fec95a18319`
+SHA-256 of the checked page: `63005c43f795ead61f55d726140a7a628aa9ed743189488dac8a9bf1d496b393`
 
 ### *child input* · `OAI.Paper320.recursiveChild`
 
@@ -843,7 +843,7 @@ Recovered proposition P′:
 
 ## RecursiveSets
 
-SHA-256 of the checked page: `caa9fd4897c846bf726d8034c91c473778db9e56ea83de1dca192ac198094ab0`
+SHA-256 of the checked page: `0de040ce81bd50e031ce956b348ca8fc0f9c6c02cac6bd34c1a5d2ebe91b04ea`
 
 ### *child copy* · `OAI.Paper320.childLift`
 
@@ -977,7 +977,7 @@ Recovered proposition P′:
 
 ## RecursiveOne
 
-SHA-256 of the checked page: `6af4f51e4cf8cada43332ae9591bd485e03a794b039cbc8621e278d4149ee48c`
+SHA-256 of the checked page: `16895b16ee9fccb3033c9c7f27cf1584d5f8ae4de1f8987dbfaaad9fcdd4dccd`
 
 ### *joint sensitivity at* · `OAI.Paper320.jointSensitivityAt`
 
@@ -1124,7 +1124,7 @@ Recovered proposition P′:
 
 ## TournamentCounts
 
-SHA-256 of the checked page: `13e2b416cf5b78ab0d29508d54cf78fcc6df3b261955152001d91683f0b54fa8`
+SHA-256 of the checked page: `2d1b6e0f36a6e88d081f00985b7aef1f512455bf87a9200b452b7b557be0397a`
 
 ### *internal edge set* · `OAI.Paper320.Tournament.internalEdges`
 
@@ -1154,7 +1154,7 @@ Recovered proposition P′:
 
 ## RecursiveFailures
 
-SHA-256 of the checked page: `e98614187d9ba63d9353239df9599130bacf3e6ce8bbb53595712ba09a709985`
+SHA-256 of the checked page: `510906905bb68d83d7ffde08601eee5afffd107b2057b0bd6069794d605c6cac`
 
 ### *child input* · `OAI.Paper320.recursiveChild`
 
@@ -1301,7 +1301,7 @@ Recovered proposition P′:
 
 ## RecursiveRepair
 
-SHA-256 of the checked page: `5d45fd324ce7bd0bbc7bf8d956d688d9f1d4a42563328e5961b8ca21f7eee80b`
+SHA-256 of the checked page: `8766d238f90cf823fe3e836b13cd43cf6e268391f5c4bcb4594924593e2777b0`
 
 ### *child input* · `OAI.Paper320.recursiveChild`
 
@@ -1422,7 +1422,7 @@ Recovered proposition P′:
 
 ## RecursiveCandidates
 
-SHA-256 of the checked page: `c187da6b974bb8688f666b16531d0c806fa880843119d723c6bf73c79bb2400d`
+SHA-256 of the checked page: `46a41b9c795e7bd423480fe1adf0050b938a52d2d2f3c0ccb6058d0d112d80e6`
 
 ### *child input* · `OAI.Paper320.recursiveChild`
 
@@ -1556,7 +1556,7 @@ Recovered proposition P′:
 
 ## RecursiveZero
 
-SHA-256 of the checked page: `4b70009e6d17893944b4643294a9c01ef64f826e05eb5a81c7ecf35c38daff1a`
+SHA-256 of the checked page: `e232a1644154793e6951e82a314074dd7ce69e3e70ae30b943ed1ccbdf2e495a`
 
 ### *good labeling* · `OAI.Paper320.GoodLabeling`
 
@@ -1716,7 +1716,7 @@ Recovered proposition P′:
 
 ## RecursiveJointZero
 
-SHA-256 of the checked page: `261a53723b079f7b95bd5d1a7b44dd0d88e00090426b8095a471c2ca084492c6`
+SHA-256 of the checked page: `3d727cf82e624cda9cc73ab2cd3bb1e3f27da6244888b8fe7c3f433551b4e972`
 
 ### *good labeling* · `OAI.Paper320.GoodLabeling`
 
@@ -1876,7 +1876,7 @@ Recovered proposition P′:
 
 ## Recursive
 
-SHA-256 of the checked page: `1478e793a6b283365253e4d5df2dc3860de2c721296310049f9780e5331d28e0`
+SHA-256 of the checked page: `fc451be85e2d5d95ba4669b83446012af35a420a4e4b3f60ea9e30482d15ad53`
 
 ### *good labeling* · `OAI.Paper320.GoodLabeling`
 
@@ -2049,7 +2049,7 @@ Recovered proposition P′:
 
 ## Tower
 
-SHA-256 of the checked page: `5cb4b5f4ebbcb80c34b936411acd9cbf557b9807d4f88370b51ce1111755a13b`
+SHA-256 of the checked page: `d904735b2bafe64b9a813e4d09a806bfbaed76013ccbabb5a854c0122baad4d1`
 
 ### *family placed at one height* · `OAI.Paper320.baseExtension`
 
@@ -2222,7 +2222,7 @@ Recovered proposition P′:
 
 ## RecursiveChildren
 
-SHA-256 of the checked page: `bbfdc2a4e18a6eddfb3c52c75d44f265eb3e9b38e830a593781caf18d2bba74d`
+SHA-256 of the checked page: `552b07f0e3d9948768dfa828d90687908c8e0bae65a31389b9673f053316357e`
 
 ### *child block set* · `OAI.Paper320.rowChildren`
 
@@ -2265,7 +2265,7 @@ Recovered proposition P′:
 
 ## TowerProfiles
 
-SHA-256 of the checked page: `a4657672bc40bc59bd747066de3bf664107887353a3bc057559425834058175b`
+SHA-256 of the checked page: `af3fc825f23c1d2064a12ab34600eb92241c0b02b3d657b8d56fe08ba584e064`
 
 ### *good labeling* · `OAI.Paper320.GoodLabeling`
 
@@ -2498,7 +2498,7 @@ SHA-256 of the checked page: `34d9af06a601341e6d9c9d19a955bca86990bd86f5a771b8ef
 
 ## Or
 
-SHA-256 of the checked page: `604ae8556adffc53ee0cc41cc351c2bbb2aa6bf202aaa15a19d49fcc3bbd0b65`
+SHA-256 of the checked page: `637941a9aa64c26f148bb8dc16e8c37bd9ae87863241658ffd914e3d37c047a2`
 
 ### *disjunction* · `OAI.Paper320.orBits`
 
@@ -2580,7 +2580,7 @@ Recovered proposition P′:
 
 ## Reindex
 
-SHA-256 of the checked page: `cdc2dc4ab4297e48719ecb227f9b2b914ec934fd0f588c9faa3b14292e2050e3`
+SHA-256 of the checked page: `a276c4ff7884b3354aff77e5337460373f643f4b19b15546fb41f5f7e762835a`
 
 ### *block sensitivity* · `OAI.Paper320.blockSensitivity`
 
@@ -2662,7 +2662,7 @@ Recovered proposition P′:
 
 ## Construction
 
-SHA-256 of the checked page: `764b1515d21aac2e4d7fad02f98cf6e8d27ab5b2436b78b6396ae1bff30ef9ef`
+SHA-256 of the checked page: `06ac580bd8852e8d8ef6f96f80f88c471cae768bb8df495ec6e3adccdbb2d501`
 
 ### *base family* · `OAI.Paper320.constructionBase`
 
@@ -3082,7 +3082,7 @@ Recovered proposition P′:
 
 ## LabelingConstraints
 
-SHA-256 of the checked page: `cb3e40c1a0461fe348377eba3edfe37916cca5123bcd80f9742c02ed3ef5a46b`
+SHA-256 of the checked page: `83bf8892d0848bb7469c82e45325ad869efed6a180f1f6b67947bbd60bbff0b5`
 
 ### *internal edge set* · `OAI.Paper320.Tournament.internalEdges`
 
@@ -3116,7 +3116,7 @@ SHA-256 of the checked page: `2bb547319cb074a643a682307af4b2574b41c1c2a3e69f12b1
 
 ## LabelingEvents
 
-SHA-256 of the checked page: `ebab6db6372a3f728ee45dcede4da25590f789f608e4db342cbd747de729239f`
+SHA-256 of the checked page: `7d8a9e2bf322a563c723f1c1acde04e4e6bbb02b1dac9c0fb6a77f6280846a30`
 
 ### *internal edge set* · `OAI.Paper320.Tournament.internalEdges`
 
@@ -3180,7 +3180,7 @@ SHA-256 of the checked page: `96becf98cbd1b54b749fe7e1f607dc1ce718b00cd2ee244591
 
 ## TournamentCyclic
 
-SHA-256 of the checked page: `e3bfb9603ac9407645fb19f58a153cd4186c82d002ce796a41801686585cb991`
+SHA-256 of the checked page: `9e489413bb5c818975592d5bce480af2b4d8eeb1ef6a1236559efaf1309b5f32`
 
 ### *tournament* · `OAI.Paper320.Tournament`
 
@@ -3197,7 +3197,7 @@ Recovered proposition P′:
 
 ## Labeling
 
-SHA-256 of the checked page: `ec35107f21dabb6ba1bbc02d9b3213395b3c8d9e293dce0a7536ab062e2eb3f0`
+SHA-256 of the checked page: `e0d96c98cd0b471da10554cda792b6de1d846bfe9753eaeaf625598586afafa3`
 
 ### *good labeling* · `OAI.Paper320.GoodLabeling`
 
@@ -3257,7 +3257,7 @@ SHA-256 of the checked page: `6a2808aec4b27182d0e1658994dd3057008a98bec6c5bd39d9
 
 ## Iterates
 
-SHA-256 of the checked page: `dee42db36839e09b479c6177a94dfe4be6148fd2505fa51581738d075410ae39`
+SHA-256 of the checked page: `8a6489da28f40f797fe8ba6008ead0191678b3144c06e29cdde9b339630d2db2`
 
 ### *iterated composition* · `OAI.Paper320.iterateCompose`
 
@@ -3391,7 +3391,7 @@ Recovered proposition P′:
 
 ## ConstructedSeed
 
-SHA-256 of the checked page: `a7899f76f4e56119e24422f29f128ec64b02e689751b711b3437bf6a81aa220f`
+SHA-256 of the checked page: `c00624afe3a22e14938f4701a4d9725b4d8568dfcc20715407589dbbe760fc53`
 
 ### *local block sensitivity* · `OAI.Paper320.blockSensitivityAt`
 
@@ -3451,7 +3451,7 @@ SHA-256 of the checked page: `455bd3399956ca536e6dacf453cc79db88efae6ab697822499
 
 ## FiniteDepthError
 
-SHA-256 of the checked page: `a84fc91430e84e326b9eeb4352b22eb75ba37bacf1c23ac6e60bcc8171709adf`
+SHA-256 of the checked page: `f79ec26d9060ba3c334c8cd885be0c95ee25d0e6bae93bc066080931907811e5`
 
 ### *second comparison sequence* · `OAI.Paper320.comparisonV`
 
@@ -3481,7 +3481,7 @@ Recovered proposition P′:
 
 ## HammingSource
 
-SHA-256 of the checked page: `069039f6242f345977da9d0e52ebd01187a4bb3a2ff113ea5eb67297bb5d988f`
+SHA-256 of the checked page: `622e98e40bc7ace7bb7d9f83f7fdc33de6702f9917271d8d97b4647fc07e4ad4`
 
 ### *distance to nearest center* · `OAI.Paper320.nearestDistance`
 
@@ -3493,7 +3493,7 @@ SHA-256 of the checked page: `069039f6242f345977da9d0e52ebd01187a4bb3a2ff113ea5e
 Recovered proposition P′:
 
 ```lean
-∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.nearestDistance centers x ) = ( Finset.inf' (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | simp_all +zetaDelta)) Finset.univ ( fun c => ( hammingDist x ( centers c ) ) ) ) )
+∀ ( I : Type _ ) ( C : Type _ ) [ Fintype I ] [ Fintype C ] , ∀ [ Nonempty C ] , ∀ ( centers : ( C → I → Bool ) ) , ∀ ( x : ( I → Bool ) ) , ( ( OAI.Paper320.nearestDistance centers x ) = ( Finset.inf' (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) Finset.univ ( fun c => ( hammingDist x ( centers c ) ) ) ) )
 ```
 
 ### *flip* · `OAI.Paper320.flip`
@@ -3515,7 +3515,7 @@ SHA-256 of the checked page: `1b2d8ed560aade93890a2ba96424658945b16103f37f15245c
 
 ## LabelingProbability
 
-SHA-256 of the checked page: `0c863ea16c7bc6d7b016c9c52fedb080427849dbed2bfab414f30cbdfd66d64e`
+SHA-256 of the checked page: `5cc6cdebfda7f47499a6e1c98488ad2d522daf1b6e989b9fb560d4549e7dae3e`
 
 ### *labeling event* · `OAI.Paper320.Tournament.labelingEvent`
 
@@ -3558,7 +3558,7 @@ Recovered proposition P′:
 
 ## PowerAmplification
 
-SHA-256 of the checked page: `9774c8a8e73df9f9f008d4e37c8214580fe4b5f749e8f66363068344fc167123`
+SHA-256 of the checked page: `3edeba6628e52dbf5ecb3426b8730030c987e19bf7299f085de41f1e3ba42a6d`
 
 ### *block sensitivity* · `OAI.Paper320.blockSensitivity`
 
@@ -3705,7 +3705,7 @@ Recovered proposition P′:
 
 ## SeparationArithmetic
 
-SHA-256 of the checked page: `91570e5ce9b872c94264d46b9dc3843201f7172d399caae4765621af55069076`
+SHA-256 of the checked page: `1e25c783c105f0ce36ce426d9f944ed17a27ca8cc6ca7ffaf2cb506370ba6af9`
 
 ### *block sensitivity* · `OAI.Paper320.blockSensitivity`
 
@@ -3774,7 +3774,7 @@ Recovered proposition P′:
 
 ## SeedAmplification
 
-SHA-256 of the checked page: `84c130d1e86742361479cdff73fa7254d1a62b512362e819fb2a76971aaa71ad`
+SHA-256 of the checked page: `9c25c090571eb78f7083440b6aa3a8d91f17498cae0be3737fa35e3380f38b01`
 
 ### *block sensitivity* · `OAI.Paper320.blockSensitivity`
 
@@ -3843,7 +3843,7 @@ Recovered proposition P′:
 
 ## Separation
 
-SHA-256 of the checked page: `34ba1a6295c1c351ef15ea83c54e322d2ceec758e52ef19112aece000716bcf7`
+SHA-256 of the checked page: `e9a54d61d279e1e68f0efb4489465d22aa2d209db6a39b164626620dd864c1e0`
 
 ### *block sensitivity* · `OAI.Paper320.blockSensitivity`
 
@@ -3912,7 +3912,7 @@ Recovered proposition P′:
 
 ## OrSource
 
-SHA-256 of the checked page: `3f117c7b60937e1719d180492e7b7777406cff64e96e2a0670fc68855c6cc06f`
+SHA-256 of the checked page: `4491b651024d46a7099da57d6c153ca10e09baadb0797d13c8a89b87ebe7ff2a`
 
 ### *local sensitivity* · `OAI.Paper320.sensitivityAt`
 

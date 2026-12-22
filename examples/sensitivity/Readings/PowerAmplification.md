@@ -10,7 +10,7 @@ Suppose that 1 < A. Suppose that A<sup>2</sup> < B.
 
 Then 2 < *log*(B) / *log*(A).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/PowerAmplification.lean#L12) · `OAI.Paper320.log_exponent_gt_two`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/PowerAmplification.lean#L12) · `OAI.Paper320.log_exponent_gt_two`
 
 ## `rpow_log_exponent`
 
@@ -20,7 +20,7 @@ Suppose that 1 < A. Suppose that 0 < B.
 
 Then A<sup>*log*(B) / *log*(A)</sup> = B.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/PowerAmplification.lean#L19) · `OAI.Paper320.rpow_log_exponent`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/PowerAmplification.lean#L19) · `OAI.Paper320.rpow_log_exponent`
 
 ## `power_amplification`
 
@@ -44,11 +44,11 @@ All of the following hold:
   - In ℝ, (B / A<sup>2</sup>)<sup>m</sup> ≤ *block sensitivity*(*renumbered iterated composition*(f, m)) / *sensitivity*(*renumbered iterated composition*(f, m))<sup>2</sup>.
 - In ℝ, *local block sensitivity*(*renumbered iterated composition*(f, m), (the constant function *false*)) → ∞ as m → ∞ in ℕ.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/PowerAmplification.lean#L24) · `OAI.Paper320.power_amplification`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/PowerAmplification.lean#L24) · `OAI.Paper320.power_amplification`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

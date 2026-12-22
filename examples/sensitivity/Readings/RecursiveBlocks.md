@@ -18,7 +18,7 @@ The following are equivalent:
 - p ∈ *lifted block*(r, i, B).
 - (the first component of (the first component of p)) = i and (the second component of p) ∈ B.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L19) · `OAI.Paper320.mem_rowLift`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L19) · `OAI.Paper320.mem_rowLift`
 
 ## `rowLift_card`
 
@@ -26,7 +26,7 @@ The following are equivalent:
 
 Then #*lifted block*(r, i, B) = r · #B.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L32) · `OAI.Paper320.rowLift_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L32) · `OAI.Paper320.rowLift_card`
 
 ## `rowLift_nonempty`
 
@@ -36,7 +36,7 @@ Suppose that 0 < r. Suppose that B is *nonempty*.
 
 Then *lifted block*(r, i, B) is *nonempty*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L36) · `OAI.Paper320.rowLift_nonempty`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L36) · `OAI.Paper320.rowLift_nonempty`
 
 ## `rowLift_disjoint_of_ne`
 
@@ -46,7 +46,7 @@ Suppose that i ≠ j.
 
 Then *lifted block*(r, i, B) is *disjoint* from *lifted block*(r, j, C).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L41) · `OAI.Paper320.rowLift_disjoint_of_ne`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L41) · `OAI.Paper320.rowLift_disjoint_of_ne`
 
 ## `rowLift_disjoint`
 
@@ -56,7 +56,7 @@ Suppose that B is *disjoint* from C.
 
 Then *lifted block*(r, i, B) is *disjoint* from *lifted block*(r, j, C).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L47) · `OAI.Paper320.rowLift_disjoint`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L47) · `OAI.Paper320.rowLift_disjoint`
 
 ## `rowLift_family_disjoint`
 
@@ -66,7 +66,7 @@ Suppose that (a ∈ K ↦ the property b ∈ K ↦ blocks(a) is *disjoint* from 
 
 Then (a ∈ ({0, …, k − 1} × K) ↦ the property b ∈ ({0, …, k − 1} × K) ↦ *lifted block*(r, (the first component of a), blocks((the second component of a))) is *disjoint* from *lifted block*(r, (the first component of b), blocks((the second component of b)))) *holds pairwise*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L54) · `OAI.Paper320.rowLift_family_disjoint`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L54) · `OAI.Paper320.rowLift_family_disjoint`
 
 ## `recursiveChild_rowLift_same`
 
@@ -74,7 +74,7 @@ Then (a ∈ ({0, …, k − 1} × K) ↦ the property b ∈ ({0, …, k − 1} �
 
 Then (a ↦ *flip*((the constant function *false*), *lifted block*(r, i, B), ((i, c), a))) = *flip*((the constant function *false*), B).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L66) · `OAI.Paper320.recursiveChild_rowLift_same`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L66) · `OAI.Paper320.recursiveChild_rowLift_same`
 
 ## `recursiveChild_rowLift_other`
 
@@ -84,7 +84,7 @@ Suppose that j ≠ i.
 
 Then (a ↦ *flip*((the constant function *false*), *lifted block*(r, i, B), ((j, c), a))) = (the constant function *false*).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L73) · `OAI.Paper320.recursiveChild_rowLift_other`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L73) · `OAI.Paper320.recursiveChild_rowLift_other`
 
 ## `recursiveFamily_rowLift`
 
@@ -100,11 +100,11 @@ Let i ∈ {0, …, k − 1}. Let q ∈ {0, …, h − 1}.
 
 Then *recursive family*(T, label, F, q, *flip*((the constant function *false*), *lifted block*(r, i, B))) = *true*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L80) · `OAI.Paper320.recursiveFamily_rowLift`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveBlocks.lean#L80) · `OAI.Paper320.recursiveFamily_rowLift`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

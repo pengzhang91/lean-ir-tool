@@ -10,7 +10,7 @@ Suppose that 0 < r. Suppose that 120 ≤ k · k. Suppose that k<sup>16</sup> < r
 
 Then *good labeling*(T, r) is *nonempty*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Labeling.lean#L17) · `OAI.Paper320.Tournament.goodLabeling_exists_of_power_bound`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Labeling.lean#L17) · `OAI.Paper320.Tournament.goodLabeling_exists_of_power_bound`
 
 ## `goodLabeling_exists`
 
@@ -22,13 +22,13 @@ Let T be an element of *tournament*(2 · M<sup>2</sup> + 1).
 
 Then *good labeling*(T, r) is *nonempty*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Labeling.lean#L47) · `OAI.Paper320.goodLabeling_exists`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Labeling.lean#L47) · `OAI.Paper320.goodLabeling_exists`
 
 ## `regular_goodLabeling_exists`
 
 For every M ≥ 3, *good labeling*(the *underlying tournament* of *regular cyclic tournament*(M), the *ceiling* of √M) is *nonempty*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Labeling.lean#L54) · `OAI.Paper320.regular_goodLabeling_exists`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Labeling.lean#L54) · `OAI.Paper320.regular_goodLabeling_exists`
 
 ## `good_on_subset`
 
@@ -42,11 +42,11 @@ There is i ∈ {0, …, k − 1} with the following properties:
 - i ∈ I.
 - There is j ∈ {0, …, k − 1} with the following property. j ∈ I; call this fact hj. Then the *underlying digraph* of T has an *edge* from i to j and *labeling map*(A, i, j) ≠ m(⟨j⟩).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Labeling.lean#L61) · `OAI.Paper320.GoodLabeling.good_on_subset`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Labeling.lean#L61) · `OAI.Paper320.GoodLabeling.good_on_subset`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *ceiling* of X” stands for *ceiling*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *ceiling* of X” stands for *ceiling*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

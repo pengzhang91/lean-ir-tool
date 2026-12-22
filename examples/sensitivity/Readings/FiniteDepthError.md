@@ -8,7 +8,7 @@ Let n ∈ ℕ.
 
 Then 2 · n + 1 ≤ 3<sup>n</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/FiniteDepthError.lean#L9) · `OAI.Paper320.three_pow_linear_lower`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/FiniteDepthError.lean#L9) · `OAI.Paper320.three_pow_linear_lower`
 
 ## `finite_depth_error_fraction`
 
@@ -16,7 +16,7 @@ Let d ∈ ℕ. Let n ∈ ℕ with n ≤ d. Let ε ∈ ℝ with ε · 3<sup>d + 1
 
 Then (in ℝ, ε · ((3 / 2) · (3<sup>n</sup> − 1) − n) ≤ (3<sup>n + 1</sup> − 3 − 2 · n) / 3<sup>d + 1</sup>) and in ℝ, (3<sup>n + 1</sup> − 3 − 2 · n) / 3<sup>d + 1</sup> < 1.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/FiniteDepthError.lean#L17) · `OAI.Paper320.finite_depth_error_fraction`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/FiniteDepthError.lean#L17) · `OAI.Paper320.finite_depth_error_fraction`
 
 ## `comparisonV_step_bound`
 
@@ -26,11 +26,11 @@ Suppose that 0 ≤ ε. Suppose that 0 ≤ L. Suppose that ε · 3<sup>d + 1</sup
 
 Then *second comparison sequence*(ε, L, n + 1) ≤ 2 · ε · L + 3 · ε · L · (3<sup>n</sup> − 1) and 2 · ε · L + 3 · ε · L · (3<sup>n</sup> − 1) = ε · L · (3<sup>n + 1</sup> − 1).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/FiniteDepthError.lean#L36) · `OAI.Paper320.comparisonV_step_bound`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/FiniteDepthError.lean#L36) · `OAI.Paper320.comparisonV_step_bound`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

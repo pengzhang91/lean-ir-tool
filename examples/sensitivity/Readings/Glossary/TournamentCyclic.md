@@ -6,7 +6,7 @@ Definitions of the labels in [the TournamentCyclic readings](../TournamentCyclic
 
 *underlying digraph* is a field of *tournament*: the entry of *tournament* states its value on each element.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
 
 ## *tournament*
 
@@ -16,13 +16,13 @@ Suppose that for every i ∈ {0, …, k − 1}, G does not have an *edge* from i
 
 Together, these make the element of *tournament*(k) whose *underlying digraph* is G.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
 
 ## *mk*
 
 *mk* is the constructor of *tournament*: the entry of *tournament* states what it takes and what it makes.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
 
 ## Labels without a checked definition
 

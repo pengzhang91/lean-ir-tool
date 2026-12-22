@@ -26,9 +26,9 @@ RecursiveBlocks	OAI.Paper320.rowLift_family_disjoint	typed binders	Lean: the sta
 SeedAmplification	OAI.Paper320.constructed_power_family	typed	Lean: failed to synthesize instance of type class HPow ℕ ℝ ?m.24
 Separation	OAI.Paper320.fixed_power_separation	typed	Lean: failed to synthesize instance of type class HPow ℕ ℝ ?m.28
 Separation	OAI.Paper320.quantitative_separation	typed	Lean: statement mismatch for 'OAI.Paper320.quantitative_separation' IR:   ∀ (d : ℕ),
-SeparationArithmetic	OAI.Paper320.depth_nine_ratio	typed numerals	Lean: statement mismatch for 'OAI.Paper320.depth_nine_ratio' IR:   Eq.{1}
-SeparationArithmetic	OAI.Paper320.depth_nine_ratio_gt_one	typed numerals	Lean: statement mismatch for 'OAI.Paper320.depth_nine_ratio_gt_one' IR:   LT.lt.{0} 1 (128 / 121)
-SeparationArithmetic	OAI.Paper320.quantitative_ratio_of_bounds	typed	Lean: statement mismatch for 'OAI.Paper320.quantitative_ratio_of_bounds' IR:   ∀ (I : Type) [inst : Fintype.{0} I] (f : (I → Bool) → Bool) (d M : ℕ),
-SeparationArithmetic	OAI.Paper320.quantitative_ratio_tendsto	typed	Lean: statement mismatch for 'OAI.Paper320.quantitative_ratio_tendsto' IR:   Filter.Tendsto.{0, 0}
+SeparationArithmetic	OAI.Paper320.depth_nine_ratio	typed numerals few fewer	Lean: statement mismatch for 'OAI.Paper320.depth_nine_ratio' IR:   Eq.{1}
+SeparationArithmetic	OAI.Paper320.depth_nine_ratio_gt_one	typed numerals few fewer	Lean: statement mismatch for 'OAI.Paper320.depth_nine_ratio_gt_one' IR:   LT.lt.{0} 1 (128 / 121)
+SeparationArithmetic	OAI.Paper320.quantitative_ratio_of_bounds	typed bare	Lean: statement mismatch for 'OAI.Paper320.quantitative_ratio_of_bounds' IR:   ∀ (I : Type) [inst : Fintype.{0} I] (f : (I → Bool) → Bool) (d M : ℕ),
+SeparationArithmetic	OAI.Paper320.quantitative_ratio_tendsto	typed bare	Lean: statement mismatch for 'OAI.Paper320.quantitative_ratio_tendsto' IR:   Filter.Tendsto.{0, 0}
 Tower	OAI.Paper320.towerBlocks_pairwise	typed binders	Lean: the statement must be closed and contain no holes or sorry
 TowerProfiles	OAI.Paper320.towerBlocks_family_card	implicit	Lean: the statement must be closed and contain no holes or sorry

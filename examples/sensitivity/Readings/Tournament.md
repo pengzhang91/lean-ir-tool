@@ -10,7 +10,7 @@ Suppose that the *underlying digraph* of T has an *edge* from i to j.
 
 Then i ≠ j.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L31) · `OAI.Paper320.Tournament.ne_of_adj`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L31) · `OAI.Paper320.Tournament.ne_of_adj`
 
 ## `not_adj_reverse`
 
@@ -20,7 +20,7 @@ Suppose that the *underlying digraph* of T has an *edge* from i to j.
 
 Then the *underlying digraph* of T does not have an *edge* from j to i.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L35) · `OAI.Paper320.Tournament.not_adj_reverse`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L35) · `OAI.Paper320.Tournament.not_adj_reverse`
 
 ## `adj_or_reverse`
 
@@ -30,7 +30,7 @@ Suppose that i ≠ j.
 
 Then the *underlying digraph* of T has an *edge* from i to j or the *underlying digraph* of T has an *edge* from j to i.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L38) · `OAI.Paper320.Tournament.adj_or_reverse`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L38) · `OAI.Paper320.Tournament.adj_or_reverse`
 
 ## `internal_sink_unique`
 
@@ -40,7 +40,7 @@ Suppose that i ∈ I. Suppose that j ∈ I. Suppose that for every v ∈ I, the 
 
 Then i = j.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L43) · `OAI.Paper320.Tournament.internal_sink_unique`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L43) · `OAI.Paper320.Tournament.internal_sink_unique`
 
 ## `good_implies_card_lt_sixteen`
 
@@ -50,11 +50,11 @@ Suppose that for every i ∈ I, for every j ∈ I, if the *underlying digraph* o
 
 Then #I < 16.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L56) · `OAI.Paper320.GoodLabeling.good_implies_card_lt_sixteen`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L56) · `OAI.Paper320.GoodLabeling.good_implies_card_lt_sixteen`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *labeling map* of X” stands for *labeling map*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *labeling map* of X” stands for *labeling map*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

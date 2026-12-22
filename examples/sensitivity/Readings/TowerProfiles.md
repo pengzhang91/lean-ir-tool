@@ -16,7 +16,7 @@ Let k and r be natural numbers. Let I be a finite type. Let T be an element of *
 
 Then *one-sided sensitivity*(*tower family*(T, label, base, 0, (D − 0)₊), b) = *one-sided sensitivity*(base(D), b).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/TowerProfiles.lean#L23) · `OAI.Paper320.towerSide_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/TowerProfiles.lean#L23) · `OAI.Paper320.towerSide_zero`
 
 ## `towerJoint_zero`
 
@@ -24,7 +24,7 @@ Then *one-sided sensitivity*(*tower family*(T, label, base, 0, (D − 0)₊), b)
 
 Then *one-sided joint sensitivity*(*tower family*(T, label, base, 0, (D − 0)₊), b) = *one-sided joint sensitivity*(base(D), b).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/TowerProfiles.lean#L28) · `OAI.Paper320.towerJoint_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/TowerProfiles.lean#L28) · `OAI.Paper320.towerJoint_zero`
 
 ## `tower_four_recurrences`
 
@@ -34,7 +34,7 @@ Suppose that n < D. Suppose that 0 < r. Suppose that base(D) is *nested*.
 
 Then *one-sided sensitivity*(N, *true*) ≤ M<sup>2</sup> · R + r · V, *one-sided joint sensitivity*(N, *true*) ≤ M<sup>2</sup> · *one-sided joint sensitivity*(Q, *false*) + r · V, *one-sided sensitivity*(N, *false*) ≤ 16 · R + V + 3 · U and *one-sided joint sensitivity*(N, *false*) ≤ 16 · R + 3 · U.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/TowerProfiles.lean#L33) · `OAI.Paper320.tower_four_recurrences`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/TowerProfiles.lean#L33) · `OAI.Paper320.tower_four_recurrences`
 
 ## `towerBlocks_family_card`
 
@@ -46,11 +46,11 @@ Let n ∈ ℕ.
 
 Then #*image*((t ∈ *tower block index*(k, K, n) ↦ *tower block*(r, blocks, n, t)), *full set*(*tower block index*(k, K, n))) = k<sup>n</sup> · (the number of elements of K).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/TowerProfiles.lean#L65) · `OAI.Paper320.towerBlocks_family_card`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/TowerProfiles.lean#L65) · `OAI.Paper320.towerBlocks_family_card`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *labeling map* of X” stands for *labeling map*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X is *disjoint* from Y” stands for *disjoint*(X, Y). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *labeling map* of X” stands for *labeling map*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

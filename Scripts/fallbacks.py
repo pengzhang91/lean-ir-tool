@@ -6,14 +6,18 @@ exponent, under ↥, …), or where a name comes before an instance it needs or 
 only in implicit arguments, Lean cannot elaborate the reading. For each reading of the given pages that parses
 but that Lean rejects, this script selects the reading again in each fallback mode, in this order, and checks it:
 
-    typed            each type conversion and pair written with its type, (X : T) and ((A, B) : T)
+    typed            each type conversion and pair written with its type, (X : T) and ((A, B) : T); with "bare"
+                     (tried first) only the conversions'; with "intcast" (tried after "typed numerals") only a
+                     conversion of an integer written, as (↑X : T)
     casts            each type conversion written, ↑X
     unshared         no repeated term named
     typed unshared   both
     implicit         also the implicit arguments of other libraries' constants that Lean cannot recover, and a
                      partial application that leaves one to missing arguments written as a λ with typed variables
     binders          the type of every λ's variable
-    numerals         each numeral of another type than ℕ written with its type, (1 : T)
+    numerals         each numeral of another type than ℕ written with its type, (1 : T); with "few" (tried first),
+                     only the first of each arithmetic expression, (1 : T) / 3, which gives the others their type;
+                     with "fewer" (tried before that), none in an expression that has a variable as an operand, 2 · x
     noclassical      checked without Classical, whose instances can make Lean choose another instance than the
                      declaration does
     universes        a type in a universe parameter written with it, Type u ("a type in universe u")
@@ -25,11 +29,11 @@ The first mode that Lean accepts is added to the table, with the plain reading's
 then publishes that reading. A reading already in the table that Lean rejects in its mode is tried again,
 first plain (its row is then removed), then in each mode.
 
-Usage, from the project's folder (the one with ir.toml), one page at a time (each run elaborates the page up to four
-times):
-    python3 path/to/ir-tool/Scripts/fallbacks.py B2Lib
-    python3 path/to/ir-tool/Scripts/fallbacks.py --retry B2Lib   # also try every reading of the table plain first,
-                                                                 # and then in each mode (after the selector changed)
+Usage, from the project's folder (the one with ir.toml), with PAGE a page's key in Tables/Pages.tsv (each run
+elaborates the page once in each mode it tries, until every reading it searches for has one):
+    python3 path/to/ir-tool/Scripts/fallbacks.py PAGE
+    python3 path/to/ir-tool/Scripts/fallbacks.py --retry PAGE   # also try every reading of the table plain first,
+                                                                # and then in each mode (after the selector changed)
 """
 import sys
 import tempfile

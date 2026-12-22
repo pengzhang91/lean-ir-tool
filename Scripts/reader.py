@@ -40,7 +40,9 @@ VOCABULARY = "IRTool.Vocabulary"
 # The exporter tries the same tactic on each proof argument (Export.lean, `hiddenTactic`).
 # A reading writes ℕ's truncated − and / as natSub and natDiv (Vocabulary.lean); the hidden proofs see through them
 # first, so that the tactic proves what it proved on the declaration (Export.lean's hiddenTactic).
-TACTIC = "((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | simp_all +zetaDelta)"
+# omega proves the bounds of a list access (xs[i] with i : Fin (xs.length − 1)), which Lean's own get_elem_tactic
+# proved in the declaration; it comes before simp_all, which can change such a goal without closing it.
+TACTIC = "((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)"
 assert f'def hiddenTactic : String := "{TACTIC}"' in (TOOL / "Lean" / "IRTool" / "Export.lean").read_text()
 UNFOLD = [r["definition"] for r in runner.table("Unfold.tsv")]
 # ˣ (units, as in ℤˣ) is a modifier letter, so \w would join it to the word before; the grammar writes it
@@ -195,7 +197,8 @@ CHECK_PRELUDE = [line.replace("Classical ", "") for line in PRELUDE]
 CLASSICAL = "open scoped Classical in "
 
 
-# Printed after each check, so that a run Lean's memory guard stops tells which checks it finished.
+# Printed after each check, so that a run that the memory or time limit stops (runner.lean) tells which checks it
+# finished; it also restarts the time limit's clock.
 DONE = "IR: check done"
 
 
@@ -316,10 +319,10 @@ def kernel_lean(work, name, commands, imports):
                 found[place(m)].append(m["data"])
         again = f"{name.removesuffix('.lean')}r{k + 1}.lean"
         if k:
-            print(f"{name}: Lean's memory ran away at check {k + 1} of {len(commands)}; checking it and the rest "
+            print(f"{name}: Lean was stopped (memory or time) at check {k + 1} of {len(commands)}; checking it and the rest "
                   "again", flush=True)
             return found[:k] + kernel_lean(work, again, commands[k:], imports)
-        print(f"{name}: Lean's memory ran away at check 1 of {len(commands)}; checking the rest again", flush=True)
+        print(f"{name}: Lean was stopped (memory or time) at check 1 of {len(commands)}; checking the rest again", flush=True)
         rest = kernel_lean(work, again, commands[1:], imports) if len(commands) > 1 else []
         return [[f"{stop}: {STOPPED}"]] + rest
     for m in messages(result):
@@ -465,17 +468,26 @@ def labels(keys):
     return {k: base[label_constant(k)[0]] for k in keys}
 
 
+# Lean's final ! and ? of a name (xs[i]! is GetElem?.getElem!, with a default value where xs[i]? gives none), which a
+# label's words drop: when two names differ only in them, the label says them in words.
+NAME_MARKS = {"!": "or default", "?": "or none"}
+
+
 def plain_labels(consts):
     """Labels from names; on a clash, namespace components are added. Names that differ only in case
-    (New.Data.m and New.Data.M) keep their case instead."""
+    (New.Data.m and New.Data.M) keep their case instead; names that differ only in a final ! or ?
+    (GetElem.getElem and GetElem?.getElem!) say it in words (*get elem*, *get elem or default*)."""
     depth = {c: 1 for c in consts}
     exact = set()
+    marked = set()
 
     def make(c):
         if c in LABEL_WORDS:
             return LABEL_WORDS[c]
         parts = c.split(".")
-        return " ".join(label_words(p, keep_case=c in exact) for p in parts[-depth[c]:])
+        words = " ".join(label_words(p, keep_case=c in exact) for p in parts[-depth[c]:])
+        mark = NAME_MARKS.get(parts[-1][-1:]) if c in marked else None
+        return f"{words} {mark}" if mark else words
     while True:
         seen = {}
         for c in consts:
@@ -486,8 +498,12 @@ def plain_labels(consts):
         for cs in clashes:
             if all(depth[c] >= len(c.split(".")) for c in cs):
                 if all(c in exact for c in cs):
-                    raise ValueError(f"No distinct labels for {cs}")
-                exact.update(cs)
+                    if all(c in marked for c in cs) or not any(c.split(".")[-1][-1:] in NAME_MARKS for c in cs):
+                        raise ValueError(f"No distinct labels for {cs}")
+                    marked.update(cs)
+                    exact.difference_update(cs)
+                else:
+                    exact.update(cs)
                 for c in cs:
                     depth[c] = 1
                 continue
@@ -739,10 +755,12 @@ def page(key, entries, bodies, names, missing, base):
     if phrased:
         framed = (framed or "") + f" Some functions read as a noun phrase: “the *{phrased[0]}* of X” stands for *{phrased[0]}*(X)."
     if used:
-        parts.append("## Labels\n\nEach label in italics stands for one Lean constant. It is made from the "
-                     "constant's name by a fixed rule; a label with one argument reads “X is *label*”, "
-                     f"otherwise “*label*(X, Y, …)” with the arguments in Lean's order.{framed or ''} A proof argument is "
-                     "not shown; Lean proves it from the assumptions.\n\n"
+        parts.append("## Labels\n\nEach label in italics stands for one Lean constant. Its words are the project's "
+                     "(`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A "
+                     "property of one argument reads “X is *label*”; other labels, functions of one argument among "
+                     f"them, read “*label*(X, Y, …)”, with the arguments in Lean's order.{framed or ''} A proof "
+                     "argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: "
+                     "Lean supplies it. Any other proof argument is shown.\n\n"
                      "| Label | Lean constant |\n|---|---|\n" +
                      "\n".join(f"| *{label}* | `{c}` |" for label, c in used))
     return "\n\n".join(parts) + "\n"
@@ -809,7 +827,10 @@ def control_prepare(g, gname, body, items):
         edited = body
         for old, new in c["edits"]:
             if edited.count(old) != 1:
-                raise ValueError(f"Control {c['label'][0]}: {old!r} occurs {edited.count(old)} times in the text")
+                raise ValueError(f"Control {c['label'] or '(no label)'} of {c['declaration']}: {old!r} occurs "
+                                 f"{edited.count(old)} times in the text; "
+                                 "when a new version of the tool words the reading differently, write the new words "
+                                 "in the row of Tables/Controls.tsv")
             edited = edited.replace(old, new)
         trees = complete(parse(g, gname, edited))
         term = lean_text(g.render(trees, gname, gname + "Lean")[0]) if len(trees) == 1 else None
@@ -833,12 +854,15 @@ def control_finish(e, prepared, results, log):
             entry += f"- Expected: {c['expected']}\n"
         if term is not None:
             errors = next(results)
-            got = stage(c["against"], errors)
+            # A check that Lean did not finish (a time or memory limit) is no outcome: it never counts as the
+            # expected rejection.
+            got = "stopped" if any(e.endswith(STOPPED) for e in errors) else stage(c["against"], errors)
             negative = c["expected"] != "accepted"
             outcome = {"accepted": "ACCEPTED (control failed)" if negative else "accepted by the kernel",
                        "kernel mismatch": "kernel: statement mismatch",
+                       "stopped": "STOPPED before Lean finished (no outcome)",
                        "elaboration error": "elaboration: " + ((errors or [""])[0].splitlines() or [""])[0]}[got]
-            expected = c["expected"] == got or (c["expected"] == "rejected" and got != "accepted")
+            expected = got != "stopped" and (c["expected"] == got or (c["expected"] == "rejected" and got != "accepted"))
             entry += f"- Outcome: {outcome}\n\nRecovered proposition P′:\n\n```lean\n{term}\n```\n"
         else:
             outcome, expected = "no unique parse", c["expected"] == "no unique parse"
@@ -898,7 +922,9 @@ def fallbacks(key):
     """{declaration: modes} for the readings of a page that Lean cannot elaborate in the plain form
     (Tables/Fallbacks.tsv, filled by fallbacks.py). Mode "typed" writes each coercion and pair with its type,
     (↑X : T) and ((A, B) : T); mode "unshared" names no repeated term ("Let K = …"); mode "numerals" writes each
-    numeral of another type than ℕ with its type, (1 : T); mode "binders" writes the type of every λ's variable;
+    numeral of another type than ℕ with its type, (1 : T), with "few" only the first of each arithmetic
+    expression, (1 : T) / 3, and with "fewer" none in an expression that has a variable as an operand, 2 · x; mode
+    "binders" writes the type of every λ's variable;
     mode "implicit" also shows the implicit arguments of other libraries' constants that Lean cannot recover, and
     writes a partial application that leaves one to missing arguments as a λ with typed variables."""
     return {r["declaration"]: set(r["mode"].split()) for r in runner.table("Fallbacks.tsv") if r["page"] == key}
@@ -1083,7 +1109,12 @@ def main():
             q["controls"] = []
             bodies_c = dict((t[0], t[1]) for t in saved_sections(q["path"])) if items else {}
             for decl in dict.fromkeys(c["declaration"] for c in items):   # in table order
-                [rc] = [r for r in q["readings"] if r["entry"].name == decl]
+                found = [r for r in q["readings"] if r["entry"].name == decl]
+                if not found:
+                    why = next((str(m[1]) for m in q["missing"] if m[0].name == decl), "not on the page")
+                    raise ValueError(f"Tables/Controls.tsv: {decl} has a negative control on page {q['key']}, but no "
+                                     f"reading ({why})")
+                [rc] = found
                 q["controls"].append((rc["entry"], control_prepare(rc["g"], rc["gname"], bodies_c[decl],
                                                                    [c for c in items if c["declaration"] == decl])))
         control_checks = [[(c["against"], term, True) for _, prepared in q["controls"] for c, _, _, term in prepared
@@ -1118,7 +1149,9 @@ def main():
                 recovered += count - len(failures)
                 for tree, parses in failures[:3]:  # say which tree came back wrong, and as what
                     print(f"{key} {r['entry'].name}: random tree {tree} parsed as {parses}", flush=True)
-            ok &= recovered == total
+            # The page is written only when all its checks pass: its readings, its random trees and its controls
+            # (v0.1 wrote it when its readings passed).
+            page_ok = recovered == total
             if q["controls"]:
                 results_c, outcomes = iter(control_results), []
                 for e_c, prepared in q["controls"]:
@@ -1126,7 +1159,7 @@ def main():
                     outcomes += control_finish(e_c, prepared, [next(results_c) for _ in range(n)], log)
                 negative = [x for c, _, x in outcomes if c["expected"] != "accepted"]
                 variant = [x for c, _, x in outcomes if c["expected"] == "accepted"]
-                ok &= all(negative) and all(variant)
+                page_ok &= all(negative) and all(variant)
                 if negative:
                     how = ("rejected by the kernel" if all(c["expected"] == "kernel mismatch" for c, *_ in outcomes
                                                            if c["expected"] != "accepted") else "rejected as expected")
@@ -1138,12 +1171,13 @@ def main():
                        "grammars (fixed seed) came back as the unique parse of their own English.\n")
             print(line, flush=True)
             summary.append(line)
-            ok &= len(good) == len(status)
-            if args.write and len(good) == len(status):
+            ok &= page_ok and len(good) == len(status)
+            if args.write and page_ok and len(good) == len(status):
                 target.parent.mkdir(exist_ok=True)
                 target.write_text(path.read_text())
             elif args.write:
-                print(f"{key}: not published, because some readings failed", flush=True)
+                print(f"{key}: not published, because " + ("some readings failed" if len(good) != len(status) else
+                                                           "random trees or controls failed"), flush=True)
         if args.page:
             raise SystemExit(0 if ok else "Verification of the edited page failed.")
         log.insert(1, "\n".join(f"- {s}" for s in summary) + "\n")

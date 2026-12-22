@@ -16,11 +16,11 @@ Let n ∈ ℕ with n ≤ d.
 
 Then S(n, *false*) ≤ 2 · L · M<sup>n</sup> and S(n, *true*) ≤ 2 · L · M<sup>n + 1</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/QuantitativeProfiles.lean#L12) · `OAI.Paper320.quantitative_profile_bounds`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/QuantitativeProfiles.lean#L12) · `OAI.Paper320.quantitative_profile_bounds`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

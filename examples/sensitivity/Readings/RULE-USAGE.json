@@ -1,5 +1,5 @@
 {
- "grammar_sha256": "7e42fefb9f2a229f14e76be31c5177e0d9c74b07358a48452fbfd34a41d4c9ab",
+ "grammar_sha256": "2aaee1975cc04bdacdc07eb2c797f39e31b4d74e6a5d1e9bafee635f309bb03d",
  "texts": [
   {
    "paper": "Basic",
@@ -3481,6 +3481,7 @@
    "part": "reading",
    "rules": [
     "Card",
+    "Choose",
     "Eq",
     "Finally",
     "LblApp",
@@ -6179,6 +6180,7 @@
    "rules": [
     "AssumeClassNoun",
     "Card",
+    "Choose",
     "Eq",
     "Finally",
     "Injective",
@@ -6212,6 +6214,7 @@
    "rules": [
     "AssumeClassNoun",
     "Card",
+    "Choose",
     "Finally",
     "LblApp",
     "Le",
@@ -6268,6 +6271,7 @@
    "rules": [
     "AssumeClassNoun",
     "Card",
+    "Choose",
     "Finally",
     "LblApp",
     "Le",
@@ -6445,13 +6449,14 @@
    "rules": [
     "Add",
     "And",
+    "As",
     "Claim",
     "Div",
     "ForallAtLeast",
     "InEq",
     "InLe",
-    "InLt",
     "LblOf",
+    "Lt",
     "Mul",
     "NumT",
     "Pow",
@@ -7277,6 +7282,7 @@
    "rules": [
     "Apply",
     "AssumeClassTwoNoun",
+    "Choose",
     "Div",
     "Eq",
     "Finally",
@@ -7312,6 +7318,7 @@
    "rules": [
     "Apply",
     "AssumeClassTwoNoun",
+    "Choose",
     "Div",
     "Finally",
     "LblApp",
@@ -7927,8 +7934,7 @@
     "Call",
     "Eq",
     "Finally",
-    "ForallOne",
-    "Imp",
+    "ForallWith",
     "Lam",
     "LblApp",
     "LblT",
@@ -7937,6 +7943,7 @@
     "MoreArgs",
     "Ne",
     "OneArg",
+    "OneCond",
     "Pair",
     "Reading",
     "Suppose",
@@ -10406,16 +10413,6 @@
     "lean": "∀ ( _ : ( ∀ x : ( I → Bool ) , ( ∀ ( _ : ( ( f x ) = Bool.true ) ) , ( ( OAI.Paper320.sensitivityAt f x ) ≤ S₁ ) ) ) ) , …"
    },
    {
-    "size": 28,
-    "paper": "OrSource",
-    "part": "reading",
-    "heading": "`sensitivityAt_orCopies_eq_of_unique`",
-    "name": "OAI.Paper320.sensitivityAt_orCopies_eq_of_unique",
-    "tree": "(Suppose (ForallOne v_189f40034be7 (TVar v_86be9a55762d) (Imp (Ne (V v_189f40034be7) (V v_de7d1b721a1e)) (Eq (Call v_252f10c83610 (OneArg (Lam v_ca978112ca1b (Call v_2d711642b726 (OneArg (Pair (V v_189f40034be7) (V v_ca978112ca1b))))))) (LblT l_c33b1b229b6e)))) SO)",
-    "eng": "Suppose that for every element j of K, if j ≠ i, then f((a ↦ x((j, a)))) = *false*. ¶ …",
-    "lean": "∀ ( _ : ( ∀ j : K , ( ∀ ( _ : ( j ≠ i ) ) , ( ( f ( fun a => ( x ( j , a ) ) ) ) = Bool.false ) ) ) ) , …"
-   },
-   {
     "size": 37,
     "paper": "Tournament",
     "part": "reading",
@@ -10434,6 +10431,16 @@
     "tree": "(Suppose (ForallOne v_8e35c2cd3bf6 (TFin (V v_aaa9402664f1)) (ForallOne v_2d711642b726 (TFun (TVar v_a83dd0ccbffe) TBool) (Imp (Eq (Call v_f67ab10ad4e4 (MoreArgs (V v_8e35c2cd3bf6) (OneArg (V v_2d711642b726)))) (V v_3e23e8160039)) (Le (LblApp l_262bebf2453c (MoreArgs (Call v_f67ab10ad4e4 (OneArg (V v_8e35c2cd3bf6))) (OneArg (V v_2d711642b726)))) (V v_df7e70e50215))))) SO)",
     "eng": "Suppose that for every q ∈ {0, …, h − 1}, for every function x from I to Bool, if F(q, x) = b, then *local sensitivity*(F(q), x) ≤ B. ¶ …",
     "lean": "∀ ( _ : ( ∀ q : ( Fin h ) , ( ∀ x : ( I → Bool ) , ( ∀ ( _ : ( ( F q x ) = b ) ) , ( ( OAI.Paper320.sensitivityAt ( F q ) x ) ≤ B ) ) ) ) ) , …"
+   },
+   {
+    "size": 40,
+    "paper": "HammingBase",
+    "part": "reading",
+    "heading": "`ballPredicate_sensitivityAt_zero_le`",
+    "name": "OAI.Paper320.ballPredicate_sensitivityAt_zero_le",
+    "tree": "(Suppose (ForallMany (MoreNames (RVar v_ca978112ca1b) (OneName (RVar v_3e23e8160039))) (TVar v_6b23c0d5f35d) (Imp (Ne (V v_ca978112ca1b) (V v_3e23e8160039)) (Lt (Mul (NumT n_d4735e3a265e) (Add (V v_8c2574892063) (NumT n_6b86b273ff34))) (LblApp l_5e997c7cf963 (MoreArgs (Call v_891ce66a0f78 (OneArg (V v_ca978112ca1b))) (OneArg (Call v_891ce66a0f78 (OneArg (V v_3e23e8160039))))))))) SO)",
+    "eng": "Suppose that for all elements a and b of C, if a ≠ b, then 2 · (R + 1) < *Hamming distance*(centers(a), centers(b)). ¶ …",
+    "lean": "∀ ( _ : ( ∀ ( a b : C ) , ( ∀ ( _ : ( a ≠ b ) ) , ( ( 2 * ( R + 1 ) ) < ( hammingDist ( centers a ) ( centers b ) ) ) ) ) ) , …"
    }
   ],
   "And": [
@@ -11228,14 +11235,14 @@
     "lean": "∀ ( i : ( Fin ( ( 2 * ( M ^ 2 ) ) + 1 ) ) ) , …"
    },
    {
-    "size": 16,
-    "paper": "ScalarBounds",
+    "size": 13,
+    "paper": "LabelingProbability",
     "part": "reading",
-    "heading": "`coupled_profiles_bound`",
-    "name": "OAI.Paper320.coupled_profiles_bound",
-    "tree": "(Suppose (Le (Mul (V v_0f072b4daf81) (Pow (NumT n_4e07408562be) (Add (V v_18ac3e7343f0) (NumT n_6b86b273ff34)))) (NumT n_d4735e3a265e)) SO)",
-    "eng": "Suppose that ε · 3<sup>d + 1</sup> ≤ 2. ¶ …",
-    "lean": "∀ ( _ : ( ( ε * ( 3 ^ ( d + 1 ) ) ) ≤ 2 ) ) , …"
+    "heading": "`badLabelings_probability_le`",
+    "name": "OAI.Paper320.Tournament.badLabelings_probability_le",
+    "tree": "(Suppose (Le (Choose (V v_1b16b1df538b) (NumT n_d4735e3a265e)) (Mul (V v_8254c329a928) (V v_8254c329a928))) SO)",
+    "eng": "Suppose that (n choose 2) ≤ k · k. ¶ …",
+    "lean": "∀ ( _ : ( ( Nat.choose n 2 ) ≤ ( k * k ) ) ) , …"
    }
   ],
   "Pow": [
@@ -11646,14 +11653,14 @@
     "lean": "( ( ( ∑ j ∈ ( Finset.range n ) , ( ( 3 ^ j ) - 1 ) ) : ℝ ) = ( ( ( ( ( 3 ^ n ) - 1 ) / 2 ) - n ) : ℝ ) )"
    },
    {
-    "size": 96,
+    "size": 97,
     "paper": "LabelingEstimate",
     "part": "reading",
     "heading": "`labeling_source_estimate`",
     "name": "OAI.Paper320.labeling_source_estimate",
-    "tree": "(Claim (ForallAtLeast v_08f271887ce9 (NumT n_4e07408562be) (And (InLe TReal (Div (Pow (Add (Mul (NumT n_d4735e3a265e) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_6b86b273ff34)) (NumT n_b17ef6d19c7a)) (Pow (LblOf l_3826dcd1dee7 (Sqrt (V v_08f271887ce9))) (NumT n_5ef6fdf32513))) (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513)))) (And (InEq TReal (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513))) (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (V v_08f271887ce9) (NumT n_f5ca38f748a1)))) (InLt TReal (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (V v_08f271887ce9) (NumT n_f5ca38f748a1))) (NumT n_6b86b273ff34))))))",
-    "eng": "For every M ≥ 3, (in ℝ, (2 · M<sup>2</sup> + 1)<sup>16</sup> / (the *ceiling* of √M)<sup>104</sup> ≤ (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup>) and (in ℝ, (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup> = 3<sup>16</sup> / M<sup>20</sup>) and in ℝ, 3<sup>16</sup> / M<sup>20</sup> < 1.",
-    "lean": "( ∀ ( M : ℕ ) , 3 ≤ M → ( ( ( ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) ^ 16 ) / ( ( Nat.ceil ( Real.sqrt M ) ) ^ 104 ) ) : ℝ ) ≤ ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) = ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) ) ∧ ( ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) < ( 1 : ℝ ) ) ) ) )"
+    "tree": "(Claim (ForallAtLeast v_08f271887ce9 (NumT n_4e07408562be) (And (InLe TReal (Div (Pow (Add (Mul (NumT n_d4735e3a265e) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_6b86b273ff34)) (NumT n_b17ef6d19c7a)) (Pow (LblOf l_3826dcd1dee7 (Sqrt (V v_08f271887ce9))) (NumT n_5ef6fdf32513))) (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513)))) (And (InEq TReal (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513))) (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (V v_08f271887ce9) (NumT n_f5ca38f748a1)))) (Lt (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (As (V v_08f271887ce9) TReal) (NumT n_f5ca38f748a1))) (NumT n_6b86b273ff34))))))",
+    "eng": "For every M ≥ 3, (in ℝ, (2 · M<sup>2</sup> + 1)<sup>16</sup> / (the *ceiling* of √M)<sup>104</sup> ≤ (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup>) and (in ℝ, (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup> = 3<sup>16</sup> / M<sup>20</sup>) and 3<sup>16</sup> / (M : ℝ)<sup>20</sup> < 1.",
+    "lean": "( ∀ ( M : ℕ ) , 3 ≤ M → ( ( ( ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) ^ 16 ) / ( ( Nat.ceil ( Real.sqrt M ) ) ^ 104 ) ) : ℝ ) ≤ ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) = ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) ) ∧ ( ( ( 3 ^ 16 ) / ( ( M : ℝ ) ^ 20 ) ) < 1 ) ) ) )"
    }
   ],
   "PairFst": [
@@ -12644,6 +12651,58 @@
     "lean": "( ( Finset.card ( Finset.filter ( fun ( f : ( α → β ) ) => ( ∀ i ∈ s , ( ( f i ) = ( v i ) ) ) ) Finset.univ ) ) = ( ( Fintype.card β ) ^ ( IRStatement.natSub ( Fintype.card α ) ( Finset.card s ) ) ) )"
    }
   ],
+  "Choose": [
+   {
+    "size": 13,
+    "paper": "LabelingProbability",
+    "part": "reading",
+    "heading": "`badLabelings_probability_le`",
+    "name": "OAI.Paper320.Tournament.badLabelings_probability_le",
+    "tree": "(Suppose (Le (Choose (V v_1b16b1df538b) (NumT n_d4735e3a265e)) (Mul (V v_8254c329a928) (V v_8254c329a928))) SO)",
+    "eng": "Suppose that (n choose 2) ≤ k · k. ¶ …",
+    "lean": "∀ ( _ : ( ( Nat.choose n 2 ) ≤ ( k * k ) ) ) , …"
+   },
+   {
+    "size": 18,
+    "paper": "TournamentCounts",
+    "part": "reading",
+    "heading": "`card_internalEdges`",
+    "name": "OAI.Paper320.Tournament.card_internalEdges",
+    "tree": "(Then (Finally (Eq (Card (LblApp l_69b18c1cea68 (MoreArgs (V v_e632b7095b0b) (OneArg (V v_a83dd0ccbffe))))) (Choose (Card (V v_a83dd0ccbffe)) (NumT n_d4735e3a265e)))))",
+    "eng": "Then #*internal edge set*(T, I) = (#I choose 2).",
+    "lean": "( ( Finset.card ( OAI.Paper320.Tournament.internalEdges T I ) ) = ( Nat.choose ( Finset.card I ) 2 ) )"
+   },
+   {
+    "size": 29,
+    "paper": "LabelingEvents",
+    "part": "reading",
+    "heading": "`card_labelingEvent_le`",
+    "name": "OAI.Paper320.Tournament.card_labelingEvent_le",
+    "tree": "(Then (Finally (Le (Card (LblApp l_76a23cfeb765 (MoreArgs (V v_e632b7095b0b) (MoreArgs (V v_4c94485e0c21) (OneArg (V v_62c66a7a5dd7)))))) (Pow (V v_454349e422f0) (NatSub (Mul (V v_8254c329a928) (V v_8254c329a928)) (Choose (V v_1b16b1df538b) (NumT n_d4735e3a265e)))))))",
+    "eng": "Then #*labeling event*(T, v, m) ≤ r<sup>(k · k − (n choose 2))₊</sup>.",
+    "lean": "( ( Finset.card ( OAI.Paper320.Tournament.labelingEvent T v m ) ) ≤ ( r ^ ( IRStatement.natSub ( k * k ) ( Nat.choose n 2 ) ) ) )"
+   },
+   {
+    "size": 29,
+    "paper": "LabelingEvents",
+    "part": "reading",
+    "heading": "`card_labelingEvent`",
+    "name": "OAI.Paper320.Tournament.card_labelingEvent",
+    "tree": "(Then (Finally (Eq (Card (LblApp l_76a23cfeb765 (MoreArgs (V v_e632b7095b0b) (MoreArgs (V v_4c94485e0c21) (OneArg (V v_62c66a7a5dd7)))))) (Pow (V v_454349e422f0) (NatSub (Mul (V v_8254c329a928) (V v_8254c329a928)) (Choose (V v_1b16b1df538b) (NumT n_d4735e3a265e)))))))",
+    "eng": "Then #*labeling event*(T, v, m) = r<sup>(k · k − (n choose 2))₊</sup>.",
+    "lean": "( ( Finset.card ( OAI.Paper320.Tournament.labelingEvent T v m ) ) = ( r ^ ( IRStatement.natSub ( k * k ) ( Nat.choose n 2 ) ) ) )"
+   },
+   {
+    "size": 48,
+    "paper": "LabelingProbability",
+    "part": "reading",
+    "heading": "`labelingEvent_probability`",
+    "name": "OAI.Paper320.Tournament.labelingEvent_probability",
+    "tree": "(Then (Finally (Eq (LblOf l_455ead1b1189 (Apply (LblApp l_f9565b9f60cc (OneArg (LblApp l_6bc784e4f1b1 (OneTyArg (TFun (TProd (TFin (V v_8254c329a928)) (TFin (V v_8254c329a928))) (TFin (V v_454349e422f0))))))) (OneArg (LblOf l_ebdfb87d3ef5 (LblApp l_76a23cfeb765 (MoreArgs (V v_e632b7095b0b) (MoreArgs (V v_4c94485e0c21) (OneArg (V v_62c66a7a5dd7))))))))) (Div (NumT n_6b86b273ff34) (Pow (V v_454349e422f0) (Choose (V v_1b16b1df538b) (NumT n_d4735e3a265e)))))))",
+    "eng": "Then the *real value* of *outer measure*(*uniform distribution*(the type (({0, …, k − 1} × {0, …, k − 1}) → {0, …, r − 1})))(the *underlying set* of *labeling event*(T, v, m)) = 1 / r<sup>(n choose 2)</sup>.",
+    "lean": "( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( ( ( Fin k ) × ( Fin k ) ) → ( Fin r ) ) ) ) ( SetLike.coe ( OAI.Paper320.Tournament.labelingEvent T v m ) ) ) ) = ( 1 / ( r ^ ( Nat.choose n 2 ) ) ) )"
+   }
+  ],
   "AndFour": [
    {
     "size": 95,
@@ -12682,7 +12741,7 @@
     "heading": "`divided_profiles_step`",
     "name": "OAI.Paper320.divided_profiles_step",
     "tree": "(Then (Finally (AndFour (Le (Div (V v_168ce3024af6) (Pow (V v_08f271887ce9) (Add (V v_1b16b1df538b) (NumT n_d4735e3a265e)))) (Mul (Add (NumT n_6b86b273ff34) (Div (V v_454349e422f0) (V v_08f271887ce9))) (V v_8ce86a6ae65d))) (Le (Div (V v_d91d136617a0) (Pow (V v_08f271887ce9) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34)))) (Add (Mul (Add (NumT n_6b86b273ff34) (Div (NumT n_b17ef6d19c7a) (V v_08f271887ce9))) (V v_8ce86a6ae65d)) (Mul (NumT n_4e07408562be) (V v_86be9a55762d)))) (Le (Div (V v_9a52f9f44d5b) (Pow (V v_08f271887ce9) (Add (V v_1b16b1df538b) (NumT n_d4735e3a265e)))) (Add (Mul (Div (V v_454349e422f0) (V v_08f271887ce9)) (V v_8ce86a6ae65d)) (V v_86be9a55762d))) (Le (Div (V v_4931b54f41ec) (Pow (V v_08f271887ce9) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34)))) (Add (Mul (Div (NumT n_b17ef6d19c7a) (V v_08f271887ce9)) (V v_8ce86a6ae65d)) (Mul (NumT n_4e07408562be) (V v_86be9a55762d)))))))",
-    "eng": "Then s₁' / M<sup>n + 2</sup> ≤ (1 + (r / M)) · N, s₀' / M<sup>n + 1</sup> ≤ (1 + (16 / M)) · N + 3 · K, j₁' / M<sup>n + 2</sup> ≤ (r / M) · N + K and j₀' / M<sup>n + 1</sup> ≤ (16 / M) · N + 3 · K.",
+    "eng": "Then s₁' / M<sup>n + 2</sup> ≤ (1 + r / M) · N, s₀' / M<sup>n + 1</sup> ≤ (1 + 16 / M) · N + 3 · K, j₁' / M<sup>n + 2</sup> ≤ (r / M) · N + K and j₀' / M<sup>n + 1</sup> ≤ (16 / M) · N + 3 · K.",
     "lean": "( ( ( ( s₁' / ( M ^ ( n + 2 ) ) ) ≤ ( ( 1 + ( r / M ) ) * N ) ) ) ∧ ( ( ( s₀' / ( M ^ ( n + 1 ) ) ) ≤ ( ( ( 1 + ( 16 / M ) ) * N ) + ( 3 * K ) ) ) ) ∧ ( ( ( j₁' / ( M ^ ( n + 2 ) ) ) ≤ ( ( ( r / M ) * N ) + K ) ) ) ∧ ( ( ( j₀' / ( M ^ ( n + 1 ) ) ) ≤ ( ( ( 16 / M ) * N ) + ( 3 * K ) ) ) ) )"
    }
   ],
@@ -12720,23 +12779,23 @@
     "lean": "let Q := ( OAI.Paper320.towerFamily ( OAI.Paper320.RegularTournament.toTournament T ) ( OAI.Paper320.GoodLabeling.label A ) base n ( IRStatement.natSub D n ) ) ; …"
    },
    {
-    "size": 32,
+    "size": 29,
     "paper": "LabelingEvents",
     "part": "reading",
     "heading": "`card_labelingEvent_le`",
     "name": "OAI.Paper320.Tournament.card_labelingEvent_le",
-    "tree": "(Then (Finally (Le (Card (LblApp l_76a23cfeb765 (MoreArgs (V v_e632b7095b0b) (MoreArgs (V v_4c94485e0c21) (OneArg (V v_62c66a7a5dd7)))))) (Pow (V v_454349e422f0) (NatSub (Mul (V v_8254c329a928) (V v_8254c329a928)) (LblApp l_d1dd0089325a (MoreArgs (V v_1b16b1df538b) (OneArg (NumT n_d4735e3a265e)))))))))",
-    "eng": "Then #*labeling event*(T, v, m) ≤ r<sup>((k · k) − *binomial coefficient*(n, 2))₊</sup>.",
+    "tree": "(Then (Finally (Le (Card (LblApp l_76a23cfeb765 (MoreArgs (V v_e632b7095b0b) (MoreArgs (V v_4c94485e0c21) (OneArg (V v_62c66a7a5dd7)))))) (Pow (V v_454349e422f0) (NatSub (Mul (V v_8254c329a928) (V v_8254c329a928)) (Choose (V v_1b16b1df538b) (NumT n_d4735e3a265e)))))))",
+    "eng": "Then #*labeling event*(T, v, m) ≤ r<sup>(k · k − (n choose 2))₊</sup>.",
     "lean": "( ( Finset.card ( OAI.Paper320.Tournament.labelingEvent T v m ) ) ≤ ( r ^ ( IRStatement.natSub ( k * k ) ( Nat.choose n 2 ) ) ) )"
    },
    {
-    "size": 32,
+    "size": 29,
     "paper": "LabelingEvents",
     "part": "reading",
     "heading": "`card_labelingEvent`",
     "name": "OAI.Paper320.Tournament.card_labelingEvent",
-    "tree": "(Then (Finally (Eq (Card (LblApp l_76a23cfeb765 (MoreArgs (V v_e632b7095b0b) (MoreArgs (V v_4c94485e0c21) (OneArg (V v_62c66a7a5dd7)))))) (Pow (V v_454349e422f0) (NatSub (Mul (V v_8254c329a928) (V v_8254c329a928)) (LblApp l_d1dd0089325a (MoreArgs (V v_1b16b1df538b) (OneArg (NumT n_d4735e3a265e)))))))))",
-    "eng": "Then #*labeling event*(T, v, m) = r<sup>((k · k) − *binomial coefficient*(n, 2))₊</sup>.",
+    "tree": "(Then (Finally (Eq (Card (LblApp l_76a23cfeb765 (MoreArgs (V v_e632b7095b0b) (MoreArgs (V v_4c94485e0c21) (OneArg (V v_62c66a7a5dd7)))))) (Pow (V v_454349e422f0) (NatSub (Mul (V v_8254c329a928) (V v_8254c329a928)) (Choose (V v_1b16b1df538b) (NumT n_d4735e3a265e)))))))",
+    "eng": "Then #*labeling event*(T, v, m) = r<sup>(k · k − (n choose 2))₊</sup>.",
     "lean": "( ( Finset.card ( OAI.Paper320.Tournament.labelingEvent T v m ) ) = ( r ^ ( IRStatement.natSub ( k * k ) ( Nat.choose n 2 ) ) ) )"
    },
    {
@@ -12756,7 +12815,7 @@
     "heading": "`construction_profiles`",
     "name": "OAI.Paper320.construction_profiles",
     "tree": "(Define v_86be9a55762d (LblApp l_a6bc8fecd681 (MoreArgs (LblOf l_54100688e30e (V v_e632b7095b0b)) (MoreArgs (LblOf l_28ab2d374298 (V v_559aead08264)) (MoreArgs (LblApp l_2f8dac940597 (MoreArgs (V v_18ac3e7343f0) (OneArg (V v_08f271887ce9)))) (MoreArgs (V v_1b16b1df538b) (OneArg (NatSub (Add (V v_18ac3e7343f0) (NumT n_6b86b273ff34)) (V v_1b16b1df538b)))))))) SO)",
-    "eng": "Let K = *tower family*(the *underlying tournament* of T, the *labeling map* of A, *base family*(d, M), n, ((d + 1) − n)₊). …",
+    "eng": "Let K = *tower family*(the *underlying tournament* of T, the *labeling map* of A, *base family*(d, M), n, (d + 1 − n)₊). …",
     "lean": "let K := ( OAI.Paper320.towerFamily ( OAI.Paper320.RegularTournament.toTournament T ) ( OAI.Paper320.GoodLabeling.label A ) ( OAI.Paper320.constructionBase d M ) n ( IRStatement.natSub ( d + 1 ) n ) ) ; …"
    },
    {
@@ -13056,14 +13115,14 @@
     "lean": "( ∀ ( M : ℕ ) , 3 ≤ M → ( 120 ≤ ( ( ( 2 * ( M ^ 2 ) ) + 1 ) * ( ( 2 * ( M ^ 2 ) ) + 1 ) ) ) )"
    },
    {
-    "size": 96,
+    "size": 97,
     "paper": "LabelingEstimate",
     "part": "reading",
     "heading": "`labeling_source_estimate`",
     "name": "OAI.Paper320.labeling_source_estimate",
-    "tree": "(Claim (ForallAtLeast v_08f271887ce9 (NumT n_4e07408562be) (And (InLe TReal (Div (Pow (Add (Mul (NumT n_d4735e3a265e) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_6b86b273ff34)) (NumT n_b17ef6d19c7a)) (Pow (LblOf l_3826dcd1dee7 (Sqrt (V v_08f271887ce9))) (NumT n_5ef6fdf32513))) (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513)))) (And (InEq TReal (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513))) (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (V v_08f271887ce9) (NumT n_f5ca38f748a1)))) (InLt TReal (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (V v_08f271887ce9) (NumT n_f5ca38f748a1))) (NumT n_6b86b273ff34))))))",
-    "eng": "For every M ≥ 3, (in ℝ, (2 · M<sup>2</sup> + 1)<sup>16</sup> / (the *ceiling* of √M)<sup>104</sup> ≤ (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup>) and (in ℝ, (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup> = 3<sup>16</sup> / M<sup>20</sup>) and in ℝ, 3<sup>16</sup> / M<sup>20</sup> < 1.",
-    "lean": "( ∀ ( M : ℕ ) , 3 ≤ M → ( ( ( ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) ^ 16 ) / ( ( Nat.ceil ( Real.sqrt M ) ) ^ 104 ) ) : ℝ ) ≤ ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) = ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) ) ∧ ( ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) < ( 1 : ℝ ) ) ) ) )"
+    "tree": "(Claim (ForallAtLeast v_08f271887ce9 (NumT n_4e07408562be) (And (InLe TReal (Div (Pow (Add (Mul (NumT n_d4735e3a265e) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_6b86b273ff34)) (NumT n_b17ef6d19c7a)) (Pow (LblOf l_3826dcd1dee7 (Sqrt (V v_08f271887ce9))) (NumT n_5ef6fdf32513))) (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513)))) (And (InEq TReal (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513))) (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (V v_08f271887ce9) (NumT n_f5ca38f748a1)))) (Lt (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (As (V v_08f271887ce9) TReal) (NumT n_f5ca38f748a1))) (NumT n_6b86b273ff34))))))",
+    "eng": "For every M ≥ 3, (in ℝ, (2 · M<sup>2</sup> + 1)<sup>16</sup> / (the *ceiling* of √M)<sup>104</sup> ≤ (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup>) and (in ℝ, (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup> = 3<sup>16</sup> / M<sup>20</sup>) and 3<sup>16</sup> / (M : ℝ)<sup>20</sup> < 1.",
+    "lean": "( ∀ ( M : ℕ ) , 3 ≤ M → ( ( ( ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) ^ 16 ) / ( ( Nat.ceil ( Real.sqrt M ) ) ^ 104 ) ) : ℝ ) ≤ ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) = ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) ) ∧ ( ( ( 3 ^ 16 ) / ( ( M : ℝ ) ^ 20 ) ) < 1 ) ) ) )"
    }
   ],
   "InLt": [
@@ -13096,16 +13155,38 @@
     "tree": "(Then (Finally (And (InLe TReal (Mul (V v_0f072b4daf81) (Minus (Mul (Div (NumT n_4e07408562be) (NumT n_d4735e3a265e)) (Minus (Pow (NumT n_4e07408562be) (V v_1b16b1df538b)) (NumT n_6b86b273ff34))) (V v_1b16b1df538b))) (Div (Minus (Minus (Pow (NumT n_4e07408562be) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34))) (NumT n_4e07408562be)) (Mul (NumT n_d4735e3a265e) (V v_1b16b1df538b))) (Pow (NumT n_4e07408562be) (Add (V v_18ac3e7343f0) (NumT n_6b86b273ff34))))) (InLt TReal (Div (Minus (Minus (Pow (NumT n_4e07408562be) (Add (V v_1b16b1df538b) (NumT n_6b86b273ff34))) (NumT n_4e07408562be)) (Mul (NumT n_d4735e3a265e) (V v_1b16b1df538b))) (Pow (NumT n_4e07408562be) (Add (V v_18ac3e7343f0) (NumT n_6b86b273ff34)))) (NumT n_6b86b273ff34)))))",
     "eng": "Then (in ℝ, ε · ((3 / 2) · (3<sup>n</sup> − 1) − n) ≤ (3<sup>n + 1</sup> − 3 − 2 · n) / 3<sup>d + 1</sup>) and in ℝ, (3<sup>n + 1</sup> − 3 − 2 · n) / 3<sup>d + 1</sup> < 1.",
     "lean": "( ( ( ( ε * ( ( ( 3 / 2 ) * ( ( 3 ^ n ) - 1 ) ) - n ) ) : ℝ ) ≤ ( ( ( ( ( 3 ^ ( n + 1 ) ) - 3 ) - ( 2 * n ) ) / ( 3 ^ ( d + 1 ) ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 ^ ( n + 1 ) ) - 3 ) - ( 2 * n ) ) / ( 3 ^ ( d + 1 ) ) ) : ℝ ) < ( 1 : ℝ ) ) )"
+   }
+  ],
+  "As": [
+   {
+    "size": 18,
+    "paper": "PowerAmplification",
+    "part": "reading",
+    "heading": "`power_amplification`",
+    "name": "OAI.Paper320.power_amplification",
+    "tree": "(Define v_3e32da9648c7 (Div (LblApp l_170d95c6ce02 (OneArg (As (V v_df7e70e50215) TReal))) (LblApp l_170d95c6ce02 (OneArg (As (V v_559aead08264) TReal)))) SO)",
+    "eng": "Let α = *log*((B : ℝ)) / *log*((A : ℝ)). …",
+    "lean": "let α := ( ( Real.log ( B : ℝ ) ) / ( Real.log ( A : ℝ ) ) ) ; …"
    },
    {
-    "size": 96,
+    "size": 34,
+    "paper": "HammingSource",
+    "part": "reading",
+    "heading": "`nearestDistance_flip_abs_le_one`",
+    "name": "OAI.Paper320.nearestDistance_flip_abs_le_one",
+    "tree": "(Then (Finally (Le (Abs (Minus (As (LblApp l_53e658accfad (MoreArgs (V v_891ce66a0f78) (OneArg (V v_2d711642b726)))) TInt) (As (LblApp l_53e658accfad (MoreArgs (V v_891ce66a0f78) (OneArg (LblApp l_671f794e60f7 (MoreArgs (V v_2d711642b726) (OneArg (SingletonT (V v_de7d1b721a1e)))))))) TInt))) (NumT n_6b86b273ff34))))",
+    "eng": "Then \\|(*distance to nearest center*(centers, x) : ℤ) − (*distance to nearest center*(centers, *flip*(x, {i})) : ℤ)\\| ≤ 1.",
+    "lean": "( ( abs ( ( ( OAI.Paper320.nearestDistance centers x ) : ℤ ) - ( ( OAI.Paper320.nearestDistance centers ( OAI.Paper320.flip x ( { i } ) ) ) : ℤ ) ) ) ≤ 1 )"
+   },
+   {
+    "size": 97,
     "paper": "LabelingEstimate",
     "part": "reading",
     "heading": "`labeling_source_estimate`",
     "name": "OAI.Paper320.labeling_source_estimate",
-    "tree": "(Claim (ForallAtLeast v_08f271887ce9 (NumT n_4e07408562be) (And (InLe TReal (Div (Pow (Add (Mul (NumT n_d4735e3a265e) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_6b86b273ff34)) (NumT n_b17ef6d19c7a)) (Pow (LblOf l_3826dcd1dee7 (Sqrt (V v_08f271887ce9))) (NumT n_5ef6fdf32513))) (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513)))) (And (InEq TReal (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513))) (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (V v_08f271887ce9) (NumT n_f5ca38f748a1)))) (InLt TReal (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (V v_08f271887ce9) (NumT n_f5ca38f748a1))) (NumT n_6b86b273ff34))))))",
-    "eng": "For every M ≥ 3, (in ℝ, (2 · M<sup>2</sup> + 1)<sup>16</sup> / (the *ceiling* of √M)<sup>104</sup> ≤ (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup>) and (in ℝ, (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup> = 3<sup>16</sup> / M<sup>20</sup>) and in ℝ, 3<sup>16</sup> / M<sup>20</sup> < 1.",
-    "lean": "( ∀ ( M : ℕ ) , 3 ≤ M → ( ( ( ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) ^ 16 ) / ( ( Nat.ceil ( Real.sqrt M ) ) ^ 104 ) ) : ℝ ) ≤ ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) = ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) ) ∧ ( ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) < ( 1 : ℝ ) ) ) ) )"
+    "tree": "(Claim (ForallAtLeast v_08f271887ce9 (NumT n_4e07408562be) (And (InLe TReal (Div (Pow (Add (Mul (NumT n_d4735e3a265e) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_6b86b273ff34)) (NumT n_b17ef6d19c7a)) (Pow (LblOf l_3826dcd1dee7 (Sqrt (V v_08f271887ce9))) (NumT n_5ef6fdf32513))) (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513)))) (And (InEq TReal (Div (Pow (Mul (NumT n_4e07408562be) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))) (NumT n_b17ef6d19c7a)) (Pow (Sqrt (V v_08f271887ce9)) (NumT n_5ef6fdf32513))) (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (V v_08f271887ce9) (NumT n_f5ca38f748a1)))) (Lt (Div (Pow (NumT n_4e07408562be) (NumT n_b17ef6d19c7a)) (Pow (As (V v_08f271887ce9) TReal) (NumT n_f5ca38f748a1))) (NumT n_6b86b273ff34))))))",
+    "eng": "For every M ≥ 3, (in ℝ, (2 · M<sup>2</sup> + 1)<sup>16</sup> / (the *ceiling* of √M)<sup>104</sup> ≤ (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup>) and (in ℝ, (3 · M<sup>2</sup>)<sup>16</sup> / √M<sup>104</sup> = 3<sup>16</sup> / M<sup>20</sup>) and 3<sup>16</sup> / (M : ℝ)<sup>20</sup> < 1.",
+    "lean": "( ∀ ( M : ℕ ) , 3 ≤ M → ( ( ( ( ( ( ( 2 * ( M ^ 2 ) ) + 1 ) ^ 16 ) / ( ( Nat.ceil ( Real.sqrt M ) ) ^ 104 ) ) : ℝ ) ≤ ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) ) ∧ ( ( ( ( ( ( 3 * ( M ^ 2 ) ) ^ 16 ) / ( ( Real.sqrt M ) ^ 104 ) ) : ℝ ) = ( ( ( 3 ^ 16 ) / ( M ^ 20 ) ) : ℝ ) ) ∧ ( ( ( 3 ^ 16 ) / ( ( M : ℝ ) ^ 20 ) ) < 1 ) ) ) )"
    }
   ],
   "FactNamed": [
@@ -13270,28 +13351,6 @@
     "lean": "( ( abs ( ( ( OAI.Paper320.nearestDistance centers x ) : ℤ ) - ( ( OAI.Paper320.nearestDistance centers ( OAI.Paper320.flip x ( { i } ) ) ) : ℤ ) ) ) ≤ 1 )"
    }
   ],
-  "As": [
-   {
-    "size": 18,
-    "paper": "PowerAmplification",
-    "part": "reading",
-    "heading": "`power_amplification`",
-    "name": "OAI.Paper320.power_amplification",
-    "tree": "(Define v_3e32da9648c7 (Div (LblApp l_170d95c6ce02 (OneArg (As (V v_df7e70e50215) TReal))) (LblApp l_170d95c6ce02 (OneArg (As (V v_559aead08264) TReal)))) SO)",
-    "eng": "Let α = *log*((B : ℝ)) / *log*((A : ℝ)). …",
-    "lean": "let α := ( ( Real.log ( B : ℝ ) ) / ( Real.log ( A : ℝ ) ) ) ; …"
-   },
-   {
-    "size": 34,
-    "paper": "HammingSource",
-    "part": "reading",
-    "heading": "`nearestDistance_flip_abs_le_one`",
-    "name": "OAI.Paper320.nearestDistance_flip_abs_le_one",
-    "tree": "(Then (Finally (Le (Abs (Minus (As (LblApp l_53e658accfad (MoreArgs (V v_891ce66a0f78) (OneArg (V v_2d711642b726)))) TInt) (As (LblApp l_53e658accfad (MoreArgs (V v_891ce66a0f78) (OneArg (LblApp l_671f794e60f7 (MoreArgs (V v_2d711642b726) (OneArg (SingletonT (V v_de7d1b721a1e)))))))) TInt))) (NumT n_6b86b273ff34))))",
-    "eng": "Then \\|(*distance to nearest center*(centers, x) : ℤ) − (*distance to nearest center*(centers, *flip*(x, {i})) : ℤ)\\| ≤ 1.",
-    "lean": "( ( abs ( ( ( OAI.Paper320.nearestDistance centers x ) : ℤ ) - ( ( OAI.Paper320.nearestDistance centers ( OAI.Paper320.flip x ( { i } ) ) ) : ℤ ) ) ) ≤ 1 )"
-   }
-  ],
   "TInt": [
    {
     "size": 34,
@@ -13316,6 +13375,16 @@
     "lean": "( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( ( ( Fin k ) × ( Fin k ) ) → ( Fin r ) ) ) ) ( SetLike.coe ( OAI.Paper320.Tournament.badLabelings T 16 r ) ) ) ) ≤ ( ( k ^ 16 ) / ( r ^ 104 ) ) )"
    },
    {
+    "size": 48,
+    "paper": "LabelingProbability",
+    "part": "reading",
+    "heading": "`labelingEvent_probability`",
+    "name": "OAI.Paper320.Tournament.labelingEvent_probability",
+    "tree": "(Then (Finally (Eq (LblOf l_455ead1b1189 (Apply (LblApp l_f9565b9f60cc (OneArg (LblApp l_6bc784e4f1b1 (OneTyArg (TFun (TProd (TFin (V v_8254c329a928)) (TFin (V v_8254c329a928))) (TFin (V v_454349e422f0))))))) (OneArg (LblOf l_ebdfb87d3ef5 (LblApp l_76a23cfeb765 (MoreArgs (V v_e632b7095b0b) (MoreArgs (V v_4c94485e0c21) (OneArg (V v_62c66a7a5dd7))))))))) (Div (NumT n_6b86b273ff34) (Pow (V v_454349e422f0) (Choose (V v_1b16b1df538b) (NumT n_d4735e3a265e)))))))",
+    "eng": "Then the *real value* of *outer measure*(*uniform distribution*(the type (({0, …, k − 1} × {0, …, k − 1}) → {0, …, r − 1})))(the *underlying set* of *labeling event*(T, v, m)) = 1 / r<sup>(n choose 2)</sup>.",
+    "lean": "( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( ( ( Fin k ) × ( Fin k ) ) → ( Fin r ) ) ) ) ( SetLike.coe ( OAI.Paper320.Tournament.labelingEvent T v m ) ) ) ) = ( 1 / ( r ^ ( Nat.choose n 2 ) ) ) )"
+   },
+   {
     "size": 50,
     "paper": "UniformCoordinates",
     "part": "reading",
@@ -13324,16 +13393,6 @@
     "tree": "(Then (Finally (Eq (LblOf l_455ead1b1189 (Apply (LblApp l_f9565b9f60cc (OneArg (LblApp l_6bc784e4f1b1 (OneTyArg (TFun (TVar v_3e32da9648c7) (TVar v_2245c1c8daf7)))))) (OneArg (SetOfTy v_252f10c83610 (TFun (TVar v_3e32da9648c7) (TVar v_2245c1c8daf7)) (ForallIn v_de7d1b721a1e (V v_043a718774c5) (Eq (Call v_252f10c83610 (OneArg (V v_de7d1b721a1e))) (Call v_4c94485e0c21 (OneArg (V v_de7d1b721a1e))))))))) (Div (NumT n_6b86b273ff34) (Pow (FintypeCard (TVar v_2245c1c8daf7)) (Card (V v_043a718774c5)))))))",
     "eng": "Then the *real value* of *outer measure*(*uniform distribution*(the type (α → β)))((the set of functions f from α to β such that f(i) = v(i) for every i ∈ s)) = 1 / (the number of elements of β)<sup>#s</sup>.",
     "lean": "( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( α → β ) ) ) { f : ( α → β ) \\| ( ∀ i ∈ s , ( ( f i ) = ( v i ) ) ) } ) ) = ( 1 / ( ( Fintype.card β ) ^ ( Finset.card s ) ) ) )"
-   },
-   {
-    "size": 51,
-    "paper": "LabelingProbability",
-    "part": "reading",
-    "heading": "`bad_source_probability_lt_one`",
-    "name": "OAI.Paper320.Tournament.bad_source_probability_lt_one",
-    "tree": "(Then (Finally (Lt (LblOf l_455ead1b1189 (Apply (LblApp l_f9565b9f60cc (OneArg (LblApp l_6bc784e4f1b1 (OneTyArg (TFun (TProd (TFinUpTo (Mul (NumT n_d4735e3a265e) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e)))) (TFinUpTo (Mul (NumT n_d4735e3a265e) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))))) (TFin (V v_454349e422f0))))))) (OneArg (LblOf l_ebdfb87d3ef5 (LblApp l_da8c8f27f552 (MoreArgs (V v_8de0b3c47f11) (MoreArgs (NumT n_b17ef6d19c7a) (OneArg (V v_454349e422f0))))))))) (NumT n_6b86b273ff34))))",
-    "eng": "Then the *real value* of *outer measure*(*uniform distribution*(the type (({0, …, (2 · M<sup>2</sup>)} × {0, …, (2 · M<sup>2</sup>)}) → {0, …, r − 1})))(the *underlying set* of *union of labeling events*(S, 16, r)) < 1.",
-    "lean": "( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( ( ( Fin ( ( 2 * ( M ^ 2 ) ) + 1 ) ) × ( Fin ( ( 2 * ( M ^ 2 ) ) + 1 ) ) ) → ( Fin r ) ) ) ) ( SetLike.coe ( OAI.Paper320.Tournament.badLabelings S 16 r ) ) ) ) < 1 )"
    }
   ],
   "OneTyArg": [
@@ -13348,6 +13407,16 @@
     "lean": "( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( ( ( Fin k ) × ( Fin k ) ) → ( Fin r ) ) ) ) ( SetLike.coe ( OAI.Paper320.Tournament.badLabelings T 16 r ) ) ) ) ≤ ( ( k ^ 16 ) / ( r ^ 104 ) ) )"
    },
    {
+    "size": 48,
+    "paper": "LabelingProbability",
+    "part": "reading",
+    "heading": "`labelingEvent_probability`",
+    "name": "OAI.Paper320.Tournament.labelingEvent_probability",
+    "tree": "(Then (Finally (Eq (LblOf l_455ead1b1189 (Apply (LblApp l_f9565b9f60cc (OneArg (LblApp l_6bc784e4f1b1 (OneTyArg (TFun (TProd (TFin (V v_8254c329a928)) (TFin (V v_8254c329a928))) (TFin (V v_454349e422f0))))))) (OneArg (LblOf l_ebdfb87d3ef5 (LblApp l_76a23cfeb765 (MoreArgs (V v_e632b7095b0b) (MoreArgs (V v_4c94485e0c21) (OneArg (V v_62c66a7a5dd7))))))))) (Div (NumT n_6b86b273ff34) (Pow (V v_454349e422f0) (Choose (V v_1b16b1df538b) (NumT n_d4735e3a265e)))))))",
+    "eng": "Then the *real value* of *outer measure*(*uniform distribution*(the type (({0, …, k − 1} × {0, …, k − 1}) → {0, …, r − 1})))(the *underlying set* of *labeling event*(T, v, m)) = 1 / r<sup>(n choose 2)</sup>.",
+    "lean": "( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( ( ( Fin k ) × ( Fin k ) ) → ( Fin r ) ) ) ) ( SetLike.coe ( OAI.Paper320.Tournament.labelingEvent T v m ) ) ) ) = ( 1 / ( r ^ ( Nat.choose n 2 ) ) ) )"
+   },
+   {
     "size": 50,
     "paper": "UniformCoordinates",
     "part": "reading",
@@ -13356,16 +13425,6 @@
     "tree": "(Then (Finally (Eq (LblOf l_455ead1b1189 (Apply (LblApp l_f9565b9f60cc (OneArg (LblApp l_6bc784e4f1b1 (OneTyArg (TFun (TVar v_3e32da9648c7) (TVar v_2245c1c8daf7)))))) (OneArg (SetOfTy v_252f10c83610 (TFun (TVar v_3e32da9648c7) (TVar v_2245c1c8daf7)) (ForallIn v_de7d1b721a1e (V v_043a718774c5) (Eq (Call v_252f10c83610 (OneArg (V v_de7d1b721a1e))) (Call v_4c94485e0c21 (OneArg (V v_de7d1b721a1e))))))))) (Div (NumT n_6b86b273ff34) (Pow (FintypeCard (TVar v_2245c1c8daf7)) (Card (V v_043a718774c5)))))))",
     "eng": "Then the *real value* of *outer measure*(*uniform distribution*(the type (α → β)))((the set of functions f from α to β such that f(i) = v(i) for every i ∈ s)) = 1 / (the number of elements of β)<sup>#s</sup>.",
     "lean": "( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( α → β ) ) ) { f : ( α → β ) \\| ( ∀ i ∈ s , ( ( f i ) = ( v i ) ) ) } ) ) = ( 1 / ( ( Fintype.card β ) ^ ( Finset.card s ) ) ) )"
-   },
-   {
-    "size": 51,
-    "paper": "LabelingProbability",
-    "part": "reading",
-    "heading": "`bad_source_probability_lt_one`",
-    "name": "OAI.Paper320.Tournament.bad_source_probability_lt_one",
-    "tree": "(Then (Finally (Lt (LblOf l_455ead1b1189 (Apply (LblApp l_f9565b9f60cc (OneArg (LblApp l_6bc784e4f1b1 (OneTyArg (TFun (TProd (TFinUpTo (Mul (NumT n_d4735e3a265e) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e)))) (TFinUpTo (Mul (NumT n_d4735e3a265e) (Pow (V v_08f271887ce9) (NumT n_d4735e3a265e))))) (TFin (V v_454349e422f0))))))) (OneArg (LblOf l_ebdfb87d3ef5 (LblApp l_da8c8f27f552 (MoreArgs (V v_8de0b3c47f11) (MoreArgs (NumT n_b17ef6d19c7a) (OneArg (V v_454349e422f0))))))))) (NumT n_6b86b273ff34))))",
-    "eng": "Then the *real value* of *outer measure*(*uniform distribution*(the type (({0, …, (2 · M<sup>2</sup>)} × {0, …, (2 · M<sup>2</sup>)}) → {0, …, r − 1})))(the *underlying set* of *union of labeling events*(S, 16, r)) < 1.",
-    "lean": "( ( ENNReal.toReal ( ( PMF.toOuterMeasure ( PMF.uniformOfFintype ( ( ( Fin ( ( 2 * ( M ^ 2 ) ) + 1 ) ) × ( Fin ( ( 2 * ( M ^ 2 ) ) + 1 ) ) ) → ( Fin r ) ) ) ) ( SetLike.coe ( OAI.Paper320.Tournament.badLabelings S 16 r ) ) ) ) < 1 )"
    }
   ],
   "SetOfTy": [
@@ -13434,6 +13493,30 @@
     "tree": "(Claim (InTendstoTop TReal v_18ac3e7343f0 TNat (Div (Pow (NumT n_d4735e3a265e) (V v_18ac3e7343f0)) (Mul (NumT n_4b227777d4dd) (Pow (Add (V v_18ac3e7343f0) (NumT n_d4735e3a265e)) (NumT n_d4735e3a265e))))))",
     "eng": "In ℝ, 2<sup>d</sup> / (4 · (d + 2)<sup>2</sup>) → ∞ as d → ∞ in ℕ.",
     "lean": "( Filter.Tendsto ( fun ( d : ℕ ) => ( ( ( 2 ^ d ) / ( 4 * ( ( d + 2 ) ^ 2 ) ) ) : ℝ ) ) Filter.atTop Filter.atTop )"
+   }
+  ],
+  "ForallWith": [
+   {
+    "size": 28,
+    "paper": "OrSource",
+    "part": "reading",
+    "heading": "`sensitivityAt_orCopies_eq_of_unique`",
+    "name": "OAI.Paper320.sensitivityAt_orCopies_eq_of_unique",
+    "tree": "(Suppose (ForallWith v_189f40034be7 (TVar v_86be9a55762d) (OneCond (Ne (V v_189f40034be7) (V v_de7d1b721a1e))) (Eq (Call v_252f10c83610 (OneArg (Lam v_ca978112ca1b (Call v_2d711642b726 (OneArg (Pair (V v_189f40034be7) (V v_ca978112ca1b))))))) (LblT l_c33b1b229b6e))) SO)",
+    "eng": "Suppose that for every element j of K with j ≠ i, f((a ↦ x((j, a)))) = *false*. ¶ …",
+    "lean": "∀ ( _ : ( ∀ j : K , ∀ ( _ : ( j ≠ i ) ) , ( ( f ( fun a => ( x ( j , a ) ) ) ) = Bool.false ) ) ) , …"
+   }
+  ],
+  "OneCond": [
+   {
+    "size": 28,
+    "paper": "OrSource",
+    "part": "reading",
+    "heading": "`sensitivityAt_orCopies_eq_of_unique`",
+    "name": "OAI.Paper320.sensitivityAt_orCopies_eq_of_unique",
+    "tree": "(Suppose (ForallWith v_189f40034be7 (TVar v_86be9a55762d) (OneCond (Ne (V v_189f40034be7) (V v_de7d1b721a1e))) (Eq (Call v_252f10c83610 (OneArg (Lam v_ca978112ca1b (Call v_2d711642b726 (OneArg (Pair (V v_189f40034be7) (V v_ca978112ca1b))))))) (LblT l_c33b1b229b6e))) SO)",
+    "eng": "Suppose that for every element j of K with j ≠ i, f((a ↦ x((j, a)))) = *false*. ¶ …",
+    "lean": "∀ ( _ : ( ∀ j : K , ∀ ( _ : ( j ≠ i ) ) , ( ( f ( fun a => ( x ( j , a ) ) ) ) = Bool.false ) ) ) , …"
    }
   ]
  },

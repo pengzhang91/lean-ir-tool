@@ -15,7 +15,7 @@
       <p class="meta">Page UniformCoordinates &nbsp; / &nbsp; openai/math at 3344da5</p>
       <h1>The exact probability of prescribed values under uniform independent labels (UniformCoordinates.lean)</h1>
       <p class="authors">OAI/Combinatorics/Sensitivity/UniformCoordinates.lean</p>
-      <p class="lede">1 statement, each as openai/math describes it, as an IR statement checked by Lean, and in Lean.</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
     </header>
     <div class="layout">
       <aside aria-label="Statement navigation">
@@ -31,11 +31,11 @@
         <details class="conventions" aria-labelledby="conventions-title">
           <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
           <ul>
-            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach the page's table of labels, which gives the label's meaning where the project states one and links the constant's definition.</li>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
             <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
             <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
             <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
-            <li>Lean's conventions are part of the meaning, such as x / 0 = 0.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
             <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
             <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions.</li>
           </ul>
@@ -71,16 +71,17 @@
 </article>
 <details class="definitions folded labels" id="labels">
           <summary><h2 id="labels-title">Labels (4)</h2></summary>
-          <p class="hint">Each label in italics stands for one Lean constant, named by a fixed rule from the constant's
-          name. The label is a name, not a definition: what the constant means is its Lean definition, linked here at
-          the pinned commit where the source has a declaring line for it. A label's arguments are the constant's
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
           explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
-          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, reviewed but not checked by Lean.</p>
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
           <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
           <tbody><tr id="label-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Nonempty</code></td><td></td></tr><tr id="label-PMF-toOuterMeasure"><td><em>outer measure</em></td><td>the probability a distribution gives to a set, as an extended nonnegative real number</td><td><code>PMF.<wbr>toOuterMeasure</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/ProbabilityMassFunction/Basic.lean#L138">Mathlib/Probability/ProbabilityMassFunction/Basic.lean, line 138</a></td></tr><tr id="label-ENNReal-toReal"><td><em>real value</em></td><td>the real number that an extended nonnegative real number is, with ∞ read as 0</td><td><code>ENNReal.<wbr>toReal</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/ENNReal/Basic.lean#L228">Mathlib/Basic/ENNReal/Basic.lean, line 228</a></td></tr><tr id="label-PMF-uniformOfFintype"><td><em>uniform distribution</em></td><td>the probability distribution giving every element of a finite nonempty type the same probability</td><td><code>PMF.<wbr>uniformOfFintype</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/Distributions/Uniform.lean#L275">Mathlib/Probability/Distributions/Uniform.lean, line 275</a></td></tr></tbody></table>
         </details>
         <footer>
-          Built from <a href="../Readings/UniformCoordinates.md">the checked readings</a> (SHA-256 <code>2ca4ff79ce75…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
+          Built from <a href="../Readings/UniformCoordinates.md">the checked readings</a> (SHA-256 <code>7e6c7013857a…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The quotations under “In openai/math” are read from the project's Lean files at commit 3344da5; they are not checked by Lean.
         </footer>
       </main>
     </div>

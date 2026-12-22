@@ -20,7 +20,7 @@ examples/first/run.sh
 ```
 
 It builds the Lean file, writes each theorem's IR statement and checks it with the Lean kernel, reads the definition
-of the label the statements use, runs two controls, and builds the web pages (open `examples/first/Web/index.html`); about two minutes. The
+of the label the statements use, runs two controls, and builds the web pages (open `examples/first/Web/index.html`); about three minutes. The
 first run also downloads Lean v4.34.1 (`lean/lean-toolchain`) through elan.
 
 ## What you should see

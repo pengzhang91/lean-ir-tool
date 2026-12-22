@@ -16,7 +16,7 @@ Let I be a finite type. Let x be a function from I to Bool. Let i be an element 
 
 Then *Hamming distance*(x, *flip*(x, {i})) = 1.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L14) · `OAI.Paper320.hammingDist_flip_self`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L14) · `OAI.Paper320.hammingDist_flip_self`
 
 ## `hammingDist_le_flip_add_one`
 
@@ -24,7 +24,7 @@ Let I be a finite type. Let x be a function from I to Bool. Let z be a function 
 
 Then *Hamming distance*(x, z) ≤ *Hamming distance*(*flip*(x, {i}), z) + 1.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L25) · `OAI.Paper320.hammingDist_le_flip_add_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L25) · `OAI.Paper320.hammingDist_le_flip_add_one`
 
 ## `hammingDist_flip_le_add_one`
 
@@ -32,7 +32,7 @@ Let I be a finite type. Let x be a function from I to Bool. Let z be a function 
 
 Then *Hamming distance*(*flip*(x, {i}), z) ≤ *Hamming distance*(x, z) + 1.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L31) · `OAI.Paper320.hammingDist_flip_le_add_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L31) · `OAI.Paper320.hammingDist_flip_le_add_one`
 
 ## `hammingDist_flip_eq_add_one`
 
@@ -42,7 +42,7 @@ Suppose that x(i) = z(i).
 
 Then *Hamming distance*(*flip*(x, {i}), z) = *Hamming distance*(x, z) + 1.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L37) · `OAI.Paper320.hammingDist_flip_eq_add_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L37) · `OAI.Paper320.hammingDist_flip_eq_add_one`
 
 ## `ballPredicate_eq_true`
 
@@ -52,7 +52,7 @@ The following are equivalent:
 - *Hamming ball indicator*(centers, R, x) = *true*.
 - There is an element c of C such that *Hamming distance*(x, centers(c)) ≤ R.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L55) · `OAI.Paper320.ballPredicate_eq_true`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L55) · `OAI.Paper320.ballPredicate_eq_true`
 
 ## `ballPredicate_nested`
 
@@ -62,7 +62,7 @@ Suppose that *Hamming ball indicator*(centers, R, x) = *true*.
 
 Then *Hamming ball indicator*(centers, S, x) = *true*.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L60) · `OAI.Paper320.ballPredicate_nested`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L60) · `OAI.Paper320.ballPredicate_nested`
 
 ## `ballPredicate_zero_flip`
 
@@ -72,7 +72,7 @@ Suppose that *Hamming ball indicator*(centers, R, x) = *false*. Suppose that *Ha
 
 Then there is an element c of C such that *Hamming distance*(x, centers(c)) = R + 1 and x(i) ≠ centers(c, i).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L66) · `OAI.Paper320.ballPredicate_zero_flip`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L66) · `OAI.Paper320.ballPredicate_zero_flip`
 
 ## `near_center_unique`
 
@@ -86,7 +86,7 @@ Suppose that *Hamming distance*(x, centers(a)) ≤ R + 1. Suppose that *Hamming 
 
 Then a = b.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L81) · `OAI.Paper320.near_center_unique`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L81) · `OAI.Paper320.near_center_unique`
 
 ## `ballPredicate_sensitivityAt_zero_le`
 
@@ -100,7 +100,7 @@ Suppose that B(x) = *false*.
 
 Then *local sensitivity*(B, x) ≤ R + 1.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L91) · `OAI.Paper320.ballPredicate_sensitivityAt_zero_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L91) · `OAI.Paper320.ballPredicate_sensitivityAt_zero_le`
 
 ## `ballPredicate_no_joint_zero`
 
@@ -114,7 +114,7 @@ Suppose that *Hamming ball indicator*(centers, S, x) = *false*. Suppose that *Ha
 
 Then *a contradiction* holds.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L115) · `OAI.Paper320.ballPredicate_no_joint_zero`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L115) · `OAI.Paper320.ballPredicate_no_joint_zero`
 
 ## `ballPredicate_no_joint_one`
 
@@ -128,7 +128,7 @@ Suppose that *Hamming ball indicator*(centers, R, x) = *true*. Suppose that *Ham
 
 Then *a contradiction* holds.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L124) · `OAI.Paper320.ballPredicate_no_joint_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L124) · `OAI.Paper320.ballPredicate_no_joint_one`
 
 ## `ballPredicate_eq_nearestDistance`
 
@@ -136,7 +136,7 @@ Let I and C be finite types. Assume that C is *nonempty*. Let centers be a funct
 
 Then *Hamming ball indicator*(centers, R, x) = *true* exactly when *distance to nearest center*(centers, x) ≤ R.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L138) · `OAI.Paper320.ballPredicate_eq_nearestDistance`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L138) · `OAI.Paper320.ballPredicate_eq_nearestDistance`
 
 ## `nearestDistance_le_flip_add_one`
 
@@ -144,11 +144,11 @@ Let I and C be finite types. Assume that C is *nonempty*. Let centers be a funct
 
 Then *distance to nearest center*(centers, x) ≤ *distance to nearest center*(centers, *flip*(x, {i})) + 1.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L143) · `OAI.Paper320.nearestDistance_le_flip_add_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/HammingBase.lean#L143) · `OAI.Paper320.nearestDistance_le_flip_add_one`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

@@ -43,11 +43,14 @@ def statementName (c : Name) : Name := `IRGlossary ++ c
 /-- What `#ir_glossary` found: the kind of reading ("prop", "data", "type", "constructor", "theorem", "structure", or
 "inductive" for an inductive type of data with several constructors, which has no reading of its own), the constant a
 reading is checked against, and the constructors of an "inductive" (for a "structure": its constructor and the
-projections onto its data fields, whose entries point to it). -/
+projections onto its data fields, whose entries point to it), and the constructors of an inductive type with several
+constructors whose statement lists them one by one (`rules`: the entry names each item by its constructor, as shown,
+not read). -/
 structure Target where
   kind : String
   target : Name
   ctors : List Name := []
+  rules : List Name := []
 
 universe u
 
@@ -304,7 +307,7 @@ def glossary (c : Name) : CommandElabM Target := do
         -- a mutual or nested type only lists its constructors.
         if let some (type, value) ← liftTermElabM (inductiveStatement c i) then
           addTheorem c i.levelParams type value
-          return { kind := "theorem", target := statementName c, ctors := i.ctors }
+          return { kind := "theorem", target := statementName c, ctors := i.ctors, rules := i.ctors }
         return { kind := "inductive", target := c, ctors := i.ctors }
       let us := i.levelParams.map Level.param
       let parts ← i.ctors.mapM fun k => do
@@ -314,7 +317,7 @@ def glossary (c : Name) : CommandElabM Target := do
       -- equations of a definition: "Let S be a type. Let P be … All of the following hold: …".
       let (type, value) ← liftTermElabM <| sharedConjunction parts
       addTheorem c i.levelParams type value
-      return { kind := "theorem", target := statementName c }
+      return { kind := "theorem", target := statementName c, rules := i.ctors }
     let [ctorName] := i.ctors | throwError "{c} is an inductive type with no constructors"
     let .ctorInfo ctor ← getConstInfo ctorName | throwError "{c}: no constructor"
     let isPropType ← liftTermElabM <| forallTelescope i.type fun _ body => return body.isProp
@@ -372,7 +375,7 @@ elab "#ir_glossary " id:ident : command => do
         | _ => ""
       | none => ""
   logInfo (Json.compress (Json.arr #["definition", toJson c.toString, toJson t.kind, toJson file, toJson line,
-    toJson t.target.toString, toJson (t.ctors.map (·.toString)), toJson part]))
+    toJson t.target.toString, toJson (t.ctors.map (·.toString)), toJson part, toJson (t.rules.map (·.toString))]))
 
 /-- `#ir_glossary_export c`, after `#ir_glossary c`: the export of the type of what a reading of `c` is checked
 against. -/

@@ -10,21 +10,21 @@ Suppose that i ≠ j. Suppose that f((a ↦ x((i, a)))) = *true*. Suppose that f
 
 Then *local sensitivity*(*disjunction of disjoint copies*(f), x) = 0.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/OrSource.lean#L14) · `OAI.Paper320.sensitivityAt_orCopies_eq_zero_of_two`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/OrSource.lean#L14) · `OAI.Paper320.sensitivityAt_orCopies_eq_zero_of_two`
 
 ## `sensitivityAt_orCopies_eq_of_unique`
 
 Let I and K be finite types. Let f be a function from (I → Bool) to Bool. Let x be a function from K × I to Bool. Let i be an element of K.
 
-Suppose that f((a ↦ x((i, a)))) = *true*. Suppose that for every element j of K, if j ≠ i, then f((a ↦ x((j, a)))) = *false*.
+Suppose that f((a ↦ x((i, a)))) = *true*. Suppose that for every element j of K with j ≠ i, f((a ↦ x((j, a)))) = *false*.
 
 Then *local sensitivity*(*disjunction of disjoint copies*(f), x) = *local sensitivity*(f, (a ↦ x((i, a)))).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/OrSource.lean#L27) · `OAI.Paper320.sensitivityAt_orCopies_eq_of_unique`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/OrSource.lean#L27) · `OAI.Paper320.sensitivityAt_orCopies_eq_of_unique`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

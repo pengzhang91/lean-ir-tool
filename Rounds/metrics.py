@@ -1,6 +1,6 @@
 """Style metrics of STYLE.md for the items of round folders (key.json from extract.py): no LLM, no Lean.
 
-    python3 metrics.py round-0/tcs round-3/tcs round-4/tcs ...
+    python3 metrics.py round-0/my-project round-3/my-project round-4/my-project ...
 
 prints one row per folder (mean per item; "per 100" counts are per 100 items) and writes metrics.json into each,
 and long.md: the items over the thresholds below (a sentence of more than LONG_WORDS words or LONG_CHARS characters,
@@ -8,13 +8,18 @@ a label application of REPEATED characters or more written twice), worst first, 
 change" (METHOD.md).
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
-WORDS = {w.strip().lower() for w in Path("/usr/share/dict/words").read_text().splitlines()}
-WORDS |= {"lim", "sup", "inf", "max", "min", "log", "exp", "sqrt", "mod", "gcd", "lcm", "det", "id", "iff",
-          "pos", "neg", "succ", "pred", "num", "denom", "prob", "deg", "dim", "card", "init", "config", "eq"}
+# S11 needs a list of English words, one per line: the file IR_WORDS names, or the system's. Without one, S11 is not
+# measured, and the other metrics are.
+WORDS_FILE = Path(os.environ.get("IR_WORDS", "/usr/share/dict/words"))
+WORDS = {w.strip().lower() for w in WORDS_FILE.read_text().splitlines()} if WORDS_FILE.exists() else None
+if WORDS is not None:
+    WORDS |= {"lim", "sup", "inf", "max", "min", "log", "exp", "sqrt", "mod", "gcd", "lcm", "det", "id", "iff",
+              "pos", "neg", "succ", "pred", "num", "denom", "prob", "deg", "dim", "card", "init", "config", "eq"}
 # Labels that are Lean's plumbing rather than mathematics (S10).
 LEAN_ONLY = {"dite", "ite", "cases", "cases on", "rec", "rec on", "mk", "some", "none", "get elem", "get", "bind",
              "elim", "elim 0", "of nat", "cast", "val", "univ", "to finset", "coe", "fn", "of fn", "decide", "fin mk",
@@ -100,8 +105,9 @@ def item_metrics(text):
         "S7 it is false that": text.count("it is false that") + text.count("It is false that") + text.count("does not hold"),
         "S8 sentence starts with a symbol": sum(1 for s in sentences if re.match(r"[^A-Za-z*]", s)),
         "S10 Lean-only labels": sum(1 for lab in labels if lab.lower() in LEAN_ONLY) + text.count("↑"),
-        "S11 labels with non-English words": sum(1 for lab in set(labels)
-                                                 if any(w.lower() not in WORDS for w in re.findall(r"[A-Za-z]+", lab))),
+        **({"S11 labels with non-English words": sum(1 for lab in set(labels)
+                                                     if any(w.lower() not in WORDS for w in re.findall(r"[A-Za-z]+", lab)))}
+           if WORDS is not None else {}),
         "labels": len(labels),
         "label words": len(label_words),
         "long sentences": len(long_sentences(text)),
@@ -110,6 +116,8 @@ def item_metrics(text):
 
 
 def main():
+    if WORDS is None:
+        print(f"S11 is not measured: no word list at {WORDS_FILE} (IR_WORDS names one)", file=sys.stderr)
     rows = []
     for folder in sys.argv[1:]:
         key = json.loads(Path(folder, "key.json").read_text())

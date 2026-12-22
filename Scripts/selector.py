@@ -35,6 +35,7 @@ import hashlib
 import importlib.util
 from pathlib import Path
 import inspect
+import math
 import re
 import sys
 from types import SimpleNamespace
@@ -197,7 +198,7 @@ def label_negation(words):
         return ("do not" if first == "have" else "does not"), " ".join(["have", rest]).strip()
     if first.endswith("ies") and first != "lies":
         base = first[:-3] + "y"
-    elif first.endswith(("ches", "shes", "sses", "xes", "zes")):
+    elif first.endswith(("ches", "shes", "sses", "xes", "zzes")):   # realizes → realize, not realiz
         base = first[:-2]
     elif first.endswith("s"):
         base = first[:-1]
@@ -284,7 +285,7 @@ _ARITHMETIC = CONFIG.get("arithmetic", {})
 PROJECT_EXACT = {op: set(_ARITHMETIC.get("division" if op in ("/", "⁻¹", "mod", "zpow") else "exact", []))
                  for op in EXACT}
 # Classes of the project whose operations it vouches for, assumed or as instances ([arithmetic] exact_classes,
-# division_classes): its own structures (RH's twisted lattices, say), which extend none that the allow-list knows.
+# division_classes): its own structures (a lattice with a twist, say), which extend none that the allow-list knows.
 # Like the types above, each is a claim about meaning: it is audited and signed like a rule.
 PROJECT_CLASSES = {op: set(_ARITHMETIC.get("division_classes" if op in ("/", "⁻¹", "mod", "zpow") else "exact_classes",
                                            [])) for op in EXACT}
@@ -343,6 +344,101 @@ def inexact(c, n, roots, by=None, ambiguous=None, reading=False):
         return (f"n • a could be the repeated sum or the assumed [{ambiguous.rsplit('.', 1)[-1]}], which need not "
                 "agree")
     return None
+
+
+# x⁻¹ in ℤ/mℤ (v0.2). Mathlib defines it for every x (ZMod.inv): the inverse of x when x is a unit, and for another x
+# a value no reader would guess (2⁻¹ = 1 in ℤ/4ℤ). A reading writes x⁻¹ only where it is the inverse: in ℤ/pℤ for a
+# prime number p, a field, where 0⁻¹ = 0 as in ℝ (the conventions page); in ℤ/pℤ for a variable p that the statement
+# assumes prime (Nat.Prime p or Fact (Nat.Prime p), a leading hypothesis); and for x a number prime to m.
+ZMOD_INV = "ZMod.instInv"
+LARGEST_TESTED = 10 ** 12   # a prime modulus is tested by trial division up to its square root
+
+
+def prime_assumptions(n):
+    """The variables p that the statement n assumes prime in its leading hypotheses: Nat.Prime p, Fact (Nat.Prime p)."""
+    out = set()
+    n = core(n) if is_node(n) else n
+    while is_node(n) and n[0] == "forall":
+        if n[3]:
+            h = core(n[5])
+            if is_const(h, "Fact") and len(h[2]) == 1:
+                h = core(h[2][0])
+            if is_const(h, "Nat.Prime") and len(h[2]) == 1 and core(h[2][0])[0] == "var" and not core(h[2][0])[2]:
+                out.add(core(h[2][0])[1])
+        n = core(n[6]) if is_node(n[6]) else n[6]
+    return out
+
+
+def closed_number(n, natural=False):
+    """The value of a closed expression of numerals with +, −, ·, natural powers and negation, or None. Only for the
+    modulus of ℤ/mℤ and a number in ℤ/mℤ, where − is that of residue classes. natural: n is a natural number (the
+    modulus), whose − is truncated: a difference below 0 makes the value None (not known), as ordinary arithmetic
+    would give another value (4 + (1 − 2) is 4 in ℕ)."""
+    n = core(n)
+    if n[0] == "nat":
+        return n[1]
+    if n[0] != "const":
+        return None
+    args = [a for a in n[2] if is_node(a) and a[0] != "named"]
+    if n[1] in ("Nat.cast", "Int.cast", "Neg.neg") and args:
+        v = closed_number(args[-1], natural)
+        return None if v is None or (natural and n[1] == "Neg.neg") else -v if n[1] == "Neg.neg" else v
+    if n[1] in ("HAdd.hAdd", "HSub.hSub", "HMul.hMul", "HPow.hPow") and len(args) == 2:
+        a, b = closed_number(args[0], natural), closed_number(args[1], natural)
+        if a is None or b is None or (n[1] == "HPow.hPow" and not 0 <= b <= 64):
+            return None
+        if natural and n[1] == "HSub.hSub" and a < b:
+            return None
+        return {"HAdd.hAdd": a + b, "HSub.hSub": a - b, "HMul.hMul": a * b}.get(n[1]) if n[1] != "HPow.hPow" else a ** b
+    return None
+
+
+def zmod_modulus(n, types):
+    """The modulus m of the ℤ/mℤ that the term n lies in, as the export shows it inside n (a numeral's type, a
+    conversion's target type) or a variable's binder type; None when n shows none. It looks inside n only through
+    the operations of the ring itself (+, −, ·, /, negation, inverse, and the base of a power), whose operands lie in
+    the same ℤ/mℤ: an argument of another function may lie in another (f : ZMod 5 → ZMod 4 applied to x : ZMod 5)."""
+    stack = [n]
+    while stack:
+        x = stack.pop()
+        if not is_node(x):
+            continue
+        x = core(x)
+        ty = None
+        if x[0] == "nat" and len(x) > 2 and isinstance(x[2], dict):
+            ty = x[2].get("type")
+        elif x[0] == "const" and x[1] in ("Nat.cast", "Int.cast") and len(x) > 3:
+            ty = x[3].get("type") if isinstance(x[3], dict) else x[3] if is_node(x[3]) else None
+        elif x[0] == "var" and not x[2]:
+            ty = types.get(x[1])
+        if is_node(ty) and is_const(ty, "ZMod") and len(core(ty)[2]) == 1:
+            return core(ty)[2][0]
+        if x[0] == "const" and x[1] in SAME_RING:
+            args = [a for a in x[2] if is_node(a) and a[0] != "named"]
+            stack.extend(args[:1] if x[1] == "HPow.hPow" else args)
+    return None
+
+
+# The operations whose explicit operands lie in the ring of their result (zmod_modulus).
+SAME_RING = {"HAdd.hAdd", "HSub.hSub", "HMul.hMul", "HDiv.hDiv", "Neg.neg", "Inv.inv", "HPow.hPow"}
+
+
+def zmod_inverse(n, roots, types, primes):
+    """Whether n, an x⁻¹ whose instance is ZMod's own (roots), is the inverse of x in ℤ/mℤ (ZMOD_INV)."""
+    if not roots or any(len(r) < 4 or r[3] != ZMOD_INV for r in roots):
+        return False
+    args = [a for a in n[2] if is_node(a) and a[0] != "named"]
+    m = zmod_modulus(args[-1], types) if args else None
+    if m is None:
+        return False
+    k = closed_number(m, natural=True)
+    if k is not None:
+        if 1 < k <= LARGEST_TESTED and all(k % d for d in range(2, math.isqrt(k) + 1)):
+            return True
+        x = closed_number(args[-1])
+        return x is not None and k > 1 and math.gcd(x % k, k) == 1
+    m = core(m)
+    return m[0] == "var" and not m[2] and m[1] in primes
 def refusal(tree):
     """Why a reading's own tree (the export of the proposition its Lean side elaborates to, `#check_statement`) writes
     something its words do not say, or None: arithmetic not known to be exact (`inexact`; ℕ's truncated − and / appear
@@ -350,6 +446,7 @@ def refusal(tree):
     The selector makes the same judgements before it writes a reading; this one covers every reading, however it was
     made (a project's constructions too)."""
     stack = [stow_cast_types(tree)]   # a cast's target type in a dict, as the selector sees it
+    types, primes = binder_types(stack[0]), prime_assumptions(stack[0])
     while stack:
         x = stack.pop()
         if not isinstance(x, list) or not x or x[0] == "proof":
@@ -358,6 +455,8 @@ def refusal(tree):
             info = next((y for y in x[3:] if isinstance(y, dict) and "arith" in y), None)
             if info is not None:
                 why = inexact(x[1], x, info["arith"], info.get("by"), info.get("ambiguous"), reading=True)
+                if why and x[1] == "Inv.inv" and zmod_inverse(x, info["arith"], types, primes):
+                    why = None
                 if why:
                     return why
             if x[1] in ("Nat.cast", "Int.cast") and len(x) > 3 and isinstance(x[3], dict) and wraps(x[3]):
@@ -373,7 +472,8 @@ def refusal(tree):
 
 NAME = r"[^\W\d_][^\W_]*(?:_[^\W_]+)*'*[⋆∗]?"   # a star as in t⋆ is a superscript
 # The types that a reading writes with a symbol ("x ∈ ℕ", "A ⊆ T"), as the selector's Ty trees begin.
-SYMBOL_TYPES = ("TNat", "TReal", "TInt", "TComplex", "(TFin ", "(TFinUpTo ", "(TFinset ", "(TSet ")
+SYMBOL_TYPES = ("TNat", "TReal", "TInt", "TComplex", "TRat", "TNonnegReal", "TPosNat", "(TFin ", "(TFinUpTo ", "(TFinset ",
+                "(TSet ")
 
 
 class NotInline(Exception):
@@ -541,6 +641,17 @@ def children_of(n):
             yield from (a for a in c if is_node(a))
 
 
+def proof_conds(body):
+    """The existentials over proofs at the top of body, ∃ (_ : P), ∃ (_ : Q), R, as a set-builder {f x | (x : T)
+    (h : P x)} elaborates to: ([P, Q], R). One whose proof the rest uses (as a hidden proof argument) ends the run."""
+    conds, b = [], core(body)
+    while b[0] == "exists" and b[2] and b[1] not in free_vars(b[4]):
+        conds.append(b[3])
+        body = b[4]
+        b = core(body)
+    return conds, body
+
+
 def free_vars(n, bound=frozenset(), hidden=True):
     """Free variables of a node. With hidden=False, a hypothesis passed as a hidden proof argument
     (see `hide_proofs`) does not count: it is used, but not shown."""
@@ -596,7 +707,12 @@ def binder_types(n, out=None):
     return out
 
 
-TYPE_CONSTS = {"Nat", "Int", "Real", "Complex", "Bool", "Prop"}
+TYPE_CONSTS = {"Nat", "Int", "Real", "Complex", "Bool", "Prop", "Rat", "NNReal", "PNat"}
+# Library functions with notation of their own: the rule and the number of explicit arguments.
+LIBRARY_NOTATION = {"Int.floor": ("Floor", 1), "Int.ceil": ("Ceil", 1), "Nat.factorial": ("Factorial", 1),
+                    "Nat.choose": ("Choose", 2), "Real.logb": ("Logb", 2), "Complex.im": ("ImPart", 1),
+                    "Set.Icc": ("IntervalCC", 2), "Set.Ico": ("IntervalCO", 2), "Set.Ioc": ("IntervalOC", 2),
+                    "Set.Ioo": ("IntervalOO", 2), "Set.preimage": ("Preimage", 2), "Polynomial.eval": ("PolyEval", 2)}
 
 
 def binder_names(n):
@@ -619,7 +735,7 @@ def visible_names(n):
 def rename(n, old, new):
     """n with the variable `old` named `new`, also in the trees that the traversals do not enter (stow_cast_types,
     stow_uses: a coercion's target type, which mode "typed" writes as (X : T), and the variables an application uses
-    without showing them), so that a written type names the variable as the reading does (on tcs-rounds' EditDistance,
+    without showing them), so that a written type names the variable as the reading does (in a test project,
     "(x : (List Alpha))" with Alpha shown as α left Alpha unknown to Lean)."""
     if not isinstance(n, list):
         return n
@@ -709,6 +825,23 @@ def proj_path(n, x):
     return None
 
 
+def nested_projection(n, types):
+    """Whether n takes a component of a second component, (x.2).1 or (x.2).2, of a variable x (or of f(a, …) for a
+    variable f) whose type is a product whose second factor is a product (types: binder_types). Such a reading, if it writes "the first component of (the
+    second component of x)" (see attempt_once), keeps its tuples and products nested, (a, (b, c)) and A × (B × C),
+    which show what that component is; other readings write them flat, (a, b, c) and A × B × C, as Lean does."""
+    if n[0] == "const" and n[1] in ("Prod.fst", "Prod.snd") and len(n[2]) == 1 and is_node(n[2][0]):
+        a = core(n[2][0])
+        if a[0] == "const" and a[1] == "Prod.snd" and len(a[2]) == 1 and is_node(a[2][0]):
+            x = core(a[2][0])
+            t = types.get(x[1]) if x[0] == "var" else None
+            for _ in (x[2] if t is not None else []):   # f(a, b): the codomain of f's type
+                t = core(t)[6] if is_node(t) and core(t)[0] == "forall" else None
+            if is_node(t) and is_const(t, "Prod") and len(core(t)[2]) == 2 and is_const(core(t)[2][1], "Prod"):
+                return True
+    return any(nested_projection(c, types) for c in children_of(n))
+
+
 def map_chains(n, x, f):
     """n with every maximal projection chain of x (a path, see proj_path) replaced by f(path)."""
     if is_node(n):
@@ -787,6 +920,68 @@ def chain(ctor_one, ctor_more, items):
     return out
 
 
+def sup_where(n):
+    """(variables, P, v) when n is a maximum over whole types (up to three nested Finset.sup Finset.univ, read as one)
+    of a body "(v if P, and 0 otherwise)" with the natural number 0, else None: "the maximum of v over all q, q′ and x
+    such that P, or 0 if there are none"; on ℕ, 0 is the least element and the maximum of no values. Without the
+    condition the maxima stay nested (a rule audit: Finset.sup of another type is not always one of the values)."""
+    def over_univ(t):
+        return is_const(t, "Finset.sup") and len(core(t)[2]) == 2 and is_const(core(t)[2][0], "Finset.univ") \
+            and not core(core(t)[2][0])[2] and core(core(t)[2][1])[0] == "lam"
+    if not over_univ(n):
+        return None
+    xs, body = [], core(core(n)[2][1])
+    while True:
+        xs.append(body[1])
+        body = core(body[3])
+        if len(xs) == 3 or not over_univ(body):
+            break
+        body = core(body[2][1])
+    if is_const(body, "ite") and len(body[2]) == 3 and core(body[2][2])[:2] == ["nat", 0] and len(core(body[2][2])) == 2:
+        return xs, body[2][0], body[2][1]
+    return None
+
+
+# The operations through which Lean gives a conversion the type of the whole side (its binop%, unop% and the base of
+# rightact%). Not x⁻¹ or a power's exponent: Lean elaborates those on their own, in ℕ when nothing says otherwise.
+ARITHMETIC = {"HAdd.hAdd", "HSub.hSub", "HMul.hMul", "HDiv.hDiv", "Neg.neg"}
+IN_TYPES = {"TInt", "TReal", "TComplex"}   # the types T of "in T, a ≤ b" (InLe…)
+# Functions whose arguments are real numbers: Lean converts a natural number or an integer there to ℝ by itself, so
+# inside "in ℝ, a ≤ b" their arguments' conversions are left out too (√M, not √(M : ℝ)).
+REAL_FUNCTIONS = {"Real.sqrt", "Real.log", "Real.logb", "Real.exp"}
+
+
+def arith_casts(n, out, numerals=False):
+    """Append to `out` the conversions (Nat.cast, Int.cast, with the target type Export records) that n reaches
+    through +, −, ·, /, negation and the base of a power: those that give a relation's side its type; with
+    `numerals` (mode "numerals"), also the numerals of another type than ℕ, which that mode writes (k : T)."""
+    n = core(n)
+    if numerals and n[0] == "nat" and len(n) > 2 and isinstance(n[2], dict) and "type" in n[2]:
+        out.append(n)
+    if n[0] != "const":
+        return
+    if n[1] in ("Nat.cast", "Int.cast") and len(n) > 3 and isinstance(n[3], dict) and "type" in n[3]:
+        out.append(n)
+    elif n[1] in ARITHMETIC:
+        for a in n[2]:
+            arith_casts(a, out, numerals)
+    elif n[1] == "HPow.hPow" and n[2]:
+        arith_casts(n[2][0], out, numerals)
+
+
+def real_casts(n, out, numerals=False):
+    """Append to `out` the conversions that arith_casts finds in the arguments of a real function (REAL_FUNCTIONS)
+    anywhere in n, also under a ceiling, a maximum or a conversion (⌈√M⌉): Lean converts a natural number or an
+    integer in such an argument to ℝ by itself, wherever the function stands."""
+    if not is_node(n):
+        return
+    if n[0] == "const" and n[1] in REAL_FUNCTIONS:
+        for a in n[2]:
+            arith_casts(a, out, numerals)
+    for c in children_of(n):
+        real_casts(c, out, numerals)
+
+
 def conjuncts(n):
     """The right spine of a conjunction."""
     items, n = [], core(n)
@@ -820,6 +1015,36 @@ def below(h, x):
     """Whether the hypothesis h reads x < n, for the variable x."""
     h = core(h)
     return h[0] == "const" and h[1] == "LT.lt" and len(h[2]) == 2 and h[2][0] == ["var", x, []]
+
+
+# A comparison read with its left side left out (the Cmp rules), forwards and with its sides swapped: GT.gt and GE.ge
+# are LT.lt and LE.le with the sides swapped, by definition, so x > 0 and 0 < x are one proposition to the kernel.
+CMP_RULES = {"LT.lt": ("CmpLt", "CmpGt"), "LE.le": ("CmpLe", "CmpGe"), "GT.gt": ("CmpGt", "CmpLt"),
+             "GE.ge": ("CmpGe", "CmpLe")}
+ASCENDING, DESCENDING = {"CmpLt", "CmpLe"}, {"CmpGt", "CmpGe"}
+
+
+def comparison_forms(p):
+    """The ways to read the proposition p as `s ∼ b` with a Cmp rule ∼: [(s, rule, b)]. x < y is also y > x; x ≠ y
+    (Ne, which is not symmetric to the kernel) and x ∈ S only as they are."""
+    m = core(p)
+    if m[0] != "const" or len(m[2]) != 2:
+        return []
+    a, b = m[2]
+    if m[1] in CMP_RULES:
+        forwards, backwards = CMP_RULES[m[1]]
+        return [(a, forwards, b), (b, backwards, a)]
+    if m[1] == "Ne":
+        return [(a, "CmpNe", b)]
+    if m[1] == "Membership.mem":
+        return [(b, "CmpMem", a)]
+    return []
+
+
+def plain_var(t):
+    """The name of t when t is a variable without arguments, else None."""
+    c = core(t)
+    return c[1] if c[0] == "var" and not c[2] else None
 
 
 def quantified_claim(n):
@@ -859,8 +1084,8 @@ def introduces(n):
 
 
 # Constants that the selector shows by a construction of its own; only label applications are named.
-SPECIAL = (set(COMPREHENSIONS) | SYMBOLIC
-           | set(RELATIONS) | set(OPERATORS) | {"Nat.cast", "Neg.neg", "Finset.toSet", "Set.range", "Finset.card",
+SPECIAL = (set(COMPREHENSIONS) | SYMBOLIC | set(LIBRARY_NOTATION) | {"Insert.insert", "Rat", "NNReal", "PNat"}
+           | set(RELATIONS) | set(OPERATORS) | {"Nat.cast", "Int.cast", "Neg.neg", "Finset.toSet", "Set.range", "Finset.card",
               "List.length", "List.IsPrefix", "Set.univ", "Function.Injective", "Set.Infinite", "Prod.mk", "Subtype.mk",
               "Subtype.val", "List.cons", "List.nil", "Unit.unit", "PUnit.unit", "Filter.Frequently",
               "Filter.Eventually", "Filter.atTop", "MeasureTheory.ae", "Bool.true", "Bool.false", "Option.some", "Option.none",
@@ -1097,9 +1322,12 @@ class Selector:
         self.pred_frames = set()  # those also read as a predicate of their first slot (Preds2 … Preds4)
         self.negated = set()      # constants whose negated frame is used
         self.definitions = []     # pending definitions, in the order they were found
+        self.called = set()       # properties named by "Call … g if …" (CallIf): g(X) reads "X is g"
         self.meaning = {}         # set name -> the node it abbreviates
         self.defines = None       # (constant, kind) when reading a definition statement of the glossary
         self.types = {}           # binder name -> its type, or None when the name is bound with two types
+        self.primes = set()       # the variables the statement assumes prime (prime_assumptions)
+        self.nested_tuples = False  # keep tuples and products nested (nested_projection)
         self.typed_casts = False  # write each coercion with its target type (Tables/Fallbacks.tsv)
         self.modes = frozenset()  # the reading's fallback modes (Tables/Fallbacks.tsv): "numerals", "binders", …
         self.hints = {}           # what an extension asked a new attempt to do differently (see `retry`)
@@ -1185,7 +1413,8 @@ class Selector:
         if c in ("Prod.fst", "Prod.snd") and len(args) == 1:
             return node("PairFst" if c == "Prod.fst" else "PairSnd", self.term(args[0], scope))
         if c == "List.range" and len(args) == 1:
-            return node("ListRange", self.term(args[0], scope))
+            upto = self.up_to(args[0], scope)   # [0, 1, …, 97] for List.range 98
+            return node("ListRangeUpTo", upto) if upto else node("ListRange", self.term(args[0], scope))
         if c == "List.map" and len(args) == 2:
             g = core(args[0])
             x = g[1] if g[0] == "lam" else self.unused_name(scope, n)
@@ -1208,6 +1437,119 @@ class Selector:
             return self.cases(["match", [o], alts, n, []], scope)
         return None
 
+    def conds(self, props, scope):
+        """Conditions that are existentials over proofs (proof_conds), as Conds: "P and Q", "P, Q and R"."""
+        out = None
+        for k, p in reversed(list(enumerate(props))):
+            tree = self.prop(p, scope + [("_", "hyp")] * k)
+            out = node("OneCond", tree) if out is None else node("MoreConds", tree, out)
+        return out
+
+    def compares(self, p, scope, inline=False):
+        """Whether p is a comparison (=, ≠, <, ≤, >, ≥, ∣) or a membership that reads as a plain relation, a ≤ b, not
+        "in ℝ, a ≤ b" (inline: as an operand of "and", where "in ℝ" is rarer)."""
+        m = core(p)
+        if m[0] != "const" or len(m[2]) != 2 or not (m[1] in RELATIONS or m[1] == "Membership.mem"):
+            return False
+        self.inline = getattr(self, "inline", 0) + inline
+        try:
+            read = self.prop(p, scope)
+        except Exception:   # the ordinary reading reports it
+            return False
+        finally:
+            self.inline -= inline
+        return read.split(" ", 1)[0][1:] in set(RELATIONS.values()) | {"Mem"}
+
+    def guards(self, body, x, scope):
+        """The hypotheses right after the binder of x that compare x itself with a term without x (x ≠ 0, a < x,
+        x ∈ S), for "for every x ∈ T with …" (ForallWith): ([P, Q], the rest). None that the rest uses by name. Not
+        an equation or a comparison of a term with x in it, f(x) = 0: "for every z ∈ ℂ with f(z) = 0, Im(z) = 0 and …"
+        was judged worse than "for every z ∈ ℂ, if f(z) = 0, then …" in blind comparisons."""
+        def of_x(p):
+            return any(plain_var(s) == x and x not in free_vars(t) for s, _, t in comparison_forms(p))
+        conds, b = [], core(body)
+        while b[0] == "forall" and b[3] and not b[4] and of_x(b[5]) \
+                and self.compares(b[5], scope + [("_", "hyp")] * len(conds)):
+            conds.append(b[5])
+            body = b[6]
+            b = core(body)
+        return conds, body
+
+    def grouped(self, n, scope):
+        """A conjunction that starts with comparisons of two or more variables with one bound, x > 0 ∧ y > 0 ∧ …:
+        "x, y > 0" (AllEach), or "x, y > 0 and P" when more follows (EachAnd); one that starts with a chain, 1 ≤ a ∧
+        a ≤ 9 ∧ …: "1 ≤ a ≤ 9" (Chain, ChainAnd). Only from the start: Lean's ∧ groups to the right, x > 0 ∧ y > 0 ∧
+        P is x > 0 ∧ (y > 0 ∧ P), and a later group is read when its own conjunction is. Each comparison reads as a
+        plain relation, not "in ℝ, …". None otherwise."""
+        parts, tails = [], [n]
+        while core(tails[-1])[0] == "and" and len(parts) < 8:
+            parts.append(core(tails[-1])[1])
+            tails.append(core(tails[-1])[2])
+        parts.append(tails[-1])   # parts[i:] is the conjunction tails[i]
+        plain = {}
+
+        def reads(i):
+            if i not in plain:
+                plain[i] = self.compares(parts[i], scope, inline=True)
+            return plain[i]
+
+        self.inline = getattr(self, "inline", 0) + 1
+        try:
+            best = None
+            for s0, rule, b0 in comparison_forms(parts[0]):
+                if plain_var(s0) is None:
+                    continue
+                if rule == "CmpNe":
+                    # Never "x, y ≠ 0": a reader may take it to say x ≠ y as well, and "b, c ≠ d" in a list of
+                    # distinct elements, "z1 ≠ z2 and z2, z3 ≠ z4", read worse than the pairs one by one in blind
+                    # comparisons. So x ≠ 0 and y ≠ 0.
+                    continue
+                subjects = [plain_var(s0)]
+                for p in parts[1:]:
+                    s = next((plain_var(s) for s, r, b in comparison_forms(p) if r == rule and repr(core(b)) == repr(core(b0))
+                              and plain_var(s) is not None and plain_var(s) not in subjects), None)
+                    if s is None:
+                        break
+                    subjects.append(s)
+                k = next((i for i in range(len(subjects)) if not reads(i)), len(subjects))
+                if k >= 2 and (best is None or k > len(best[0])):
+                    best = (subjects[:k], rule, b0)
+            if best is not None:
+                subjects, rule, b0 = best
+                refs = [node("RVar", self.var(s)) for s in subjects]
+                each = node("EachTwo", refs[-2], refs[-1], node(rule, self.term(b0, scope)))
+                for r in reversed(refs[:-2]):
+                    each = node("EachMore", r, each)
+                if len(subjects) == len(parts):
+                    return node("AllEach", each)
+                return node("EachAnd", each, self.prop(tails[len(subjects)], scope))
+            # The middle term of a chain is not a number: "1 ≤ a ≤ 9" and "range(x) ≤ (0, 1) ≤ closure(range(x))", not
+            # "p(0) < 0 < p(1)", which in a list of sign cases ("p(0) > 0 and p(1) > 0") read worse than "p(0) < 0 and
+            # p(1) > 0" in blind comparisons.
+            chains = [(a, r1, b, r2, c) for a, r1, b in comparison_forms(parts[0]) for b2, r2, c in comparison_forms(parts[1])
+                      if repr(core(b)) == repr(core(b2)) and core(b)[0] != "nat"
+                      and ({r1, r2} <= ASCENDING or {r1, r2} <= DESCENDING)] if len(parts) >= 2 else []
+            chains.sort(key=lambda ch: ch[1] not in ASCENDING)   # 1 ≤ a ≤ 9 rather than 9 ≥ a ≥ 1
+            if chains and reads(0) and reads(1):
+                a, r1, b, r2, c = chains[0]
+                cmps = (self.term(a, scope), node(r1, self.term(b, scope)), node(r2, self.term(c, scope)))
+                if len(parts) == 2:
+                    return node("Chain", *cmps)
+                return node("ChainAnd", *cmps, self.prop(tails[2], scope))
+            return None
+        finally:
+            self.inline -= 1
+
+    def up_to(self, k, scope):
+        """The largest element m of {0, 1, …, k − 1}, where it is plain: k a numeral ≥ 3 (m = k − 1), or k = m + 1.
+        None otherwise."""
+        c = core(k)
+        if c[0] == "nat" and c[1] >= 3:
+            return node("NumT", self.numeral(c[1] - 1))
+        if is_const(c, "HAdd.hAdd") and len(c[2]) == 2 and core(c[2][1])[0] == "nat" and core(c[2][1])[1] == 1:
+            return self.term(c[2][0], scope)
+        return None
+
     def binds(self, chosen):
         """Objects chosen at once, [(name, type)] in Lean's order, as Binds. The first ones, when they have one type,
         form one group: "q, w, h ∈ ℕ and an element M of …" (ManyBind). Only the first: after another object a group
@@ -1220,7 +1562,8 @@ class Selector:
             groups = [([x], groups[0][1]) for x in groups[0][0]] + groups[1:]
         out = None
         for xs, dom in reversed(groups):
-            first, ty = self.var(xs[0]), self.ty(dom)
+            # The objects are chosen by ∃ over data (∃ x : T with T not a proposition): their types are data.
+            first, ty = self.var(xs[0]), self.ty_of(dom, True)
             if len(xs) == 1:
                 out = node("OneBind", first, ty) if out is None else node("MoreBinds", first, ty, out)
             else:
@@ -1241,6 +1584,17 @@ class Selector:
                              "write yet")
         if self.typed_casts and "opaque" in n[3:]:
             return node("LblApp", self.lbl(n[1]), self.args(args, scope))
+        if n[1] == "Int.cast" and "intcast" in self.modes and len(n) > 3 and isinstance(n[3], dict):
+            # Mode "intcast": a conversion of an integer is written (↑X : T), and only it, for where Lean neither
+            # places it nor elaborates X before converting it (X = *val*(u) for a unit u of ℤ). The arrow and T show
+            # what it converts to, which v0.1's label *int cast*(X) did not; mode
+            # "casts" writes an arrow at every conversion.
+            return node("As", node("Cast", self.term(args[0], scope)),
+                        self.ty(show_implicits(hide_proofs(n[3]["type"]), implicit_level(self.modes))))
+        if id(n) in getattr(self, "relation_nodes", ()) and "casts" not in self.modes:
+            # Inside "in T, a ≤ b" (InLe…): Lean converts to T by itself, from the type the relation's sides are given;
+            # only the conversions in_nodes lists, not those in an exponent, under ⁻¹ or in another function's argument.
+            return self.term(args[0], scope)
         if self.typed_casts and len(n) > 3 and isinstance(n[3], dict):
             x = self.term(args[0], scope)
             return node("As", node("Cast", x) if "casts" in self.modes else x,
@@ -1248,6 +1602,11 @@ class Selector:
         if "casts" in self.modes:
             return node("Cast", self.term(args[0], scope))
         return self.term(args[0], scope)
+
+    def typed_ty(self, n):
+        """The type (a Ty tree) that mode "typed" writes for a conversion, or mode "numerals" for a numeral."""
+        t = n[2]["type"] if n[0] == "nat" else n[3]["type"]
+        return self.ty(show_implicits(hide_proofs(stow_uses(t)), implicit_level(self.modes)))
 
     def sym_ty(self, n, data=False):
         """A type where a reading names it rather than describing its elements (a function's domain or codomain,
@@ -1317,7 +1676,11 @@ class Selector:
         types = {}
 
         def fresh(letters):
-            name = next(c for c in letters if c not in taken)
+            name = next((c for c in letters if c not in taken), None)
+            if name is None:
+                # An extension's letters too ("o" is reserved for little o, o( )).
+                raise ValueError(f"no free name among {', '.join(letters)}: each is used or reserved (reserved: "
+                                 f"{', '.join(sorted(set(letters) & RESERVED)) or 'none'})")
             taken.add(name)
             return name
 
@@ -1404,6 +1767,60 @@ class Selector:
             body = body[6]
         return out, body
 
+    def fun_def(self, x, dom, hyp, scope):
+        """An equation f = (x ↦ b) right after the binder of f, a function or sequence whose values are data, f not in
+        b: "Let f be the function from A to B defined by f(x) = b." Returns the λ's variables (one for each argument
+        it takes, up to f's number of arguments) and the tree of b, or None."""
+        d = core(dom)
+        if d[0] != "forall" or d[3] or d[4] or d[2] == "inst":
+            return None
+        arity, cod = 1, core(d[6])
+        while cod[0] == "forall" and not cod[3] and not cod[4] and cod[2] != "inst":
+            arity, cod = arity + 1, core(cod[6])
+        h = core(hyp)
+        if cod[0] == "sort" or not is_const(h, "Eq") or len(h[2]) != 2 or core(h[2][0]) != ["var", x, []] \
+                or core(h[2][1])[0] != "lam" or x in free_vars(h[2][1]):
+            return None
+        names, b, inner = [], h[2][1], scope + [(x, "var")]
+        while core(b)[0] == "lam" and len(names) < arity:
+            lam = core(b)
+            # A λ of a property, an unnamed variable, or a pair pattern ((a, b) ↦ X) keeps "with f = …".
+            if lam[4] or not re.fullmatch(NAME, lam[1]) or lam[1] == x or lam[1] in names \
+                    or self.pair_pattern(lam[1], lam[2], lam[3], inner) is not None:
+                return None
+            names.append(lam[1])
+            inner = inner + [(lam[1], "var")]
+            b = lam[3]
+        return name_list([node("RVar", self.var(v)) for v in names]), self.term(b, inner)
+
+    def call_if(self, g, dom, body, scope):
+        """A property of one argument defined by an equivalence right after its binder, g not in Q:
+        ∀ (g : T → Prop), (∀ (x : T), g x ↔ Q) → … reads "Call an element x of T g if Q.", and g of one argument
+        reads "X is g" from then on (self.called). Returns the tree, or None. A name of one letter (P, Q₁) keeps
+        "Let P be a function from T to Prop" and P(X): "Call a list l P if …" and "l is P" read badly, and a blind
+        comparison preferred the old reading there."""
+        if not (len(g) > 1 and g[0].isalpha() and g[1].isalpha()):
+            return None
+        d, h = core(dom), core(body)
+        if d[0] != "forall" or d[3] or d[4] or d[2] == "inst" or core(d[6])[0] != "sort" or core(d[6])[1] != "Prop" \
+                or h[0] != "forall" or not h[3] or h[4]:
+            return None
+        q = core(h[5])
+        if q[0] != "forall" or q[3] or q[2] == "inst" or core(q[5]) != core(d[5]) or core(q[5])[0] == "sort" \
+                or not re.fullmatch(NAME, q[1]) or q[1] == g:
+            return None
+        iff = core(q[6])
+        if iff[0] != "iff":
+            return None
+        lhs = core(iff[1])
+        if lhs[0] != "var" or lhs[1] != g or len(lhs[2]) != 1 or core(lhs[2][0]) != ["var", q[1], []] \
+                or g in free_vars(iff[2]):
+            return None
+        tree = self.prop(iff[2], scope + [(g, "var"), (q[1], "var")])
+        self.called.add(g)
+        return node("CallIf", self.var(g), self.var(q[1]), self.ty_of(q[5], True), tree,
+                    self.outline(h[6], scope + [(g, "var"), ("_", "hyp")], True))
+
     def outline(self, n, scope, started=False):
         return self.emit_ready(scope, lambda sc: self.step(n, sc, started or len(sc) > len(scope)))
 
@@ -1475,6 +1892,50 @@ class Selector:
                 return node("PVar", self.var(names[prefix]))
             return node("PPair", pat(prefix + "1"), pat(prefix + "2"))
         return (pat("1"), pat("2")), map_chains(body, x, build), [names[p] for p in tree]
+
+    def tuple_case(self, n, scope):
+        """A match with one case whose pattern is a tuple of new variables, `match t with | (a, b, c) => v` (Lean's
+        `{(a, b) : α × β | P}` and `fun (a, b) => P` make one): t, the pattern's two halves (Pats: a, and (b, c)), v
+        and the variables. Every value of t matches such a pattern. A case whose pattern is one variable u, `match t
+        with | u => v`, is v with t for u: then the pattern is None. None when the match is another, or a variable of
+        the pattern is already in scope or occurs in t (v0.2)."""
+        n = core(n)
+        if n[0] != "match" or len(n) < 4 or len(n[1]) != 1 or len(n[2]) != 1:
+            return None
+        alt = n[2][0]
+        if len(alt) < 4 or len(alt[2]) != 1:
+            return None
+        t, pattern, value = n[1][0], core(alt[2][0]), alt[3]
+        names = [p[1] for p in alt[1] if is_node(p) and p[0] == "pvar"]
+        if len(names) != len(alt[1]) or len(set(names)) != len(names) or set(names) & free_vars(t) \
+                or set(names) & {v for v, _ in scope}:
+            return None
+        if len(names) == 1 and pattern == ["var", names[0], []]:
+            if free_vars(t) & binder_names(value):
+                return None   # t's variables would be captured inside v
+            # subst_var, not substitute: u applied, u a, is replaced too, and a binder of u hides it.
+            try:
+                value = subst_var(value, names[0], t)
+            except NotInline:
+                return None
+            return (None if names[0] in free_vars(value) else (t, None, value, []))
+        used = []
+
+        def pat(p):
+            p = core(p)
+            if p[0] == "var" and not p[2] and p[1] in names and p[1] not in used:
+                used.append(p[1])
+                return node("PVar", self.var(p[1]))
+            parts = [a for a in p[2] if is_node(a)] if p[0] == "const" else []
+            if p[0] == "const" and p[1] == "Prod.mk" and len(parts) == 2:
+                first, second = pat(parts[0]), pat(parts[1])
+                return None if first is None or second is None else node("PPair", first, second)
+            return None
+        parts = [a for a in pattern[2] if is_node(a)] if is_const(pattern, "Prod.mk") else []
+        halves = [pat(a) for a in parts] if len(parts) == 2 else [None]
+        if None in halves or len(used) != len(names):
+            return None
+        return t, halves, value, names
 
     def class_adj(self, k):
         """A class as said of a type: "infinite", "*inhabited*" (an adjective) or "a *field*" (a noun)."""
@@ -1686,6 +2147,21 @@ class Selector:
             inner = scope + [(x, "var")] + [("_", "hyp")] * len(hyps)
             v = self.var(x)
             first = core(hyps[0]) if hyps else None
+            called = None if hyps else self.call_if(x, dom, body, scope)
+            if called is not None:
+                return called
+            defined = self.fun_def(x, dom, hyps[0], scope) if hyps else None
+            if defined is not None:
+                # "Let f be the function from ℝ to ℝ defined by f(x) = b."; a second hypothesis is a sentence of its own.
+                return node("LetFunDef", v, self.ty_of(dom, True), defined[0], defined[1],
+                            self.outline(body[6], scope + [(x, "var"), ("_", "hyp")], True))
+            if first and is_const(first, "Eq") and len(first[2]) == 2 and core(first[2][0]) == ["var", x, []] \
+                    and x not in free_vars(first[2][1]) and core(dom)[0] != "sort" \
+                    and not is_const(first[2][1], "HMod.hMod"):
+                # "Let x ∈ ℕ be 16."; a second hypothesis is a sentence of its own, as after LetFunDef. Not a remainder:
+                # "Let r ∈ ℕ be 1342 mod 13" also reads as a congruence, so it keeps "with r = 1342 mod 13".
+                return node("LetTyBe", v, self.ty_of(dom, True), self.term(first[2][1], scope),
+                            self.outline(body[6], scope + [(x, "var"), ("_", "hyp")], True))
             if first and dom == NAT and is_const(first, "LE.le") and first[2][1] == ["var", x, []]:
                 if len(hyps) > 2:
                     raise ValueError("A lower bound and two more hypotheses after one binder")
@@ -1693,8 +2169,10 @@ class Selector:
                 if len(hyps) == 2:
                     return node("LetGeWith", v, lo, self.prop(hyps[1], scope + [(x, "var")]),
                                 self.outline(rest, inner, True))
-                if core(rest)[0] in ("and", "not", "const", "var") and not self.definitions:
-                    # A final claim under "for every t ≥ T" fits in one sentence.
+                if core(rest)[0] in ("and", "not", "const", "var") and not self.definitions \
+                        and not (core(rest)[0] == "and" and not all(simple_claim(p) for p in conjuncts(rest))):
+                    # A final claim under "for every t ≥ T" fits in one sentence; a conjunction with a part that is
+                    # not one clause is "Let t ≥ T." and its parts as bullets.
                     try:
                         return node("Claim", node("ForallAtLeast", v, lo, self.prop(rest, inner)))
                     except NotInline:
@@ -1733,8 +2211,8 @@ class Selector:
                 return node("ThereAre", binds, deps, inner)
             (x, dom), = chosen
             if deps is None:
-                return node("ThereIsFree", self.var(x), self.ty(dom), inner)
-            return node("ThereIs", self.var(x), self.ty(dom), deps, inner)
+                return node("ThereIsFree", self.var(x), self.ty_of(dom, True), inner)
+            return node("ThereIs", self.var(x), self.ty_of(dom, True), deps, inner)
         if n[0] == "exists":
             _, h, _, dom, body = n
             # Any other existential over a proof: state the fact and name it for later use.
@@ -1809,6 +2287,18 @@ class Selector:
             if kind == "type":
                 # "By definition, *words* are lists of Booleans.", "By definition, elements of *stream*(n, k) are …".
                 return node("DefinedType", self.ty(c[2][0]), self.ty_of(c[2][1], True))
+            found = sup_where(c[2][1])
+            if found is not None and len(conjuncts(found[1])) >= 2:
+                # "By definition, X is the maximum of v over all x with the following properties, or 0 if there are
+                # none:" and one bullet per condition, as AllHold's bullets.
+                xs, cond, body = found
+                inner = scope + [(x, "var") for x in xs]
+                items = [node("Claim", self.prop(x, inner)) if quantified_claim(x) or simple_claim(x)
+                         else self.outline(x, inner) for x in conjuncts(cond)]
+                v = self.term(body, inner)
+                vs = [self.var(x) for x in xs]
+                return node("ByDefinitionMax" + ("" if len(xs) == 1 else str(len(xs))), self.term(c[2][0], scope),
+                            *vs, chain("OneItem", "MoreItems", items), v)
             return None
         raise ValueError(f"Not a definition statement of {const}")
 
@@ -1865,7 +2355,8 @@ class Selector:
 
     def ty(self, n, data=False):
         """The tree of a type. data: the type is known to be data, not a proposition (a variable's type in "Let x be
-        a …", a defined type's body), and so is every function codomain inside it: a function type there whose
+        a …", or of a variable that ∃ chooses or ∀ binds when Lean's export marks its type as not a proposition, a
+        defined type's body), and so is every function codomain inside it: a function type there whose
         arguments include a proof or an instance cannot read "a proof that …" (its values are data, not proofs).
         Call it as ty_of(n, data), which an extension's older ty(self, n) accepts too."""
         if not data and n is getattr(self, "_data_for", None):
@@ -1931,7 +2422,8 @@ class Selector:
                 tree = construction(self, n)
                 if tree is not None:
                     return tree
-            simple = {"Real": "TReal", "Int": "TInt", "Complex": "TComplex", "Bool": "TBool", "ENNReal": "TZeroToInfinity"}
+            simple = {"Real": "TReal", "Int": "TInt", "Complex": "TComplex", "Bool": "TBool", "ENNReal": "TZeroToInfinity",
+                      "Rat": "TRat", "NNReal": "TNonnegReal", "PNat": "TPosNat"}
             if n[1] in simple and not n[2]:
                 return simple[n[1]]
             if n[1] == "EuclideanSpace" and len(n[2]) == 2 and is_const(n[2][0], "Real") and not core(n[2][0])[2] \
@@ -1944,6 +2436,11 @@ class Selector:
             if n[1] == "Set.Elem" and len(n[2]) == 1:
                 return node("TMember", self.term(n[2][0], []))
             two = {"Equiv": "TEquiv", "Prod": "TProd", "Sum": "TSum", "Function.Embedding": "TEmbed"}
+            if n[1] == "Prod" and len(n[2]) == 2 and is_const(n[2][1], "Prod") and len(core(n[2][1])[2]) == 2 \
+                    and not self.nested_tuples:
+                # A × (B × C) is A × B × C, its elements tuples, as in Lean (see nested_projection).
+                inner = core(n[2][1])[2]
+                return node("TTuple", self.sym_ty(n[2][0]), self.sym_ty(inner[0]), self.sym_ty(inner[1]))
             if n[1] in two and len(n[2]) == 2:
                 return node(two[n[1]], self.sym_ty(n[2][0]), self.sym_ty(n[2][1]))
             if not n[2]:
@@ -1957,7 +2454,7 @@ class Selector:
             if data:
                 # Lean's ∀ and → make data types as well as propositions: (z : X) → P z → X, or a function of a type
                 # and its instances with values in ℝ, is a function whose values are data. "a proof that (if P,
-                # then X holds)" would say something else (a review of v0.1's rules, 12-09).
+                # then X holds)" would say something else.
                 raise ValueError("a function whose arguments include a proof or an instance and whose values are "
                                  "data, which a reading does not write yet")
             # A proposition as the type of a variable (a λ over a proof): "a proof that P".
@@ -1965,10 +2462,34 @@ class Selector:
         raise ValueError(f"Unsupported binder type {n}")
 
     # ---------- propositions ----------
+    def inline_pair(self, label, n, scope):
+        """A and B, A or B, A if and only if B within one sentence: the comparisons inside read "in T, …" only where
+        that saves two or more type annotations (the relations' branch)."""
+        self.inline = getattr(self, "inline", 0) + 1
+        try:
+            return node(label, self.prop(n[1], scope), self.prop(n[2], scope))
+        finally:
+            self.inline -= 1
+
+    def in_nodes(self, t, casts, real):
+        """The conversions and numerals that "in T, …" leaves out: those arith_casts found, and in ℝ also those that
+        real_casts found in the arguments of a real function, where Lean converts to ℝ by itself."""
+        nodes = {id(x) for x in casts}
+        if t == "TReal":
+            nodes |= {id(x) for x in real if self.typed_ty(x) == "TReal"}
+        return nodes
+
     def prop(self, n, scope):
         n = zeta(core(n))
-        if n[0] == "match":   # a match of propositions is read as the matcher's application
-            return self.prop(n[3], scope)
+        if n[0] == "match":
+            case = self.tuple_case(n, scope)
+            if case is not None:
+                t, pattern, value, names = case
+                if pattern is None:
+                    return self.prop(value, scope)   # match t with | u => P: P with t for u
+                return node("WithPat", *pattern, self.term(t, scope),
+                            self.prop(value, scope + [(v, "var") for v in names]))
+            return self.prop(n[3], scope)   # another match of propositions is read as the matcher's application
         if n[0] == "using":
             p = self.prop(n[2], scope)
             for i in n[1]:
@@ -1990,18 +2511,26 @@ class Selector:
                 h = core(b[5])
                 if is_const(h, "LE.le") and h[2][1] == ["var", x, []] and dom == NAT:
                     return node("ForallAtLeast", self.var(x), self.term(h[2][0], scope), self.prop(b[6], inner))
+                if is_const(h, "GE.ge") and h[2][0] == ["var", x, []] and dom == NAT:
+                    # x ≥ lo is lo ≤ x by definition (GE.ge), which ForallAtLeast's Lean side writes.
+                    return node("ForallAtLeast", self.var(x), self.term(h[2][1], scope), self.prop(b[6], inner))
                 if is_const(h, "Membership.mem") and h[2][1] == ["var", x, []]:
                     return node("ForallIn", self.var(x), self.term(h[2][0], scope), self.prop(b[6], inner))
                 if below(h, x) and dom == NAT:
                     return node("ForallBelow", self.var(x), self.term(core(h)[2][1], scope), self.prop(b[6], inner))
+                conds, rest = self.guards(body, x, inner)
+                if conds:
+                    # "for every x ∈ ℝ with x ≠ 0, P": ∀ x : ℝ, x ≠ 0 → P.
+                    return node("ForallWith", self.var(x), self.ty_of(dom, True), self.conds(conds, inner),
+                                self.prop(rest, inner + [("_", "hyp")] * len(conds)))
             group, inner_body = [x], body
             while core(inner_body)[0] == "forall" and not core(inner_body)[3] and core(inner_body)[5] == dom:
                 group.append(core(inner_body)[1])
                 inner_body = core(inner_body)[6]
             if len(group) > 1:
-                return node("ForallMany", name_list([node("RVar", self.var(g)) for g in group]), self.ty(dom),
+                return node("ForallMany", name_list([node("RVar", self.var(g)) for g in group]), self.ty_of(dom, True),
                             self.prop(inner_body, scope + [(g, "var") for g in group]))
-            return node("ForallOne", self.var(x), self.ty(dom), self.prop(body, inner))
+            return node("ForallOne", self.var(x), self.ty_of(dom, True), self.prop(body, inner))
         if t == "exists" and not n[2] and core(n[4])[0] == "exists" and not core(n[4])[2]:
             # ∃ q, ∃ w, …, P: "there are q, w ∈ ℕ and … such that P", one "such that" for all of them.
             chosen, body = [], n
@@ -2009,10 +2538,20 @@ class Selector:
                 b = core(body)
                 chosen.append((b[1], b[3]))
                 body = b[4]
-            return node("ExistsMany", self.binds(chosen), self.prop(body, scope + [(c, "var") for c, _ in chosen]))
+            inner = scope + [(c, "var") for c, _ in chosen]
+            conds, rest = proof_conds(body)
+            if conds:
+                # "there are m, n ∈ ℕ with P and Q such that R": ∃ m n, ∃ (_ : P), ∃ (_ : Q), R.
+                return node("ExistsManyWith", self.binds(chosen), self.conds(conds, inner),
+                            self.prop(rest, inner + [("_", "hyp")] * len(conds)))
+            return node("ExistsMany", self.binds(chosen), self.prop(body, inner))
         if t == "exists" and not n[2]:
             _, x, _, dom, body = n
             inner = scope + [(x, "var")]
+            conds, rest = proof_conds(body)
+            if conds:
+                return node("ExistsWith", self.var(x), self.ty_of(dom, True), self.conds(conds, inner),
+                            self.prop(rest, inner + [("_", "hyp")] * len(conds)))
             b = core(body)
             if b[0] == "and" and is_const(b[1], "Membership.mem") and core(b[1])[2][1] == ["var", x, []]:
                 return node("ExistsIn", self.var(x), self.term(core(b[1])[2][0], scope), self.prop(b[2], inner))
@@ -2020,7 +2559,7 @@ class Selector:
                 return node("ExistsGe", self.var(x), self.term(core(b[1])[2][1], scope), self.prop(b[2], inner))
             if b[0] == "and" and below(b[1], x) and dom == NAT:
                 return node("ExistsBelow", self.var(x), self.term(core(b[1])[2][1], scope), self.prop(b[2], inner))
-            return node("ExistsSuch", self.var(x), self.ty(dom), self.prop(body, inner))
+            return node("ExistsSuch", self.var(x), self.ty_of(dom, True), self.prop(body, inner))
         if t == "and":
             shared = self.shared_subject(n, scope)
             if shared is not None:
@@ -2029,11 +2568,14 @@ class Selector:
                 p, q = core(n[1]), core(core(n[2])[1])
                 return node("Mem", self.term(p[2][1], scope),
                             node("Diff", self.term(p[2][0], scope), self.term(q[2][0], scope)))
-            return node("And", self.prop(n[1], scope), self.prop(n[2], scope))
+            grouped = self.grouped(n, scope)
+            if grouped is not None:
+                return grouped
+            return self.inline_pair("And", n, scope)
         if t == "or":
-            return node("Or", self.prop(n[1], scope), self.prop(n[2], scope))
+            return self.inline_pair("Or", n, scope)
         if t == "iff":
-            return node("Iff", self.prop(n[1], scope), self.prop(n[2], scope))
+            return self.inline_pair("Iff", n, scope)
         if t == "not":
             m = core(n[1])
             if is_const(m, "Membership.mem"):
@@ -2050,13 +2592,16 @@ class Selector:
                 self.negated.add(framed[head])
                 return "(sn_" + inner[len("(s_"):]
             # "*label*(X, Y) does not hold", "P(X) does not hold" and "A ⊈ B" for the commonest negations.
-            for holds, fails in (("LblHolds", "LblFails"), ("VarHolds", "VarFails"), ("Sub", "NotSub")):
+            for holds, fails in (("LblHolds", "LblFails"), ("VarHolds", "VarFails"), ("IsCalled", "IsNotCalled"),
+                                 ("Sub", "NotSub")):
                 if inner.startswith(f"({holds} "):
                     return f"({fails} " + inner[len(holds) + 2:]
             return node("Not", inner)
         if t == "var":
             if not n[2]:
                 return node("VarProp", self.var(n[1]))
+            if n[1] in self.called and len(n[2]) == 1:
+                return node("IsCalled", self.var(n[1]), self.term(n[2][0], scope))   # "S is good" (CallIf)
             return node("VarHolds", self.var(n[1]), self.args(n[2], scope))
         if t == "const":
             c, args = n[1], n[2]
@@ -2064,6 +2609,15 @@ class Selector:
                 tree = construction(self, n, scope)
                 if tree is not None:
                     return tree
+            if c in ("IsLeast", "IsGreatest"):
+                shown = [a for a in args if is_node(a) and a[0] != "named"]
+                s = core(shown[0]) if len(shown) == 2 else None
+                lam = core(s[2][0]) if s and s[0] == "const" and s[1] in ("setOf", "Set.ofPred") and s[2] else None
+                if lam and lam[0] == "lam" and lam[1] not in free_vars(shown[1]) \
+                        and self.tuple_case(lam[3], scope) is None and lam[1] not in {v for v, _ in scope}:
+                    # "a is the least x ∈ T such that P" (v0.2), not "a is the *least element* of {x ∈ T : P}".
+                    return node("IsLeastSuch" if c == "IsLeast" else "IsGreatestSuch", self.term(shown[1], scope),
+                                self.var(lam[1]), self.ty(lam[2]), self.prop(lam[3], scope + [(lam[1], "var")]))
             if c == "Membership.mem":
                 return node("Mem", self.term(args[1], scope), self.term(args[0], scope))
             if c == "HasSubset.Subset" and is_const(args[0], "Set.range") and self.is_var(core(args[0])[2][0]):
@@ -2085,12 +2639,46 @@ class Selector:
                 return node("IsPrefix", self.term(args[0], scope), self.term(args[1], scope))
             if c == "Eq" and is_const(args[0], "Set.range") and self.is_var(core(args[0])[2][0]):
                 return node("ValuesExactly", self.var(var_name(core(args[0])[2][0])), self.term(args[1], scope))
+            if c == "Eq" and len(args) == 2:
+                # t = (if P then true else false), or t = decide P: "t = *true* exactly when P".
+                b = core(args[1])
+                if is_const(b, "Decidable.decide") and len(b[2]) == 1:
+                    return node("EqTrueWhen", self.term(args[0], scope), self.prop(b[2][0], scope))
+                if is_const(b, "ite") and len(b[2]) == 3 and is_const(b[2][1], "Bool.true") and not core(b[2][1])[2] \
+                        and is_const(b[2][2], "Bool.false") and not core(b[2][2])[2]:
+                    return node("EqTrueWhen", self.term(args[0], scope), self.prop(b[2][0], scope))
             if c in RELATIONS and len(args) == 2:
                 info = next((x for x in n[3:] if isinstance(x, dict) and "arith" in x), None)
                 why = inexact(c, n, info["arith"], info.get("by"), info.get("ambiguous")) if info is not None else None
                 if why:   # d ∣ q in a ring that wraps around ({0, …, 4}: 2 ∣ 1)
                     raise ValueError(f"{why}, which a reading does not write yet")
-                return node(RELATIONS[c], self.term(args[0], scope), self.term(args[1], scope))
+                casts, real = [], []
+                for a in args:
+                    arith_casts(a, casts, "numerals" in self.modes)
+                    real_casts(a, real, "numerals" in self.modes)
+                types = {self.typed_ty(x) for x in casts}
+                # Only into ℤ, ℝ and ℂ, where a conversion keeps every value and the arithmetic is exact (a rule
+                # audit: in {0, …, n − 1} it would wrap around).
+                if self.typed_casts and c != "Dvd.dvd" and len(types) == 1 and next(iter(types)) in IN_TYPES \
+                        and getattr(self, "relation_type", None) is None and "casts" not in self.modes \
+                        and (not getattr(self, "inline", 0) or len(casts) >= 2):
+                    # Mode "typed", where Lean alone would compute in ℕ: "in ℝ, a ≤ b" once, not (X : ℝ) at each
+                    # conversion or numeral; the Lean side gives both sides the type T, and Lean puts the conversions
+                    # back. Inside "and", "or" or "if and only if" in one sentence, only where it saves two or more
+                    # (blind comparison: "(in ℤ, −η ≤ u) and in ℤ, u ≤ η" reads worse than −(η : ℤ) ≤ u and …).
+                    t = types.pop()
+                    self.relation_type, self.relation_nodes = t, self.in_nodes(t, casts, real)
+                    try:
+                        a, b = self.term(args[0], scope), self.term(args[1], scope)
+                    finally:
+                        self.relation_type, self.relation_nodes = None, set()
+                    return node("In" + RELATIONS[c], t, a, b)
+                # Mode "few": both sides are one arithmetic expression (binrel%), not those of ∣.
+                expr = self.arith_tree(args) if "few" in self.modes and c != "Dvd.dvd" else None
+                self.pending_tree = expr
+                a = self.term(args[0], scope)
+                self.pending_tree = expr
+                return node(RELATIONS[c], a, self.term(args[1], scope))
             if c in ("Filter.Frequently", "Filter.Eventually") and len(args) == 2 \
                     and is_const(args[1], "Filter.atTop") and core(args[0])[0] == "lam" \
                     and (c == "Filter.Eventually" or is_const(core(args[0])[2], "Nat")):
@@ -2123,8 +2711,33 @@ class Selector:
                 # "b → ∞ as x → ∞ in T", for x in ℕ, ℤ, ℚ or ℝ, where x → ∞ means what it says (an LLM audit: on an
                 # empty type, or one with a largest element, atTop is not "x grows")
                 lam = core(args[0])
-                return node("TendstoTop", self.var(lam[1]), self.ty(lam[2]),
-                            self.term(lam[3], scope + [(lam[1], "var")]))
+                inner = scope + [(lam[1], "var")]
+                casts, real = [], []
+                arith_casts(lam[3], casts, "numerals" in self.modes)
+                real_casts(lam[3], real, "numerals" in self.modes)
+                types = {self.typed_ty(x) for x in casts}
+                if self.typed_casts and len(types) == 1 and next(iter(types)) in IN_TYPES \
+                        and getattr(self, "relation_type", None) is None and "casts" not in self.modes:
+                    # Mode "typed": "in ℝ, b → ∞ as x → ∞ in ℕ", not (b : ℝ) at each conversion, as InLe; Lean puts
+                    # the conversions back.
+                    t = types.pop()
+                    self.relation_type, self.relation_nodes = t, self.in_nodes(t, casts, real)
+                    try:
+                        b = self.term(lam[3], inner)
+                    finally:
+                        self.relation_type, self.relation_nodes = None, set()
+                    return node("InTendstoTop", t, self.var(lam[1]), self.ty(lam[2]), b)
+                return node("TendstoTop", self.var(lam[1]), self.ty(lam[2]), self.term(lam[3], inner))
+            if c == "Filter.Tendsto" and len(args) == 3 and is_const(args[1], "Filter.atTop") \
+                    and is_const(args[2], "nhds") and core(args[0])[0] == "lam" \
+                    and is_const(core(args[0])[2], "Nat", "Int", "Rat", "Real"):
+                # "b → a as x → ∞ in T", for x in ℕ, ℤ, ℚ or ℝ as TendstoTop: the limit a of b in the topology of b's
+                # type, nhds's explicit argument (the others are implicit, and Lean infers them from b)
+                point = [a for a in core(args[2])[2] if not (is_node(a) and a[0] in ("named", "instance"))]
+                if len(point) == 1:
+                    lam = core(args[0])
+                    return node("TendstoNhdsTop", self.var(lam[1]), self.ty(lam[2]),
+                                self.term(lam[3], scope + [(lam[1], "var")]), self.term(point[0], scope))
             if c == "Nat.ModEq" and len(args) == 3:
                 return node("ModEq", *(self.term(a, scope) for a in args))
             self.frame_missed(c, args, claim=True)
@@ -2252,8 +2865,30 @@ class Selector:
         except NotInline:
             return None
 
+    def arith_tree(self, sides):
+        """A new arithmetic expression (mode "few"): Lean elaborates the operands of +, −, ·, /, negation and the base
+        of a power together, and both sides of =, ≠, <, ≤, >, ≥ (binop%, binrel%), giving them one type, so that one
+        numeral written with its type types them all. "typed" is True when a conversion written with its type (mode
+        "typed") already does, or, with mode "fewer", when a variable is one of its operands: a variable there has
+        the expression's type (Export shows a conversion as its own node), which the reading states where it
+        introduces the variable (2 · x, x ∈ ℝ)."""
+        def variable(n):
+            n = core(n)
+            if n[0] == "var":
+                return True
+            if n[0] == "const" and n[1] in ARITHMETIC:
+                return any(variable(a) for a in n[2])
+            return n[0] == "const" and n[1] == "HPow.hPow" and bool(n[2]) and variable(n[2][0])
+        casts = []
+        for s in sides:
+            arith_casts(s, casts)
+        written = self.typed_casts and any(id(c) not in getattr(self, "relation_nodes", ()) for c in casts)
+        return {"typed": written or ("fewer" in self.modes and any(variable(s) for s in sides))}
+
     def term(self, n, scope):
         n = zeta(core(n))
+        # The arithmetic expression this term is an operand of (mode "few"), handed down by its parent.
+        expr, self.pending_tree = getattr(self, "pending_tree", None), None
         # A structure's entry reads its constructor (final, mode "typedlet"): only this call, not the values inside.
         making, self.making = getattr(self, "making", False), False
         if n[0] == "match":
@@ -2268,8 +2903,16 @@ class Selector:
             if len(n) > 2 and isinstance(n[2], dict) and not exact_numeral(n[1], n[2]["type"], n[2].get("head", "")):
                 raise ValueError(f"the numeral {n[1]} of a type that wraps around may be another number, which a "
                                  "reading does not write yet")
+            if "numerals" in self.modes and id(n) in getattr(self, "relation_nodes", ()):
+                # Inside "in T, a = b" (InEq…): the numeral takes the type T from the relation (one arith_casts found).
+                return node("NumT", self.numeral(n[1]))
             if "numerals" in self.modes and len(n) > 2 and isinstance(n[2], dict):
-                # Mode "numerals": a numeral of another type than ℕ is written with its type (the export records it).
+                # Mode "numerals": a numeral of another type than ℕ is written with its type (the export records it);
+                # with mode "few", only the first one of each arithmetic expression, which types the others.
+                if "few" in self.modes and expr is not None:
+                    if expr["typed"]:
+                        return node("NumT", self.numeral(n[1]))
+                    expr["typed"] = True
                 return node("As", node("NumT", self.numeral(n[1])),
                             self.ty(show_implicits(hide_proofs(stow_uses(n[2]["type"])), implicit_level(self.modes))))
             return node("NumT", self.numeral(n[1]))
@@ -2285,6 +2928,11 @@ class Selector:
             # A λ that the export made by η-expansion, and in mode "binders" every λ, states its variable's type.
             typed = (len(n) > 5 and n[5] is True) or "binders" in self.modes
             if is_prop:
+                case = self.tuple_case(body, scope)
+                if not typed and case is not None and case[1] is not None and core(case[0]) == ["var", x, []] \
+                        and x not in free_vars(case[2]):
+                    # fun (a, b) => P: a property of tuples by their components.
+                    return node("LamPPat", *case[1], self.prop(case[2], scope + [(v, "var") for v in case[3]]))
                 if typed or (x in free_vars(body) and only_coerced(x, body)):
                     # A variable that occurs only under coercions: Lean cannot infer its type from the body.
                     return node("LamPTy", self.var(x), self.sym_ty(n[2]), self.prop(body, inner))
@@ -2303,6 +2951,8 @@ class Selector:
             c, args = n[1], n[2]
             info = next((x for x in n[3:] if isinstance(x, dict) and "arith" in x), None)
             why = inexact(c, n, info["arith"], info.get("by"), info.get("ambiguous")) if info is not None else None
+            if why and c == "Inv.inv" and zmod_inverse(n, info["arith"], self.types, self.primes):
+                why = None   # x⁻¹ in ℤ/mℤ where it is x's inverse (ZMOD_INV)
             if why:
                 # Arithmetic not known to be exact (an allow-list, `inexact`): the conventions say that a reading's
                 # arithmetic is exact, so the statement has no reading yet.
@@ -2334,13 +2984,22 @@ class Selector:
                 return node("NatDiv" if c == "HDiv.hDiv" else "NatSub", self.term(args[0], scope),
                             self.term(args[1], scope))
             if c in OPERATORS and len(args) == 2:
+                # Mode "few": the operands of +, −, ·, / and a power's base are in this expression; an exponent is
+                # an expression of its own.
+                arith = "few" in self.modes and (c in ARITHMETIC or c == "HPow.hPow")
+                if arith and expr is None:
+                    expr = self.arith_tree([n])
+                self.pending_tree = expr if arith else None
                 # A finite set on the left of ∪, ∩ or ∖ keeps its coercion: Lean elaborates that side first.
                 left = (node("FinsetSet", self.term(core(args[0])[2][0], scope))
                         if is_const(args[0], "Finset.toSet") and len(core(args[0])[2]) == 1 else self.term(args[0], scope))
+                self.pending_tree = expr if arith and c != "HPow.hPow" else None
                 return node(OPERATORS[c], left, self.term(args[1], scope))
             if c == "Neg.neg" and len(args) == 1:
+                if "few" in self.modes:
+                    self.pending_tree = expr if expr is not None else self.arith_tree([n])
                 return node("Neg", self.term(args[0], scope))
-            if c == "Nat.cast" and len(args) == 1:
+            if c in ("Nat.cast", "Int.cast") and len(args) == 1:
                 return self.cast(n, args, scope)
             if c == "Nat.succ" and len(args) == 1:
                 # Nat.succ n is n + 1 (definitionally).
@@ -2351,8 +3010,8 @@ class Selector:
                     for a in args[1:]):
                 # if h : P then a else b where h is used at most as the proof in ⟨X⟩ or as a hidden proof argument
                 # (`c (h := by assumption)`, `hide_proofs`), both of which Lean finds by assumption, reads "(a if P, and
-                # b otherwise)"; the rule's Lean side `if ir_h : P then …` has the hypothesis. As in tcs-rounds3's
-                # *cost*: `if hS : S.Nonempty then ∑ p ∈ I.clients, S.inf' hS (I.distance p) else 0`.
+                # b otherwise)"; the rule's Lean side `if ir_h : P then …` has the hypothesis. As in a test
+                # project's *cost*: `if hS : S.Nonempty then ∑ p ∈ I.clients, S.inf' hS (I.distance p) else 0`.
                 args = [args[0], core(args[1])[3], core(args[2])[3]]
                 c = "ite"
             if c == "ite" and len(args) == 3:
@@ -2367,6 +3026,18 @@ class Selector:
                             self.term(["const", "Bool.false", []], scope))
             if c == "Complex.re" and len(args) == 1:
                 return node("RePart", self.term(args[0], scope))
+            if c in LIBRARY_NOTATION and len(args) == LIBRARY_NOTATION[c][1]:
+                # ⌊x⌋, ⌈x⌉, n!, (n choose k), log_b(x), Im(z), the intervals, the preimage, a polynomial's value (v0.2).
+                return node(LIBRARY_NOTATION[c][0], *(self.term(a, scope) for a in args))
+            if c == "Insert.insert" and len(args) == 2:
+                # {a, b, c}: insert a (insert b {c}), the elements in order.
+                items, rest = [args[0]], args[1]
+                while is_const(rest, "Insert.insert") and len(core(rest)[2]) == 2:
+                    items.append(core(rest)[2][0])
+                    rest = core(rest)[2][1]
+                if is_const(rest, "Singleton.singleton") and len(core(rest)[2]) == 1:
+                    items.append(core(rest)[2][0])
+                    return node("SetLit", self.term(items[0], scope), self.args(items[1:], scope))
             if c in ("Bool.or", "Bool.and") and len(args) == 2:
                 # Booleans: a ∨ b, a ∧ b (Lean's ||, &&), as the conventions write them.
                 return node("BoolOr" if c == "Bool.or" else "BoolAnd", self.term(args[0], scope),
@@ -2382,12 +3053,18 @@ class Selector:
                 inner = self.term(body, scope + [(x, "var")])
                 if is_const(args[0], "Finset.univ") and not core(args[0])[2]:
                     return node("FinSumAll" if c == "Finset.sum" else "FinProdAll", self.var(x), self.ty(dom), inner)
+                if is_const(args[0], "Finset.Icc") and len(core(args[0])[2]) == 2:
+                    # "over all k ∈ ℕ with 1 ≤ k ≤ 35": the Lean side gives the bounds the type of k, which Lean
+                    # would otherwise take from the body (Finset.Icc 1 35 in ℝ, which is not finite).
+                    lo, hi = core(args[0])[2]
+                    return node("FinSumIcc" if c == "Finset.sum" else "FinProdIcc", self.var(x), self.ty(dom),
+                                self.term(lo, scope), self.term(hi, scope), inner)
                 return node("FinSum" if c == "Finset.sum" else "FinProd", self.var(x), self.term(args[0], scope), inner)
             if c == "MeasureTheory.lintegral" and len(args) == 2 and core(args[1])[0] == "lam" \
                     and not is_const(core(args[1])[2], "Prod"):
                 # "∫⁻ x ∈ T, b ∂μ": the lower Lebesgue integral of a function given by its body. Not over pairs: ∫⁻ has
                 # no pattern binder, and the function on pairs reads better as "((z₁, z₂) ↦ …)" (LamPair) than with
-                # "the first component of z" (tcs-rounds4, round 5).
+                # "the first component of z" (found in a test project's rounds).
                 _, x, dom, body = core(args[1])[:4]
                 return node("LowerIntegral", self.var(x), self.ty(dom), self.term(args[0], scope),
                             self.term(body, scope + [(x, "var")]))
@@ -2410,9 +3087,23 @@ class Selector:
                 return self.term(args[0], scope)
             if c == "DFunLike.coe" and len(args) == 2:
                 f = core(args[0])
+                shown = [a for a in f[2] if is_node(a) and a[0] != "named"] if f[0] == "const" else []
+                if f[0] == "const" and f[1] == "Polynomial.coeff" and len(shown) == 1:
+                    # "the coefficient of degree k in P" (v0.2): Polynomial.coeff P k, a bundled map applied.
+                    return node("PolyCoeff", self.term(shown[0], scope), self.term(args[1], scope))
+                if f[0] == "const" and f[1] == "Polynomial.derivative" and not shown:
+                    return node("PolyDeriv", self.term(args[1], scope))   # "the derivative of P" (v0.2)
                 if f[0] == "var" and not f[2]:
                     return node("Call", self.var(f[1]), self.args(args[1:], scope))
                 return node("Apply", self.term(args[0], scope), self.args(args[1:], scope))
+            if c == "Finset.sup" and sup_where(n) is not None:
+                # "the maximum of v over all q, q′ and x such that P, or 0 if there are none" (sup_where).
+                xs, cond, body = sup_where(n)
+                inner = scope + [(x, "var") for x in xs]
+                v = self.term(body, inner)
+                p = self.prop(cond, inner)
+                vs = [self.var(x) for x in xs]
+                return node("FinSupAllWhere" + ("" if len(xs) == 1 else str(len(xs))), *vs, p, v)
             if c in ("Finset.sup", "Finset.inf") and len(args) == 2:
                 # "the supremum of g(x) over all x (∈ s)"; a partial application g is applied to a new variable (η).
                 f = core(args[1])
@@ -2435,7 +3126,23 @@ class Selector:
                         and is_const(a[2][1], "Finset.univ") and not core(a[2][1])[2]:
                     # #{i ∈ univ : P}: "the number of i ∈ T such that P".
                     _, i, dom, body = core(a[2][0])[:4]
+                    case = self.tuple_case(body, scope)
+                    if case is not None and case[1] is not None and core(case[0]) == ["var", i, []] \
+                            and i not in free_vars(case[2]):
+                        # "the number of (a, b) ∈ T such that P" (v0.2): fun (a, b) => P.
+                        return node("CardWherePat", *case[1], self.ty(dom),
+                                    self.prop(case[2], scope + [(v, "var") for v in case[3]]))
                     return node("CardWhere", self.var(i), self.ty(dom), self.prop(body, scope + [(i, "var")]))
+                if is_const(a, "Finset.filter") and len(a[2]) == 2 and core(a[2][0])[0] in ("const", "var") \
+                        and is_const(a[2][1], "Finset.univ") and not core(a[2][1])[2]:
+                    # #(filter p univ), p a partial application (T.Adj i): p applied to a new variable of univ's type
+                    # (η, as for Finset.sup), "the number of j ∈ T such that T has an edge from i to j".
+                    dom = next((x["elem"] for x in core(a[2][1])[3:] if isinstance(x, dict) and "elem" in x), None)
+                    if dom is not None:
+                        f = core(a[2][0])
+                        i = self.unused_name(scope, f)
+                        body = [f[0], f[1], list(f[2]) + [["var", i, []]]]
+                        return node("CardWhere", self.var(i), self.ty(dom), self.prop(body, scope + [(i, "var")]))
             unary = {"Finset.card": "Card", "Norm.norm": "Norm", "abs": "Abs", "Inv.inv": "Inv", "Real.sqrt": "Sqrt"}
             if c in unary and len(args) == 1:
                 return node(unary[c], self.term(args[0], scope))
@@ -2458,10 +3165,24 @@ class Selector:
             if c == "Finset.toSet":
                 return self.term(args[0], scope)
             if c == "Prod.mk" and len(args) == 2:
-                if self.typed_casts and len(n) > 3 and isinstance(n[3], dict):
-                    return node("As", node("Pair", self.term(args[0], scope), self.term(args[1], scope)),
-                                self.ty(show_implicits(hide_proofs(n[3]["type"]), implicit_level(self.modes))))
-                return node("Pair", self.term(args[0], scope), self.term(args[1], scope))
+                # A pair whose second part is a pair is one tuple, (a, b, c) for (a, (b, c)), as in Lean and as the
+                # tuple patterns (PPair) write it; not in a reading that takes components of components.
+                parts, rest = [args[0]], args[1]
+                while not self.nested_tuples and rest[0] == "const" and rest[1] == "Prod.mk" and len(rest[2]) == 2:
+                    parts.append(rest[2][0])
+                    rest = rest[2][1]
+                parts = [self.term(p, scope) for p in parts + [rest]]
+                if len(parts) == 2:
+                    pair = node("Pair", *parts)
+                else:
+                    tail = node("OneArg", parts[-1])
+                    for p in reversed(parts[2:-1]):
+                        tail = node("MoreArgs", p, tail)
+                    pair = node("Tuple", parts[0], parts[1], tail)
+                # Mode "typed" writes a pair's type too, ((A, B) : T); with "bare" (tried first) only the conversions'.
+                if self.typed_casts and "bare" not in self.modes and len(n) > 3 and isinstance(n[3], dict):
+                    return node("As", pair, self.ty(show_implicits(hide_proofs(n[3]["type"]), implicit_level(self.modes))))
+                return pair
             if c in ("Unit.unit", "PUnit.unit") and not args:
                 return "UnitT"
             if c == "List.nil" and not args:
@@ -2486,6 +3207,12 @@ class Selector:
             if c in ("setOf", "Set.ofPred") and args[0][0] == "lam":
                 _, x, dom, body = args[0][:4]
                 inner = scope + [(x, "var")]
+                case = self.tuple_case(body, scope)
+                if case is not None and case[1] is not None and core(case[0]) == ["var", x, []] \
+                        and x not in free_vars(case[2]):
+                    # {(a, b, c) ∈ T : P}: the set of tuples by their components (Lean's {(a, b, c) : T | P}).
+                    return node("SetOfPat", *case[1], self.ty(dom), self.prop(case[2], scope + [(v, "var")
+                                                                                               for v in case[3]]))
                 b = core(body)
                 if b[0] == "and" and is_const(b[1], "Membership.mem") and core(b[1])[2][1] == ["var", x, []] \
                         and x not in free_vars(core(b[1])[2][0]):
@@ -2498,9 +3225,22 @@ class Selector:
                 return node("SetOfTy", self.var(x), self.ty(dom), self.prop(body, inner))
             if c == "Finset.filter" and args[0][0] == "lam":
                 _, i, _, body = args[0][:4]
+                case = self.tuple_case(body, scope)
+                if case is not None and case[1] is not None and core(case[0]) == ["var", i, []] \
+                        and i not in free_vars(case[2]):
+                    # {(a, b) ∈ X : P}: Finset.filter (fun (a, b) => P) X.
+                    return node("FilterSetPat", *case[1], self.term(args[1], scope),
+                                self.prop(case[2], scope + [(v, "var") for v in case[3]]))
+                return node("FilterSet", self.var(i), self.term(args[1], scope), self.prop(body, scope + [(i, "var")]))
+            if c == "Finset.filter" and len(args) == 2 and core(args[0])[0] in ("const", "var"):
+                # {i ∈ s : p(i)} for a partial application p (η, as for Finset.sup).
+                f = core(args[0])
+                i = self.unused_name(scope, f)
+                body = [f[0], f[1], list(f[2]) + [["var", i, []]]]
                 return node("FilterSet", self.var(i), self.term(args[1], scope), self.prop(body, scope + [(i, "var")]))
             if c == "Finset.range" and len(args) == 1:
-                return node("FinsetRange", self.term(args[0], scope))
+                upto = self.up_to(args[0], scope)   # {0, 1, …, 97} for Finset.range 98
+                return node("FinsetRangeUpTo", upto) if upto else node("FinsetRange", self.term(args[0], scope))
             if label_constant(c)[0] == "OfNat.ofNat" and label_pattern(c) == ["α"] and len(args) >= 2 \
                     and core(args[1])[0] == "nat":
                 # A numeral the export could not read as one, because it is applied, as in (1 : Matrix κ κ A) i k:
@@ -2650,8 +3390,10 @@ def name_used_instances(n):
 
 # The constants that the selector reads with a construction of its own (above), not as labels. An implicit argument
 # that the export shows (["named", parameter, tree]) is dropped from them: the construction reads the explicit
-# arguments, and its Lean side lets Lean infer the rest, as before. (Int.cast has no construction: it is a label.)
-NOTATION = (set(OPERATORS) | set(RELATIONS) | set(COMPREHENSIONS) | SYMBOLIC | TYPE_CONSTS | CASTS - {"Int.cast"} | {
+# arguments, and its Lean side lets Lean infer the rest, as before. (Int.cast is a conversion like Nat.cast since v0.2;
+# before, it was a label.)
+NOTATION = (set(OPERATORS) | set(RELATIONS) | set(COMPREHENSIONS) | SYMBOLIC | TYPE_CONSTS | CASTS
+            | set(LIBRARY_NOTATION) | {"Insert.insert"} | {
     "Bool.false", "Bool.true", "Bot.bot", "Compl.compl", "Complex.re", "DFunLike.coe", "Filter.atTop", "Filter.Eventually",
     "Filter.Frequently", "Finset.card", "Finset.prod", "Finset.range", "Finset.sum", "Finset.toSet", "Finset.sup", "Finset.inf",
     "Filter.Tendsto", "Nat.succ", "dite", "Function.update", "Nat.iterate", "Prod.fst", "Prod.snd", "List.range",
@@ -2685,9 +3427,20 @@ def use_eta(n, on):
 
 
 # The fallback modes, in the order fallbacks.py and glossary.py try them: the first that Lean accepts is kept.
-MODES = [("typed",), ("casts",), ("unshared",), ("typed", "unshared"), ("implicit",), ("implicit", "typed"),
-         ("typed", "binders"), ("typed", "numerals"), ("implicit", "typed", "binders", "numerals"),
-         ("implicit", "typed", "unshared", "binders", "numerals"), ("noclassical",), ("typed", "noclassical"),
+# "few" (v0.2) writes the type of only the first numeral of each arithmetic expression, and "fewer" none when a
+# variable is an operand of the expression; each mode with them comes right before the same mode with fewer of them,
+# which writes more types (mode "numerals" alone writes them all).
+# "bare", tried before "typed", writes the conversions' types but not the pairs'; "intcast", tried after the typed
+# numerals, writes a conversion of an integer as (↑X : T): before them, the tool wrote the conversions where a
+# numeral's type, written once, was enough, which read worse in blind comparisons.
+NUMERALS = ("numerals", "few", "fewer")
+MODES = [("typed", "bare"), ("typed",), ("casts",), ("unshared",), ("typed", "unshared"),
+         ("implicit",), ("implicit", "typed"),
+         ("typed", "binders"),
+         *[("typed",) + NUMERALS[:k] for k in (3, 2, 1)], ("typed", "intcast"),
+         *[("implicit", "typed", "binders") + NUMERALS[:k] for k in (3, 2, 1)],
+         *[("implicit", "typed", "unshared", "binders") + NUMERALS[:k] for k in (3, 2, 1)],
+         ("noclassical",), ("typed", "noclassical"),
          ("implicit", "typed", "noclassical"), ("universes",), ("typed", "universes"),
          ("implicit", "typed", "binders", "universes"), ("proofs",), ("typed", "proofs"),
          ("implicit", "typed", "proofs"), ("typed", "casts"), ("typed", "casts", "unshared"),
@@ -2711,7 +3464,16 @@ def show_implicits(n, level="own"):
     all_implicits = level == "all"
     if not isinstance(n, list):
         return n
+    # #(filter p univ) with a predicate p not given by its body (T.Adj i) reads "the number of j ∈ T such that p(j)"
+    # (CardWhere, by η): univ keeps its element type for that, as {"elem": T}.
+    elem = None
+    if is_node(n) and n[0] == "const" and n[1] == "Finset.filter" and len(n[2]) >= 2 and is_node(n[2][-1]) \
+            and n[2][-1][0] == "const" and n[2][-1][1] == "Finset.univ":
+        elem = next((a[2] for a in n[2][-1][2] if is_node(a) and a[0] == "named" and a[1] == "α"), None)
     out = [show_implicits(c, level) if isinstance(c, list) else c for c in n]
+    if elem is not None and is_node(out[2][-1]) and out[2][-1][0] == "const" and out[2][-1][1] == "Finset.univ" \
+            and not out[2][-1][2]:
+        out[2][-1] = [*out[2][-1], {"elem": show_implicits(elem, level)}]
     # A sum or product over Finset.univ reads "over all elements x of T", which states the type: univ shows no
     # implicit argument there (elsewhere it shows its type in mode "implicit").
     if is_node(out) and out[0] == "const" and out[1] in ("Finset.sum", "Finset.prod") and out[2] \
@@ -2865,21 +3627,35 @@ def one_universe(n):
 
 
 def attempt_once(exported, named, avoid, defines, prefer={}, typed_casts=False, modes=frozenset(), hints={}):
-    """Select a tree, introducing each named term by "Let K = …" as soon as its variables are in scope."""
-    s = new_selector()
-    s.defines = defines
-    s.typed_casts = typed_casts
-    s.modes = frozenset(modes)
-    s.hints = hints
-    root, s.definitions = name_terms(exported, named, avoid, prefer)
-    s.types = binder_types(root)
-    s.one_universe = one_universe(root)
-    s.prepare()
-    root, s.fresh = s.name_subterms(root)
-    tree = node("Reading", s.outline(root, []))
-    if s.definitions:
-        raise ValueError(f"Definitions never introduced: {[d['name'] for d in s.definitions]}")
-    return tree[1:-1], s
+    """Select a tree, introducing each named term by "Let K = …" as soon as its variables are in scope. Tuples and
+    products are written flat; when the tree then writes "the first component of (the second component of x)" for an x
+    of type A × (B × C) (nested_projection; not when a tuple pattern took the components), they are written nested."""
+    def run(nested):
+        s = new_selector()
+        s.defines = defines
+        s.typed_casts = typed_casts
+        s.modes = frozenset(modes)
+        s.hints = hints
+        root, s.definitions = name_terms(exported, named, avoid, prefer)
+        s.types = binder_types(root)
+        s.primes = prime_assumptions(root)
+        s.nested_tuples = nested
+        s.one_universe = one_universe(root)
+        s.prepare()
+        may_nest = nested_projection(root, s.types)
+        root, s.fresh = s.name_subterms(root)
+        tree = node("Reading", s.outline(root, []))
+        if s.definitions:
+            raise ValueError(f"Definitions never introduced: {[d['name'] for d in s.definitions]}")
+        return tree[1:-1], s, may_nest
+
+    tree, s, may_nest = run(False)
+    if may_nest and ("(PairFst (PairSnd " in tree or "(PairSnd (PairSnd " in tree):
+        try:
+            tree, s, _ = run(True)
+        except ValueError:
+            pass
+    return tree, s
 
 
 def load_extensions():

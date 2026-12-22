@@ -22,7 +22,7 @@ Suppose that R(x) = *true*.
 
 Then *local sensitivity*(R, x) ≤ o · *one-sided sensitivity*(F, *false*) + r · *one-sided sensitivity*(F, *true*).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveOne.lean#L12) · `OAI.Paper320.recursive_sensitivity_one_at`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveOne.lean#L12) · `OAI.Paper320.recursive_sensitivity_one_at`
 
 ## `recursive_side_one`
 
@@ -32,7 +32,7 @@ Suppose that (the number of x ∈ {0, …, k − 1} such that the *underlying di
 
 Then *one-sided sensitivity*(*recursive family*(T, label, F), *true*) ≤ o · *one-sided sensitivity*(F, *false*) + r · *one-sided sensitivity*(F, *true*).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveOne.lean#L63) · `OAI.Paper320.recursive_side_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveOne.lean#L63) · `OAI.Paper320.recursive_side_one`
 
 ## `recursive_joint_one_at`
 
@@ -54,7 +54,7 @@ Suppose that K(x) = *true*. Suppose that R(x) = *true*.
 
 Then *joint sensitivity at*(K, R, x) ≤ o · *one-sided joint sensitivity*(F, *false*) + r · *one-sided sensitivity*(F, *true*).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveOne.lean#L72) · `OAI.Paper320.recursive_joint_one_at`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveOne.lean#L72) · `OAI.Paper320.recursive_joint_one_at`
 
 ## `recursive_joint_one`
 
@@ -68,11 +68,11 @@ Suppose that (the number of x ∈ {0, …, k − 1} such that the *underlying di
 
 Then *one-sided joint sensitivity*(*recursive family*(T, label, F), *true*) ≤ o · *one-sided joint sensitivity*(F, *false*) + r · *one-sided sensitivity*(F, *true*).
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveOne.lean#L137) · `OAI.Paper320.recursive_joint_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/RecursiveOne.lean#L137) · `OAI.Paper320.recursive_joint_one`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some labels read as a short sentence instead: “X has an *edge* from Y to Z” stands for *edge*(X, Y, Z). Frames.tsv lists these sentences, and the glossary states each definition in the same form. Some functions read as a noun phrase: “the *underlying digraph* of X” stands for *underlying digraph*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

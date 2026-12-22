@@ -17,6 +17,8 @@ Four things no round and no project may relax:
 1. Every published English text parses back to exactly one tree, whose Lean side the kernel compares with the original
    declaration (`#check_statement`).
 2. Random trees: every tree the grammar can generate parses back from its English as the only parse (no ambiguity).
+   This is tested on a sample, not proved: each page's check draws random trees of its readings' grammar (with a
+   fixed seed), and a page is published only when every tree of its sample comes back as the only parse.
 3. The reading conventions tell the truth: a reader who follows them understands what Lean means (a case the
    conventions do not cover does not occur in a reading).
 4. LLM verdicts are advice and provisional approvals; a person signs the rules (last column of each project's
@@ -43,7 +45,10 @@ One folder per project (it may live inside the Lean project or next to it); ever
   - `[lean]`: `project` (the Lean project's path), `pin` (its URL and commit, for links), `own_modules` and
     `own_prefix` (what is the project's own, as opposed to Mathlib), `preamble` (`open …`, local instances,
     `set_option`s that every checked file starts with: copy what the project's files open, such as `open scoped
-    Classical`), `extra` and `vocabulary` (Lean files of the project's own for phrases its grammar uses), `memory_mb`;
+    Classical`), `extra` and `vocabulary` (Lean files of the project's own for phrases its grammar uses), `memory_mb`
+    and `seconds` (a Lean run that uses more memory, default 4500 MB, or prints nothing for longer, default 600 s, is
+    stopped, and the check it was on is marked stopped; the environment's IR_LEAN_MEMORY_MB and IR_LEAN_SECONDS
+    override them);
   - `[grammar] extensions`: the project's grammar extensions (1.5);
   - `[pages]`, `[web]`: titles, the first page, links to the source, the project's conventions page, and whether the
     Lean statements, the paper's notes and the definitions are shown open (`expanded = true`) or folded, and the page
@@ -59,7 +64,9 @@ One folder per project (it may live inside the Lean project or next to it); ever
   - `Unfold.tsv` (definitions whose body a reading must show, such as a definition whose name is a main theorem's
     whole statement) and `Unfolding.tsv` (per page);
   - `Renaming.tsv` (display names of bound variables), `ShowImplicit.tsv` (implicit arguments a label must show);
-  - `Frames.tsv` (labels read as sentences, "{1} {label} {2}", or as nouns, "the {label} of {1}");
+  - `Labels.tsv` (the words of a label, its meaning and plural, for every page or one page), `Frames.tsv` (labels
+    read as sentences, "{1} {label} {2}", or as nouns, "the {label} of {1}") and `Over.tsv` (types read as "a
+    *label* over A"): their rows end with `reviewed by`, which the person signs;
   - `Controls.tsv` (negative controls: edits of a reading that the kernel must reject, such as "n + 1" replaced by
     "n" or "<" by "≤"; and variants, edits it must accept);
   - `Fallbacks.tsv`, `GlossaryFallbacks.tsv` (written by the tools; a definition no mode made Lean accept is marked
@@ -164,8 +171,10 @@ tool's change alone.
     PREV=round-(N-1) ./round.sh PROJECT round-N [PAGE…]
 
 In order: write the readings → pages that lost a reading get a fallback mode and are written again → check everything
-→ glossary → web pages → English sample → metrics → pairs with the previous round. **One Lean process at a time**
-(each opens about 10 000 files; two at once hit the system's limit of open files). Do not change the project's files or
+→ glossary → web pages → English sample → metrics → pairs with the previous round. **One Lean process at a time in a
+folder** (each opens about 10 000 files). `-j N` runs N pages at once, each in its own copy of the folder with its own
+Lean process; where the memory or the system's limit of open files does not hold N of them (two at once have hit the
+limit on a Mac), use a smaller N, down to `-j 1`. Do not change the project's files or
 the tool while a round runs (a Python process loads them when it starts; a change mid-run makes one round use two
 versions).
 
@@ -285,7 +294,9 @@ Reading the results:
 - **The kernel compares definitions, not equivalent propositions.** Before reading a Lean function in words or as a
   case analysis, check that it is defined in that form (`Option.bind` matches on both its arguments, so reading it as a
   case analysis of one is rejected; `Fintype.card {x // P}` and `Finset.card (filter P univ)` are the same number but
-  not the same term).
+  not the same term). The one exception is type conversions: a proposition is also accepted when `push_cast` or
+  `norm_cast`, which only move conversions, proves it equivalent, by a proof the kernel checks
+  (`Lean/IRTool/Check.lean`); no other equivalence is accepted.
 - **Correctness first.** Measure the cost in readability with the pairwise comparison and record it (naming universes:
   18 of 18 pairs preferred the shorter text, and the names stay).
 - **The export's shapes can mislead.** Proof arguments become plain variables before a rule looks at them (the dite rule

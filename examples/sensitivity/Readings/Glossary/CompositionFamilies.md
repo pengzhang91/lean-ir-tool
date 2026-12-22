@@ -8,7 +8,7 @@ Let I and J be types. Let f be a function from (I → Bool) to Bool. Let g be a 
 
 By definition, *block composition*(f, g, x) = f((i ↦ g((j ↦ x((i, j)))))).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Composition.lean#L14) · `OAI.Paper320.compose`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Composition.lean#L14) · `OAI.Paper320.compose`
 
 ## *flip*
 
@@ -16,17 +16,17 @@ Let I be a type. Let x be a function from I to Bool. Let B be a finite set of el
 
 By definition, *flip*(x, B, i) = (¬x(i) if i ∈ B, and x(i) otherwise).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Model.lean#L13) · `OAI.Paper320.flip`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Model.lean#L13) · `OAI.Paper320.flip`
 
 ## *local block sensitivity*
 
 Let I be a finite type. Let f be a function from (I → Bool) to Bool. Let x be a function from I to Bool.
 
-By definition, *local block sensitivity*(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if there are none:
+By definition, *local block sensitivity*(f, x) is the maximum of #blocks over all blocks with the following properties, or 0 if they hold for no blocks:
 - Let A ∈ blocks. Let B ∈ blocks. Suppose that A ≠ B. Then A is *disjoint* from B.
 - Let B ∈ blocks. Then B is *nonempty* and f(*flip*(x, B)) ≠ f(x).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Model.lean#L26) · `OAI.Paper320.blockSensitivityAt`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Model.lean#L26) · `OAI.Paper320.blockSensitivityAt`
 
 ## Labels
 

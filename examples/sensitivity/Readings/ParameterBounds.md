@@ -18,13 +18,13 @@ Suppose that 1 ≤ d. Suppose that 9<sup>d + 1</sup> ≤ M.
 
 Then 81 ≤ M.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L9) · `OAI.Paper320.parameter_ge_eighty_one`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L9) · `OAI.Paper320.parameter_ge_eighty_one`
 
 ## `ceil_sqrt_max_le_two_sqrt`
 
 For every M ≥ 81, max(the *ceiling* of √M, 16) ≤ 2 · √M.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L15) · `OAI.Paper320.ceil_sqrt_max_le_two_sqrt`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L15) · `OAI.Paper320.ceil_sqrt_max_le_two_sqrt`
 
 ## `parameter_sqrt_lower`
 
@@ -32,7 +32,7 @@ Let d ∈ ℕ.
 
 For every M ≥ 9<sup>d + 1</sup>, 3<sup>d + 1</sup> ≤ √M.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L25) · `OAI.Paper320.parameter_sqrt_lower`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L25) · `OAI.Paper320.parameter_sqrt_lower`
 
 ## `parameter_epsilon_budget`
 
@@ -40,7 +40,7 @@ For every M ≥ 9<sup>d + 1</sup>, 3<sup>d + 1</sup> ≤ √M.
 
 Then in ℝ, (max(the *ceiling* of √M, 16) / M) · 3<sup>d + 1</sup> ≤ 2.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L34) · `OAI.Paper320.parameter_epsilon_budget`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L34) · `OAI.Paper320.parameter_epsilon_budget`
 
 ## `parameter_epsilon_le`
 
@@ -48,7 +48,7 @@ Then in ℝ, (max(the *ceiling* of √M, 16) / M) · 3<sup>d + 1</sup> ≤ 2.
 
 Then in ℝ, max(the *ceiling* of √M, 16) / M ≤ 2 / 3<sup>d + 1</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L47) · `OAI.Paper320.parameter_epsilon_le`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L47) · `OAI.Paper320.parameter_epsilon_le`
 
 ## `parameter_epsilon_sqrt`
 
@@ -56,11 +56,11 @@ Then in ℝ, max(the *ceiling* of √M, 16) / M ≤ 2 / 3<sup>d + 1</sup>.
 
 Then max(the *ceiling* of √M, 16) / M ≤ 2 / √M and 2 / √M ≤ 2 / 3<sup>d + 1</sup>.
 
-[Lean declaration](../../tcs/lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L51) · `OAI.Paper320.parameter_epsilon_sqrt`
+[Lean declaration](../../lean/OAI/Combinatorics/Sensitivity/ParameterBounds.lean#L51) · `OAI.Paper320.parameter_epsilon_sqrt`
 
 ## Labels
 
-Each label in italics stands for one Lean constant. It is made from the constant's name by a fixed rule; a label with one argument reads “X is *label*”, otherwise “*label*(X, Y, …)” with the arguments in Lean's order. Some functions read as a noun phrase: “the *ceiling* of X” stands for *ceiling*(X). A proof argument is not shown; Lean proves it from the assumptions.
+Each label in italics stands for one Lean constant. Its words are the project's (`Tables/Labels.tsv`) or, where it gives none, made from the constant's name by a fixed rule. A property of one argument reads “X is *label*”; other labels, functions of one argument among them, read “*label*(X, Y, …)”, with the arguments in Lean's order. Some functions read as a noun phrase: “the *ceiling* of X” stands for *ceiling*(X). A proof argument that is an assumption of the statement, or that a fixed tactic proves, is not shown: Lean supplies it. Any other proof argument is shown.
 
 | Label | Lean constant |
 |---|---|

@@ -8,7 +8,7 @@ Let k and r be natural numbers. Let I be a type. Let x be a function from ({0, �
 
 By definition, *child input*(x, j, c, a) = x(((j, c), a)).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L13) · `OAI.Paper320.recursiveChild`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L13) · `OAI.Paper320.recursiveChild`
 
 ## *flip*
 
@@ -16,7 +16,7 @@ Let I be a type. Let x be a function from I to Bool. Let B be a finite set of el
 
 By definition, *flip*(x, B, i) = (¬x(i) if i ∈ B, and x(i) otherwise).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Model.lean#L13) · `OAI.Paper320.flip`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Model.lean#L13) · `OAI.Paper320.flip`
 
 ## *reversed index*
 
@@ -24,7 +24,7 @@ Let h ∈ ℕ. Let q ∈ {0, …, h − 1}.
 
 By definition, *reversed index*(q) = the *inclusion* of (the *reversal* of q).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L17) · `OAI.Paper320.gateIndex`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L17) · `OAI.Paper320.gateIndex`
 
 ## *row condition*
 
@@ -32,7 +32,7 @@ Let k, r and h be natural numbers. Let I be a type. Let T be an element of *tour
 
 By definition, *row condition*(T, label, F, q, x, i) = *true* exactly when ((F(*top element*(h), *child input*(x, i, c)) = *true* for every c ∈ {0, …, r − 1}) and for every j ∈ {0, …, k − 1}, if the *underlying digraph* of T has an *edge* from i to j, then F(*reversed index*(q), *child input*(x, j, label(i, j))) = *false*).
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L30) · `OAI.Paper320.rowClause`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/RecursiveDefinitions.lean#L30) · `OAI.Paper320.rowClause`
 
 ## *tournament*
 
@@ -42,19 +42,19 @@ Suppose that for every i ∈ {0, …, k − 1}, G does not have an *edge* from i
 
 Together, these make the element of *tournament*(k) whose *underlying digraph* is G.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament`
 
 ## *underlying digraph*
 
 *underlying digraph* is a field of *tournament*: the entry of *tournament* states its value on each element.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.toDigraph` · field of `OAI.Paper320.Tournament`
 
 ## *mk*
 
 *mk* is the constructor of *tournament*: the entry of *tournament* states what it takes and what it makes.
 
-[Lean definition](../../../tcs/lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
+[Lean definition](../../../lean/OAI/Combinatorics/Sensitivity/Tournament.lean#L16) · `OAI.Paper320.Tournament.mk` · constructor of `OAI.Paper320.Tournament`
 
 ## Labels
 
