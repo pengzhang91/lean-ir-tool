@@ -44,6 +44,9 @@ Run `examples/first/run.sh` to see all of this. It takes about three minutes, on
 - [Sensitivity by OpenAI](https://pengzhang91.github.io/lean-ir-tool/examples/sensitivity/Web/index.html)
 - [Feige's 1/e conjecture](https://pengzhang91.github.io/lean-ir-tool/examples/feige/Web/index.html)
 - [GenLimitLib](https://pengzhang91.github.io/generation-in-the-limit-lib/IRStatement/)
+- [miniF2F](https://pengzhang91.github.io/lean-ir-examples/minif2f/Web/index.html)
+- [PutnamBench](https://pengzhang91.github.io/lean-ir-examples/putnambench/Web/index.html), read with a development version after v0.2
+- [OpenAI's TCS challenges](https://pengzhang91.github.io/lean-ir-examples/openai-math-tcs/Web/index.html)
 
 ## Where IR is useful
 

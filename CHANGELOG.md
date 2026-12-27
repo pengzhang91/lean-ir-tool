@@ -2,10 +2,10 @@
 
 ## v0.2
 
-This version changes the wording of many statements. In each item-by-item comparison of How it was tested, below,
-the new build read every statement and definition that the build before it read, but for one definition that was
-read wrongly, and the Lean kernel checks every reading as before. A project upgrades from v0.1 directly: see
-Upgrading a project, below.
+This version changes the wording of many statements. In the item-by-item comparisons of How it was tested, below,
+the new build read every statement and definition that the build before it read, but for one statement of miniF2F
+(Known issues), one definition that was read wrongly, and three proofs that v0.1 read as definitions. The Lean kernel
+checks every reading as before. A project upgrades from v0.1 directly: see Upgrading a project, below.
 
 ### Readings
 
@@ -343,6 +343,32 @@ removed (Upgrading, step 2); the Mathlib files' v0.1 pages had the fix for names
   reading changed. One more project of 95 pages (2,439 statements and definitions) was built before and after them:
   the one item lost is the definition that was read as a proof (Data is not a proof), which now has no reading, and
   the 15 readings that changed came from the changes that the eighteen projects were built with.
+- **After the release: v0.1 against v0.2.** Three projects were built with the released v0.1 and the released v0.2,
+  each with the same pages and project files on both sides, but for the two changes named below. Where a reading
+  changed, a fresh LLM reviewer compared the two readings blind, for the competition problems with the problem in
+  words beside them. No person has judged them.
+
+  | Project | Statements read, v0.1 → v0.2 | Changed readings: v0.2 better / same / v0.1 better |
+  |---|---|---|
+  | miniF2F, 499 problems | 467 → 493 | 235 / 13 / 2 |
+  | PutnamBench, 617 problems | 511 → 553 | 375 / 21 / 1 |
+  | OpenAI's TCS challenges, 132 statements | 130 → 130 | 239 / 13 / 0 |
+
+  - **miniF2F**, 499 of its 500 problems, with its project's label words, frames and display names. One statement that
+    v0.1 read has no reading in v0.2 (Known issues). The two judged worse bracket a negation after +, as in
+    (−r + (−e))², where the problem writes (−r + −e)².
+  - **PutnamBench**, the 308 and the 309 problems of the two halves above, with no project tables: 259 → 279 and
+    252 → 274 statements, none lost, and 188 / 14 / 1 and 187 / 7 / 0 changed readings. The second half was held out
+    during the work, but for the two changes made after its test. The one judged worse has the longer label
+    *mv polynomial X*, where v0.1's *X* named two constants. Three proofs that Lean generates for list indices, which
+    v0.1 read as definitions, have no reading in v0.2. The PutnamBench pages of lean-ir-examples come from another
+    build, of 666 problems, made with a later development version.
+  - **OpenAI's TCS challenges**, the project of 95 pages above, with its tables and grammar extension. Two changes
+    were made for v0.2, which needs them: the extension's rule that the core now has was removed (Upgrading a project,
+    step 2), and *coboundary* was given other label words (Known issues). The changed readings include definitions:
+    v0.1 read 3,060 and v0.2 reads 3,063; the one lost is the definition that v0.1 read as a proof (Data is not a
+    proof). For 230 of the 252 changed readings, the same two readings had been compared in groups before the release,
+    and those verdicts were kept; the other 22 were compared one by one.
 
 ### Known issues
 
@@ -354,3 +380,9 @@ removed (Upgrading, step 2); the Mathlib files' v0.1 pages had the fix for names
 - Likewise a label whose plural is another label's words: *coboundary*, the default label of one constant, has the
   plural *coboundaries*, the label of another. Give one of them other words in `Tables/Labels.tsv` (here *coboundary
   map*).
+- A difference of two sums, each converted from ℕ to ℤ, may have no reading, though v0.1 read it. An example is
+  miniF2F's `amc12a_2020_p7`,
+  `(↑(∑ k ∈ Finset.range 7, 6 * a k ^ 2 :) - ↑(2 * ∑ k ∈ Finset.range 6, a k ^ 2 :)) = (658 : ℤ)`. v0.2 writes
+  "in ℤ, A − B = 658" and gives Lean `((A - B) : ℤ) = 658`; Lean then expects the terms of the sums in ℤ, where
+  they are products in ℕ, and rejects the text. v0.1 wrote each conversion. The page lists such a statement as having
+  no checked reading.
