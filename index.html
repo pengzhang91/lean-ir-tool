@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lean IR Tool: Lean theorems in English, checked by Lean</title>
+  <meta name="description" content="Reads Lean 4 theorem statements in controlled English and has the Lean kernel check the English.">
+  <link rel="stylesheet" href="Web/style.css">
+  <style>
+    /* This page only; the rest is the style of the tool's own web pages. Green: Lean's side. Dark red: what the kernel checked. */
+    .hero { padding-bottom:1.9rem; }
+    .hero h1 { font-size:2.1rem; text-wrap:balance; }
+    .hero .lede { max-width:38em; font-size:1.05rem; text-align:center; hyphens:manual; text-wrap:pretty; }
+    .hero .link { display:block; max-width:100%; height:auto; margin:1.4rem auto 0; }
+    .go { display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; margin:1.5rem 0 0; padding:0; list-style:none; }
+    .go a { display:block; padding:.42rem 1.1rem; border:1.5px solid var(--frame); border-radius:3px; color:var(--frame); font-weight:bold; text-decoration:none; }
+    .go .first a { background:var(--frame); color:#fff; }
+    .go a:hover { text-decoration:underline; }
+    .home { max-width:56rem; margin:0 auto; }
+    .home > section { padding:1.9rem 0 1.6rem; border-top:1px solid #c6e6d1; }
+    .home section > h2 { font-size:1.3rem; }
+    .home section > p, .home section > ul { max-width:44em; }
+    .home p code { font-size:.86em; }
+    .home ul { padding-left:1.2rem; } .home li + li { margin-top:.5rem; }
+    .pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 1.6rem; margin:1.1rem 0 0; }
+    .pair > h3 { margin:0 0 .3rem; font-size:.95rem; font-weight:normal; font-variant:small-caps; letter-spacing:.03em; }
+    .pair > h3.lean { color:var(--frame); } .pair > h3.ir { color:var(--checked-text); }
+    .pair pre { margin:0 0 .9rem; border-left-color:var(--frame); font-size:.86rem; white-space:pre-wrap; }
+    .pair .reading { margin:0 0 .9rem; }
+    .pair .reading p { margin:.1em 0; }
+    .home figure { margin:1.1rem 0 .4rem; }
+    #watch figure { margin:0; } #watch img { margin:0 auto; }
+    .home img { display:block; max-width:100%; height:auto; }
+    .home .papers { max-width:none; margin:1rem 0 .7rem; }
+    .home .papers tbody th { white-space:nowrap; }
+    .home .steps { white-space:pre; overflow-x:auto; overflow-wrap:normal; max-width:44em; }
+    @media (max-width:44rem) {
+      .hero h1 { font-size:1.6rem; }
+      .pair { grid-template-columns:minmax(0,1fr); }
+      .pair > h3 { display:none; }
+      .pair pre { margin-bottom:.5rem; }
+      .pair .reading { margin-bottom:1.3rem; }
+      .home .papers tbody th { white-space:normal; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">Lean IR Tool</a>
+    <nav aria-label="Project"><a href="#examples">Examples</a><a href="#checked">What is checked</a><a href="#use">Use it</a><a href="https://github.com/pengzhang91/lean-ir-tool">GitHub</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <h1>Lean theorems in English, checked by Lean</h1>
+      <p class="authors"><a href="https://guanyangwang.github.io/">Guanyang Wang</a> and <a href="https://sites.google.com/site/pengzhang27182/">Peng Zhang</a></p>
+      <p class="lede">Lean IR Tool writes a Lean statement in controlled English, the IR (intermediate representation) statement, and parses it back into Lean for the kernel to check.</p>
+      <img class="link" src="figures/layers.svg" width="600" height="88" alt="A Lean statement, in Lean, and an IR statement, in English, linked by the Lean kernel.">
+      <ul class="go"><li class="first"><a href="https://github.com/pengzhang91/lean-ir-tool">Get the tool on GitHub</a></li><li><a href="#examples">See examples</a></li></ul>
+    </header>
+    <main class="home">
+      <section id="watch" aria-label="Animation">
+        <figure><img src="figures/ir-tool-demo.gif" width="960" height="540" alt="A Lean theorem is translated into English, parsed back into Lean, and checked by the Lean kernel."></figure>
+      </section>
+      <section id="first">
+        <h2>A first example: two theorems that are easy to confuse</h2>
+        <p>Both are true, but they say different things.</p>
+        <div class="pair">
+          <h3 class="lean">Lean</h3><h3 class="ir">IR statement, checked by the kernel</h3>
+          <pre><code>theorem one_for_all :
+  ∃ g : Nat → Nat, ∀ n, Outputs g n</code></pre>
+          <div class="reading"><p>There is a sequence g of natural numbers with the following property. Let n ∈ ℕ. Then g <em class="mark">outputs</em> n.</p></div>
+          <pre><code>theorem one_for_each :
+  ∀ n, ∃ g : Nat → Nat, Outputs g n</code></pre>
+          <div class="reading"><p>Let n ∈ ℕ. Then there is a sequence g of natural numbers such that g <em class="mark">outputs</em> n.</p></div>
+          <pre><code>def Outputs (g : Nat → Nat) (n : Nat) : Prop :=
+  ∃ k, g k = n</code></pre>
+          <div class="reading"><p>Let g be a sequence of natural numbers. Let n ∈ ℕ. By definition, g <em class="mark">outputs</em> n if and only if there is k ∈ ℕ such that g(k) = n.</p></div>
+        </div>
+        <p>Swap the quantifiers in the first IR statement, and the kernel rejects it.</p>
+      </section>
+      <section id="examples">
+        <h2>More examples</h2>
+        <table class="papers">
+          <thead><tr><th scope="col">Example</th><th scope="col">What it is</th><th scope="col" class="num">Checked by Lean</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="examples/feige/Web/index.html">Feige’s 1/e conjecture</a></th>
+              <td>The sharp unit-slack inequality</td><td class="num">1 / 1</td></tr>
+            <tr><th scope="row"><a href="examples/sensitivity/Web/index.html">Sensitivity</a></th>
+              <td>OpenAI’s Lean proof of a superquadratic separation of sensitivity and block sensitivity: its theorems and lemmas</td><td class="num">268 / 268</td></tr>
+            <tr><th scope="row"><a href="https://pengzhang91.github.io/lean-ir-examples/openai-math-tcs/Web/index.html">OpenAI’s TCS challenges</a></th>
+              <td>Theorems in theoretical computer science, with the definitions they use</td><td class="num">130 / 132</td></tr>
+            <tr><th scope="row"><a href="https://pengzhang91.github.io/generation-in-the-limit-lib/IRStatement/">GenLimitLib</a></th>
+              <td>Language generation in the limit: theorems of 37 papers</td><td class="num">350 / 351</td></tr>
+            <tr><th scope="row"><a href="https://pengzhang91.github.io/lean-ir-examples/minif2f/Web/index.html">miniF2F</a></th>
+              <td>Mostly high-school competition problems (AMC, AIME, IMO)</td><td class="num">493 / 499</td></tr>
+            <tr><th scope="row"><a href="https://pengzhang91.github.io/lean-ir-examples/putnambench/Web/index.html">PutnamBench</a></th>
+              <td>Undergraduate competition problems (Putnam)</td><td class="num">656 / 666</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">The numbers count statements. The pages list the few that the tool cannot read yet.</p>
+      </section>
+      <section id="checked">
+        <h2>What Lean checks, and what you check</h2>
+        <ul>
+          <li><strong>Lean checks every text.</strong> The English must have exactly one parse, and that parse must give back the theorem’s full type.</li>
+          <li><strong>A person has to review the pieces, once.</strong> These are the grammar’s rules and the words for the constants, such as <em>outputs</em> above. Lean cannot tell whether a word is a good one.</li>
+          <li><strong>You decide whether it is the theorem you meant.</strong> Compare the IR statement with the statement in your paper: two English texts, no Lean code.</li>
+        </ul>
+        <figure><img src="figures/pipeline.svg" width="900" height="290" alt="Steps 1 to 3 make the IR statement from the Lean statement: export, select, write English. Steps 4 to 6 check it: parse the saved English, write it back as Lean, and let the kernel compare it with the Lean statement."></figure>
+      </section>
+      <section id="use">
+        <h2>Use it</h2>
+        <p>The tool runs on Linux and macOS. It needs Python 3.11 or newer, Lean’s <code>elan</code>, <a href="https://www.grammaticalframework.org/">GF</a> 3.12 and <code>pandoc</code> (<a href="https://github.com/pengzhang91/lean-ir-tool#install">how to install them</a>). This runs the example above in about three minutes:</p>
+        <pre class="steps"><code>git clone https://github.com/pengzhang91/lean-ir-tool
+cd lean-ir-tool
+examples/first/run.sh</code></pre>
+        <p>For your own Lean project, <a href="https://github.com/pengzhang91/lean-ir-tool#your-own-project">start from a copy of this example</a>. The tool reads your compiled files and does not change them. <a href="https://github.com/pengzhang91/lean-ir-tool/blob/main/METHOD.md">METHOD.md</a> explains the rest.</p>
+      </section>
+    </main>
+    <footer><a href="https://github.com/pengzhang91/lean-ir-tool/blob/main/CHANGELOG.md">What changed in each version</a> · <a href="https://github.com/pengzhang91/lean-ir-tool/issues">Report a problem</a> · <a href="https://github.com/pengzhang91/lean-ir-tool/blob/main/LICENSE">Apache License 2.0</a></footer>
+  </div>
+</body>
+</html>

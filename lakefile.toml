@@ -1,0 +1,16 @@
+name = "lean-ir-tool"
+version = "0.2.0"
+description = "Reads Lean 4 theorem statements in controlled English and has the Lean kernel check the English."
+keywords = ["formalization", "informalization", "ai-for-math", "controlled-natural-language"]
+homepage = "https://pengzhang91.github.io/lean-ir-tool/"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+readmeFile = "README.md"
+defaultTargets = ["IRTool"]
+
+# The Lean side of the tool: export of statements, kernel checks, definitions, vocabulary. It needs only Lean itself. The tool's
+# scripts do not use this package: they compile these files with the Lean version of the project that they read.
+[[lean_lib]]
+name = "IRTool"
+srcDir = "Lean"
+globs = ["IRTool.+"]
